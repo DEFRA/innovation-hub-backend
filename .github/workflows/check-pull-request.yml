@@ -15,12 +15,16 @@ jobs:
   pr-validator:
     name: Run Pull Request Checks
     runs-on: ubuntu-latest
-#    permissions: # uncomment with the SonarCloud steps below
-#      contents: read
-#      id-token: write
+    #    permissions: # uncomment with the SonarCloud steps below
+    #      contents: read
+    #      id-token: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+
+      # This repo is public: fail if it holds images, video, documents or .env files.
+      - name: Check for content files
+        run: npm run check:content
 
       - name: Test code and Create Test Coverage Reports
         uses: actions/setup-node@v7
