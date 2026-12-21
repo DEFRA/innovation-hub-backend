@@ -10,9 +10,13 @@ import { failAction } from '#/common/helpers/fail-action.js'
 import { pulse } from '#/plugins/pulse.js'
 import { requestTracing } from '#/plugins/request-tracing.js'
 import { securityHeaders } from '#/plugins/security-headers.js'
+import { serviceAuth } from '#/plugins/service-auth.js'
+import { useGlobalAgentsForWreck } from '#/common/helpers/proxy.js'
 import { metrics } from '@defra/cdp-metrics'
 
 export async function createServer() {
+  useGlobalAgentsForWreck()
+
   const server = Hapi.server({
     host: config.get('host'),
     port: config.get('port'),
@@ -43,6 +47,7 @@ export async function createServer() {
   // requestLogger  - automatically logs incoming requests
   // requestTracing - trace header logging and propagation
   // securityHeaders - X-Robots-Tag: noindex on every response
+  // serviceAuth    - every route needs a token from an allowed calling service, unless auth: false
   // secureContext  - loads CA certificates from environment config
   // pulse          - provides shutdown handlers
   // mongoDb        - sets up mongo connection pool and attaches to `server` and `request` objects
@@ -57,6 +62,13 @@ export async function createServer() {
     {
       plugin: mongoDb,
       options: config.get('mongo')
+    },
+    {
+      plugin: serviceAuth.plugin,
+      options: {
+        ...config.get('serviceAuth'),
+        cdpEnvironment: config.get('cdpEnvironment')
+      }
     },
     router
   ])
