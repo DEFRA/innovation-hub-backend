@@ -9,6 +9,7 @@ import { mongoDb } from '#/plugins/mongodb.js'
 import { failAction } from '#/common/helpers/fail-action.js'
 import { pulse } from '#/plugins/pulse.js'
 import { requestTracing } from '#/plugins/request-tracing.js'
+import { securityHeaders } from '#/plugins/security-headers.js'
 import { metrics } from '@defra/cdp-metrics'
 
 export async function createServer() {
@@ -41,6 +42,7 @@ export async function createServer() {
   // Hapi Plugins:
   // requestLogger  - automatically logs incoming requests
   // requestTracing - trace header logging and propagation
+  // securityHeaders - X-Robots-Tag: noindex on every response
   // secureContext  - loads CA certificates from environment config
   // pulse          - provides shutdown handlers
   // mongoDb        - sets up mongo connection pool and attaches to `server` and `request` objects
@@ -48,6 +50,7 @@ export async function createServer() {
   await server.register([
     requestLogger,
     requestTracing,
+    securityHeaders,
     metrics,
     secureContext,
     pulse,
