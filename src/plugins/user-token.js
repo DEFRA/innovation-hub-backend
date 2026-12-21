@@ -33,9 +33,14 @@ export const userToken = {
         },
         validate: (artifacts) => {
           const { oid, name, roles = [] } = artifacts.decoded.payload
+          // Entra puts the email in `email` only when configured to; `preferred_username` is
+          // the sign-in name, which for Defra accounts is the email address.
+          const email =
+            artifacts.decoded.payload.email ??
+            artifacts.decoded.payload.preferred_username
 
           return typeof oid === 'string' && Array.isArray(roles)
-            ? { isValid: true, credentials: { oid, name, roles } }
+            ? { isValid: true, credentials: { oid, name, email, roles } }
             : { isValid: false }
         }
       })
