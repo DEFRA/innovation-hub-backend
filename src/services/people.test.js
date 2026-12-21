@@ -1,6 +1,10 @@
 import { MongoClient } from 'mongodb'
 
-import { createPeopleIndexes, recordSignIn } from './people.js'
+import {
+  createPeopleIndexes,
+  findPeopleByEmail,
+  recordSignIn
+} from './people.js'
 
 describe('#people', () => {
   let client
@@ -87,5 +91,50 @@ describe('#people', () => {
     const indexes = await people().indexes()
 
     expect(indexes.map((index) => index.key)).toContainEqual({ email: 1 })
+  })
+
+  describe('#findPeopleByEmail', () => {
+    const signIn = (fields) =>
+      recordSignIn(db, { service: 'frontend', now: first, ...fields })
+
+    test('finds a person by email, whatever its case', async () => {
+      await signIn({ oid, name: 'Test Reader', email: 'reader@example.com' })
+
+      expect(await findPeopleByEmail(db, 'Reader@EXAMPLE.com')).toEqual([
+        {
+          oid,
+          name: 'Test Reader',
+          email: 'reader@example.com',
+          lastSignInAt: first
+        }
+      ])
+    })
+
+    test('finds no one for an email nobody signed in with', async () => {
+      await signIn({ oid, name: 'Test Reader', email: 'reader@example.com' })
+
+      expect(await findPeopleByEmail(db, 'someone@example.com')).toEqual([])
+    })
+
+    test('does not match part of an email', async () => {
+      await signIn({ oid, name: 'Test Reader', email: 'reader@example.com' })
+
+      expect(await findPeopleByEmail(db, 'reader@example')).toEqual([])
+    })
+
+    test('lists the most recent sign-in first if two accounts share an email', async () => {
+      const otherOid = '00000000-0000-4000-8000-000000000009'
+      await signIn({ oid, name: 'Old Account', email: 'reader@example.com' })
+      await signIn({
+        oid: otherOid,
+        name: 'New Account',
+        email: 'reader@example.com',
+        now: later
+      })
+
+      const found = await findPeopleByEmail(db, 'reader@example.com')
+
+      expect(found.map((person) => person.oid)).toEqual([otherOid, oid])
+    })
   })
 })
