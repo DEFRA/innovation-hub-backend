@@ -29,7 +29,9 @@ services:
       - '27017:27017'
     volumes:
       - ./compose/mongo:/docker-entrypoint-initdb.d:ro
-      - mongodb-data:/data
+      # The image keeps its databases in /data/db, which it declares as a volume: mounting there,
+      # not at /data, keeps them when the container is recreated
+      - mongodb-data:/data/db
     healthcheck:
       test: ["CMD", "mongosh", "--eval", "db.hello().ok"]
       interval: 10s

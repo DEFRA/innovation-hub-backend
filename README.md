@@ -72,7 +72,9 @@ sign-in stub stands in for Defra's Entra ID, and all content is made up.
 Then open <http://localhost:3000/>: you are sent to the sign-in stub. Sign in as one of the users
 below.
 
-To stop the stack, run `docker compose down` here. Add `-v` to remove MongoDB's data as well.
+To stop the stack, run `docker compose down` here. MongoDB's data is kept in the `mongodb-data`
+volume, so it survives stopping the stack and recreating its containers. Add `-v` to remove it
+as well; the backend seeds its made-up content again when it next starts.
 
 ### Ports
 
