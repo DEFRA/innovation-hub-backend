@@ -1,4 +1,4 @@
-# CDP Node.js Backend Template
+# innovation-hub-backend
 
 Core delivery platform Node.js Backend Template.
 
@@ -34,7 +34,7 @@ easier to use the Node Version Manager [nvm](https://github.com/creationix/nvm)
 To use the correct version of Node.js for this application, via nvm:
 
 ```bash
-cd cdp-node-backend-template
+cd innovation-hub-backend
 nvm use
 ```
 
@@ -180,13 +180,13 @@ No additional proxy configuration is required in the service.
 Build:
 
 ```bash
-docker build --no-cache --tag cdp-node-backend-template .
+docker build --no-cache --tag innovation-hub-backend .
 ```
 
 Run:
 
 ```bash
-docker run -e PORT=3001 -p 3001:3001 cdp-node-backend-template
+docker run -e PORT=3001 -p 3001:3001 innovation-hub-backend
 ```
 
 ### Docker Compose

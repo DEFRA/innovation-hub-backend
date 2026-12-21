@@ -39,7 +39,7 @@ services:
 
   ################################################################################
 
-  cdp-node-backend-template:
+  innovation-hub-backend:
     build:
       context: .
       target: development
