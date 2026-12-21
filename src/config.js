@@ -126,6 +126,49 @@ export const config = convict({
       default: 'x-cdp-request-id',
       env: 'TRACING_HEADER'
     }
+  },
+  serviceAuth: {
+    audience: {
+      doc: 'Audience callers must set on their web identity token',
+      format: String,
+      default: 'innovation-hub-backend',
+      env: 'SERVICE_AUTH_AUDIENCE'
+    },
+    issuer: {
+      doc: 'Issuer of web identity tokens, set by CDP',
+      format: String,
+      nullable: true,
+      default: null,
+      env: 'CDP_JWT_ISSUER'
+    },
+    jwksUri: {
+      doc: 'Public keys for web identity tokens, set by CDP',
+      format: String,
+      nullable: true,
+      default: null,
+      env: 'CDP_JWT_JWKS_URI'
+    },
+    awsAccount: {
+      doc: 'AWS account of the calling services, set by CDP',
+      format: String,
+      nullable: true,
+      default: null,
+      env: 'AWS_ACCOUNT'
+    },
+    allowedCallers: {
+      doc: 'Services allowed to call the backend',
+      format: Array,
+      default: ['innovation-hub-frontend', 'innovation-hub-admin'],
+      env: 'SERVICE_AUTH_ALLOWED_CALLERS'
+    },
+    developmentToken: {
+      doc: 'Local development only: a shared token used instead of web identity tokens, which local AWS emulators cannot issue. Refused in any CDP environment.',
+      format: String,
+      nullable: true,
+      sensitive: true,
+      default: null,
+      env: 'SERVICE_AUTH_DEVELOPMENT_TOKEN'
+    }
   }
 })
 

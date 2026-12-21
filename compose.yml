@@ -74,6 +74,8 @@ services:
       PORT: 3001
       NODE_ENV: development
       MONGO_URI: mongodb://mongodb:27017/
+      # Local only: AWS emulators cannot issue web identity tokens. Callers send the same made-up value.
+      SERVICE_AUTH_DEVELOPMENT_TOKEN: local-development-token
     networks:
       - cdp-tenant
     volumes:
