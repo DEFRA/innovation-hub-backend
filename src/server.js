@@ -12,6 +12,7 @@ import { requestTracing } from '#/plugins/request-tracing.js'
 import { securityHeaders } from '#/plugins/security-headers.js'
 import { serviceAuth } from '#/plugins/service-auth.js'
 import { userToken } from '#/plugins/user-token.js'
+import { seedFixturesOnStart } from '#/plugins/seed-fixtures.js'
 import { useGlobalAgentsForWreck } from '#/common/helpers/proxy.js'
 import { metrics } from '@defra/cdp-metrics'
 
@@ -53,6 +54,7 @@ export async function createServer() {
   // secureContext  - loads CA certificates from environment config
   // pulse          - provides shutdown handlers
   // mongoDb        - sets up mongo connection pool and attaches to `server` and `request` objects
+  // seedFixtures   - seeds made-up content at start-up when SEED_FIXTURES is on (local and dev only)
   // router         - routes used in the app
   await server.register([
     requestLogger,
@@ -64,6 +66,13 @@ export async function createServer() {
     {
       plugin: mongoDb,
       options: config.get('mongo')
+    },
+    {
+      plugin: seedFixturesOnStart.plugin,
+      options: {
+        enabled: config.get('seedFixtures'),
+        cdpEnvironment: config.get('cdpEnvironment')
+      }
     },
     {
       plugin: serviceAuth.plugin,

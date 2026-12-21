@@ -170,6 +170,12 @@ export const config = convict({
       env: 'SERVICE_AUTH_DEVELOPMENT_TOKEN'
     }
   },
+  seedFixtures: {
+    doc: 'Seed made-up fixture content at start-up. Local and dev only: the server refuses to start with it on elsewhere.',
+    format: Boolean,
+    default: false,
+    env: 'SEED_FIXTURES'
+  },
   userToken: {
     issuer: {
       doc: 'Issuer of the Entra access tokens callers forward. Defaults to the local sign-in stub.',

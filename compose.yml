@@ -78,6 +78,8 @@ services:
       SERVICE_AUTH_DEVELOPMENT_TOKEN: local-development-token
       # The container reaches the sign-in stub by its service name; the issuer stays localhost.
       USER_TOKEN_JWKS_URI: http://entra-stub:8180/entra/jwks
+      # Seeds a made-up content version, so /content/active has something to return.
+      SEED_FIXTURES: true
     networks:
       - cdp-tenant
     volumes:
