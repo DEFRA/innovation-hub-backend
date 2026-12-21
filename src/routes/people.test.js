@@ -2,7 +2,7 @@ import Hapi from '@hapi/hapi'
 import { MongoClient } from 'mongodb'
 
 import { people } from './people.js'
-import { createPeopleIndexes } from '#/services/people.js'
+import { createPeopleIndexes, recordSignIn } from '#/services/people.js'
 import { roles, userToken } from '#/plugins/user-token.js'
 import {
   audience,
@@ -12,7 +12,7 @@ import {
   userTokenHeader
 } from '#/common/test-helpers/user-tokens.js'
 
-describe('POST /people/sign-ins', () => {
+describe('people routes', () => {
   let client
   let db
   let jwksServer
@@ -48,65 +48,137 @@ describe('POST /people/sign-ins', () => {
     await client.close()
   })
 
-  const signIn = (headers, payload = { service: 'frontend' }) =>
-    server.inject({ method: 'POST', url: '/people/sign-ins', headers, payload })
+  describe('POST /people/sign-ins', () => {
+    const signIn = (headers, payload = { service: 'frontend' }) =>
+      server.inject({
+        method: 'POST',
+        url: '/people/sign-ins',
+        headers,
+        payload
+      })
 
-  const person = () =>
-    db
-      .collection('people')
-      .findOne({ _id: '00000000-0000-4000-8000-000000000001' })
+    const person = () =>
+      db
+        .collection('people')
+        .findOne({ _id: '00000000-0000-4000-8000-000000000001' })
 
-  test('records a reader from their token', async () => {
-    const response = await signIn(userTokenHeader(makeToken()))
+    test('records a reader from their token', async () => {
+      const response = await signIn(userTokenHeader(makeToken()))
 
-    expect(response.statusCode).toBe(204)
-    expect(await person()).toMatchObject({
-      name: 'Test Reader',
-      email: 'reader@example.com',
-      lastService: 'frontend'
+      expect(response.statusCode).toBe(204)
+      expect(await person()).toMatchObject({
+        name: 'Test Reader',
+        email: 'reader@example.com',
+        lastService: 'frontend'
+      })
+    })
+
+    test('records an admin signing in to the admin service', async () => {
+      const response = await signIn(
+        userTokenHeader(makeToken({ roles: [roles.reader, roles.admin] })),
+        { service: 'admin' }
+      )
+
+      expect(response.statusCode).toBe(204)
+      expect(await person()).toMatchObject({ lastService: 'admin' })
+    })
+
+    test('uses preferred_username when the token has no email', async () => {
+      await signIn(
+        userTokenHeader(
+          makeToken({
+            email: undefined,
+            preferred_username: 'Reader@Example.com'
+          })
+        )
+      )
+
+      expect(await person()).toMatchObject({ email: 'reader@example.com' })
+    })
+
+    test.each([
+      ['no user token', {}, 401],
+      ['a person with no role', userTokenHeader(makeToken({ roles: [] })), 403]
+    ])('refuses %s and records nothing', async (_name, headers, statusCode) => {
+      const response = await signIn(headers)
+
+      expect(response.statusCode).toBe(statusCode)
+      expect(await person()).toBeNull()
+    })
+
+    test.each([
+      ['an unknown service', { service: 'elsewhere' }],
+      ['no service', {}]
+    ])('refuses %s with 400', async (_name, payload) => {
+      const response = await signIn(userTokenHeader(makeToken()), payload)
+
+      expect(response.statusCode).toBe(400)
+      expect(await person()).toBeNull()
     })
   })
 
-  test('records an admin signing in to the admin service', async () => {
-    const response = await signIn(
-      userTokenHeader(makeToken({ roles: [roles.reader, roles.admin] })),
-      { service: 'admin' }
-    )
+  describe('GET /people', () => {
+    const adminToken = () =>
+      userTokenHeader(makeToken({ roles: [roles.reader, roles.admin] }))
+    const find = (email, headers = adminToken()) =>
+      server.inject({
+        url: `/people?email=${encodeURIComponent(email)}`,
+        headers
+      })
 
-    expect(response.statusCode).toBe(204)
-    expect(await person()).toMatchObject({ lastService: 'admin' })
-  })
+    beforeEach(async () => {
+      await recordSignIn(db, {
+        oid: '00000000-0000-4000-8000-000000000001',
+        name: 'Test Reader',
+        email: 'reader@example.com',
+        service: 'frontend',
+        now: new Date('2026-01-02T09:00:00Z')
+      })
+    })
 
-  test('uses preferred_username when the token has no email', async () => {
-    await signIn(
-      userTokenHeader(
-        makeToken({
-          email: undefined,
-          preferred_username: 'Reader@Example.com'
-        })
+    test('finds a person by email, whatever its case', async () => {
+      const response = await find('Reader@Example.com')
+
+      expect(response.statusCode).toBe(200)
+      expect(response.result).toEqual([
+        {
+          oid: '00000000-0000-4000-8000-000000000001',
+          name: 'Test Reader',
+          email: 'reader@example.com',
+          lastSignInAt: new Date('2026-01-02T09:00:00Z')
+        }
+      ])
+      expect(JSON.parse(response.payload)[0].lastSignInAt).toBe(
+        '2026-01-02T09:00:00.000Z'
       )
-    )
+    })
 
-    expect(await person()).toMatchObject({ email: 'reader@example.com' })
-  })
+    test('answers an empty list when nobody signed in with that email', async () => {
+      const response = await find('someone@example.com')
 
-  test.each([
-    ['no user token', {}, 401],
-    ['a person with no role', userTokenHeader(makeToken({ roles: [] })), 403]
-  ])('refuses %s and records nothing', async (_name, headers, statusCode) => {
-    const response = await signIn(headers)
+      expect(response.statusCode).toBe(200)
+      expect(response.result).toEqual([])
+    })
 
-    expect(response.statusCode).toBe(statusCode)
-    expect(await person()).toBeNull()
-  })
+    test.each([
+      ['no user token', {}, 401],
+      ['a reader', userTokenHeader(makeToken()), 403],
+      ['a person with no role', userTokenHeader(makeToken({ roles: [] })), 403]
+    ])('refuses %s', async (_name, headers, statusCode) => {
+      const response = await find('reader@example.com', headers)
 
-  test.each([
-    ['an unknown service', { service: 'elsewhere' }],
-    ['no service', {}]
-  ])('refuses %s with 400', async (_name, payload) => {
-    const response = await signIn(userTokenHeader(makeToken()), payload)
+      expect(response.statusCode).toBe(statusCode)
+      expect(response.payload).not.toContain('reader@example.com')
+    })
 
-    expect(response.statusCode).toBe(400)
-    expect(await person()).toBeNull()
+    test.each([
+      ['no email', '/people'],
+      ['something that is not an email', '/people?email=reader'],
+      ['a query operator', '/people?email[$ne]=x']
+    ])('refuses %s with 400', async (_name, url) => {
+      const response = await server.inject({ url, headers: adminToken() })
+
+      expect(response.statusCode).toBe(400)
+    })
   })
 })

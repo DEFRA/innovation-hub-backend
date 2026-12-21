@@ -203,11 +203,12 @@ git config --global core.autocrlf false
 
 ## API endpoints
 
-| Endpoint                 | Needs                              | Description                             |
-| :----------------------- | :--------------------------------- | :-------------------------------------- |
-| `GET: /health`           | Nothing                            | Health                                  |
-| `GET: /content/active`   | Service token                      | The active content version              |
-| `POST: /people/sign-ins` | Service token, user token and role | Records a person's sign-in to a service |
+| Endpoint                 | Needs                                 | Description                                            |
+| :----------------------- | :------------------------------------ | :----------------------------------------------------- |
+| `GET: /health`           | Nothing                               | Health                                                 |
+| `GET: /content/active`   | Service token                         | The active content version                             |
+| `GET: /people?email=`    | Service token, user token, admin role | People who have signed in with that email, in any case |
+| `POST: /people/sign-ins` | Service token, user token and role    | Records a person's sign-in to a service                |
 
 ## Development helpers
 

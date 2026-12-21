@@ -33,3 +33,21 @@ export async function recordSignIn(
     { upsert: true }
   )
 }
+
+/**
+ * Finds the people who signed in with this email, ignoring case: emails are stored lower case.
+ * Returns the fields an admin needs to pick a person (contracts/backend-api.yaml `Person`).
+ */
+export async function findPeopleByEmail(db, email) {
+  const found = await collection(db)
+    .find({ email: email.toLowerCase() })
+    .sort({ lastSignInAt: -1 })
+    .toArray()
+
+  return found.map(({ _id, name, email: storedEmail, lastSignInAt }) => ({
+    oid: _id,
+    name,
+    email: storedEmail,
+    lastSignInAt
+  }))
+}
