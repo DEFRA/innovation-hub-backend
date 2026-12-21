@@ -1,0 +1,42 @@
+{
+  "interactiveLogin": true,
+  "tokenCallbacks": [
+    {
+      "issuerId": "entra",
+      "requestMappings": [
+        {
+          "requestParam": "subject",
+          "match": "reader",
+          "claims": {
+            "oid": "00000000-0000-4000-8000-000000000001",
+            "name": "Test Reader",
+            "email": "reader@example.com",
+            "preferred_username": "reader@example.com",
+            "roles": ["Innovation.Reader"]
+          }
+        },
+        {
+          "requestParam": "subject",
+          "match": "admin",
+          "claims": {
+            "oid": "00000000-0000-4000-8000-000000000002",
+            "name": "Test Admin",
+            "email": "admin@example.com",
+            "preferred_username": "admin@example.com",
+            "roles": ["Innovation.Reader", "Innovation.Admin"]
+          }
+        },
+        {
+          "requestParam": "subject",
+          "match": ".*",
+          "claims": {
+            "oid": "00000000-0000-4000-8000-000000000003",
+            "name": "Test No Role",
+            "email": "${subject}@example.com",
+            "preferred_username": "${subject}@example.com"
+          }
+        }
+      ]
+    }
+  ]
+}

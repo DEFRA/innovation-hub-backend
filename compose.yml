@@ -37,6 +37,21 @@ services:
       retries: 3
       start_period: 30s
 
+  # Stands in for Microsoft Entra ID locally. Sign in as reader, admin or any other name (no roles).
+  # Issuer: http://localhost:8180/entra. Containers fetch its keys from http://entra-stub:8180/entra/jwks.
+  # See: https://github.com/navikt/mock-oauth2-server
+  entra-stub:
+    image: ghcr.io/navikt/mock-oauth2-server:8.1.0
+    ports:
+      - '8180:8180'
+    environment:
+      SERVER_PORT: 8180
+      JSON_CONFIG_PATH: /oidc/config.json
+    volumes:
+      - ./compose/oidc:/oidc:ro
+    networks:
+      - cdp-tenant
+
   ################################################################################
 
   innovation-hub-backend:
