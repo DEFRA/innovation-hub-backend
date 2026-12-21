@@ -169,6 +169,26 @@ export const config = convict({
       default: null,
       env: 'SERVICE_AUTH_DEVELOPMENT_TOKEN'
     }
+  },
+  userToken: {
+    issuer: {
+      doc: 'Issuer of the Entra access tokens callers forward. Defaults to the local sign-in stub.',
+      format: String,
+      default: 'http://localhost:8180/entra',
+      env: 'USER_TOKEN_ISSUER'
+    },
+    jwksUri: {
+      doc: 'Public keys for those tokens. Defaults to the local sign-in stub.',
+      format: String,
+      default: 'http://localhost:8180/entra/jwks',
+      env: 'USER_TOKEN_JWKS_URI'
+    },
+    audience: {
+      doc: "Audience of those tokens: the Hub's Entra app registration client ID",
+      format: String,
+      default: 'innovation-hub',
+      env: 'USER_TOKEN_AUDIENCE'
+    }
   }
 })
 

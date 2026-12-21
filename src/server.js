@@ -11,6 +11,7 @@ import { pulse } from '#/plugins/pulse.js'
 import { requestTracing } from '#/plugins/request-tracing.js'
 import { securityHeaders } from '#/plugins/security-headers.js'
 import { serviceAuth } from '#/plugins/service-auth.js'
+import { userToken } from '#/plugins/user-token.js'
 import { useGlobalAgentsForWreck } from '#/common/helpers/proxy.js'
 import { metrics } from '@defra/cdp-metrics'
 
@@ -48,6 +49,7 @@ export async function createServer() {
   // requestTracing - trace header logging and propagation
   // securityHeaders - X-Robots-Tag: noindex on every response
   // serviceAuth    - every route needs a token from an allowed calling service, unless auth: false
+  // userToken      - the person's Entra token, for routes that check roles with requireRole
   // secureContext  - loads CA certificates from environment config
   // pulse          - provides shutdown handlers
   // mongoDb        - sets up mongo connection pool and attaches to `server` and `request` objects
@@ -69,6 +71,10 @@ export async function createServer() {
         ...config.get('serviceAuth'),
         cdpEnvironment: config.get('cdpEnvironment')
       }
+    },
+    {
+      plugin: userToken.plugin,
+      options: config.get('userToken')
     },
     router
   ])

@@ -30,6 +30,14 @@ describe('local sign-in stub users', () => {
     expect(claimsFor('someone-else').roles).toBeUndefined()
   })
 
+  test('every token has the client ID as its audience, as Entra gives', () => {
+    for (const username of ['reader', 'admin', 'someone-else']) {
+      // The stub's own placeholder, which it fills with the requesting client's ID
+      // eslint-disable-next-line no-template-curly-in-string
+      expect(claimsFor(username).aud).toBe('${clientId}')
+    }
+  })
+
   test('every user has an object ID, name and made-up email', () => {
     for (const username of ['reader', 'admin', 'someone-else']) {
       const claims = claimsFor(username)

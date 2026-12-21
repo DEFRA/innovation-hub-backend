@@ -42,7 +42,7 @@ async function registerWebIdentityToken(server, options) {
     ])
   )
 
-  await server.register(Jwt)
+  await server.register(Jwt, { once: true })
 
   server.auth.strategy(serviceAuthStrategy, 'jwt', {
     keys: { uri: jwksUri, algorithms: ['RS256'] },
