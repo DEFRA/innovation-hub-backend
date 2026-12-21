@@ -4,6 +4,12 @@ Core delivery platform Node.js Backend Template.
 
 - [Requirements](#requirements)
   - [Node.js](#nodejs)
+- [Local stack](#local-stack)
+  - [Start order](#start-order)
+  - [Ports](#ports)
+  - [Sign-in stub users](#sign-in-stub-users)
+  - [Made-up content and media](#made-up-content-and-media)
+  - [Development service token](#development-service-token)
 - [Local development](#local-development)
   - [Setup](#setup)
   - [Development](#development)
@@ -37,6 +43,91 @@ To use the correct version of Node.js for this application, via nvm:
 cd innovation-hub-backend
 nvm use
 ```
+
+## Local stack
+
+The whole platform runs on your machine: this service and its stores in Docker, and the frontend
+([innovation-hub-frontend](https://github.com/DEFRA/innovation-hub-frontend)) and admin service
+([innovation-hub-admin](https://github.com/DEFRA/innovation-hub-admin)) with `npm run dev`. A
+sign-in stub stands in for Defra's Entra ID, and all content is made up.
+
+### Start order
+
+1. This service and its stores, from this repo:
+
+   ```bash
+   docker compose up --build -d
+   ```
+
+   The backend runs in a container with `npm run dev`, and reloads when you change `src`. Check it
+   answers:
+
+   ```bash
+   curl localhost:3001/health
+   ```
+
+2. The frontend, from its repo: `npm run dev`. It answers on port 3000.
+3. The admin service, from its repo: `PORT=3002 npm run dev`.
+
+Then open <http://localhost:3000/>: you are sent to the sign-in stub. Sign in as one of the users
+below.
+
+To stop the stack, run `docker compose down` here. Add `-v` to remove MongoDB's data as well.
+
+### Ports
+
+| Port  | What                                                                                  |
+| :---- | :------------------------------------------------------------------------------------ |
+| 3000  | Frontend                                                                              |
+| 3001  | This service                                                                          |
+| 3002  | Admin service                                                                         |
+| 4566  | Floci, standing in for AWS (S3, SQS, SNS)                                             |
+| 6379  | Redis, for the frontend's and admin service's sessions when they run with `npm start` |
+| 8180  | Sign-in stub ([mock-oauth2-server](https://github.com/navikt/mock-oauth2-server))     |
+| 27017 | MongoDB                                                                               |
+
+Nothing else may be listening on these ports.
+
+### Sign-in stub users
+
+The stub's sign-in page asks for a user name. Its issuer is `http://localhost:8180/entra`, and its
+users are set in [compose/oidc/config.json](./compose/oidc/config.json):
+
+| User name      | Roles                                   | Can reach                          |
+| :------------- | :-------------------------------------- | :--------------------------------- |
+| `reader`       | `Innovation.Reader`                     | The frontend                       |
+| `admin`        | `Innovation.Reader`, `Innovation.Admin` | The frontend and the admin service |
+| any other name | none                                    | Only the access-refused page       |
+
+Each has a fixed made-up object ID and an `@example.com` email address. There are no passwords.
+
+### Made-up content and media
+
+- `SEED_FIXTURES: true` in [compose.yml](./compose.yml) seeds one made-up content version into
+  MongoDB at start-up, so `GET /content/active` has something to return. The service refuses to
+  start with it on outside local development and the dev environment.
+- Floci's start-up script, [compose/floci/start.d/](./compose/floci/start.d/), creates the
+  versioned `innovation-hub-media` bucket with one made-up image, `fixtures/sample.jpg`.
+
+Never load real content into a committed file: this repo is public.
+
+### Development service token
+
+In CDP, the frontend and admin service prove who they are with AWS web identity tokens. Local AWS
+emulators cannot issue them, so locally a shared made-up token stands in:
+
+- `SERVICE_AUTH_DEVELOPMENT_TOKEN: local-development-token` in [compose.yml](./compose.yml) turns
+  the switch on. Callers send `Authorization: Bearer local-development-token`; the frontend and
+  admin service send it when their `BACKEND_DEVELOPMENT_TOKEN` is set to the same value.
+- The service refuses to start with it set in any CDP environment, so it cannot reach dev or
+  production.
+
+```bash
+curl -H 'Authorization: Bearer local-development-token' localhost:3001/content/active
+```
+
+Routes that act for a person also need their Entra access token in `x-user-token`; the frontend
+and admin service forward it after sign-in.
 
 ## Local development
 
@@ -112,11 +203,11 @@ git config --global core.autocrlf false
 
 ## API endpoints
 
-| Endpoint             | Description                    |
-| :------------------- | :----------------------------- |
-| `GET: /health`       | Health                         |
-| `GET: /example    `  | Example API (remove as needed) |
-| `GET: /example/<id>` | Example API (remove as needed) |
+| Endpoint                 | Needs                              | Description                             |
+| :----------------------- | :--------------------------------- | :-------------------------------------- |
+| `GET: /health`           | Nothing                            | Health                                  |
+| `GET: /content/active`   | Service token                      | The active content version              |
+| `POST: /people/sign-ins` | Service token, user token and role | Records a person's sign-in to a service |
 
 ## Development helpers
 
@@ -196,8 +287,10 @@ A local environment with:
 - Floci for AWS services (S3, SQS, SNS etc)
 - Redis
 - MongoDB
+- The sign-in stub
 - This service.
-- A commented out frontend example.
+
+See [Local stack](#local-stack) for how to use it with the frontend and admin service.
 
 ```bash
 docker compose up --build -d
