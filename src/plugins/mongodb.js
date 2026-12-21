@@ -1,6 +1,8 @@
 import { MongoClient } from 'mongodb'
 import { LockManager } from 'mongo-locks'
 
+import { createContentVersionIndexes } from '#/services/content-versions.js'
+
 export const mongoDb = {
   plugin: {
     name: 'mongodb',
@@ -41,6 +43,5 @@ export const mongoDb = {
 async function createIndexes(db) {
   await db.collection('mongo-locks').createIndex({ id: 1 })
 
-  // Example of how to create a mongodb index. Remove as required
-  await db.collection('example-data').createIndex({ id: 1 })
+  await createContentVersionIndexes(db)
 }
