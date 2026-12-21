@@ -76,6 +76,8 @@ services:
       MONGO_URI: mongodb://mongodb:27017/
       # Local only: AWS emulators cannot issue web identity tokens. Callers send the same made-up value.
       SERVICE_AUTH_DEVELOPMENT_TOKEN: local-development-token
+      # The container reaches the sign-in stub by its service name; the issuer stays localhost.
+      USER_TOKEN_JWKS_URI: http://entra-stub:8180/entra/jwks
     networks:
       - cdp-tenant
     volumes:

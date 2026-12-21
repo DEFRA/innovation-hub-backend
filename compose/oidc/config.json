@@ -8,6 +8,7 @@
           "requestParam": "subject",
           "match": "reader",
           "claims": {
+            "aud": "${clientId}",
             "oid": "00000000-0000-4000-8000-000000000001",
             "name": "Test Reader",
             "email": "reader@example.com",
@@ -19,6 +20,7 @@
           "requestParam": "subject",
           "match": "admin",
           "claims": {
+            "aud": "${clientId}",
             "oid": "00000000-0000-4000-8000-000000000002",
             "name": "Test Admin",
             "email": "admin@example.com",
@@ -30,6 +32,7 @@
           "requestParam": "subject",
           "match": ".*",
           "claims": {
+            "aud": "${clientId}",
             "oid": "00000000-0000-4000-8000-000000000003",
             "name": "Test No Role",
             "email": "${subject}@example.com",
