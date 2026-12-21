@@ -1,6 +1,5 @@
 import Hapi from '@hapi/hapi'
 import { MongoClient } from 'mongodb'
-import { LockManager } from 'mongo-locks'
 
 import { seedFixturesOnStart } from './seed-fixtures.js'
 import {
@@ -34,11 +33,10 @@ describe('#seedFixturesOnStart', () => {
         name: 'mongodb',
         register(srv) {
           srv.decorate('server', 'db', db)
-          srv.decorate(
-            'server',
-            'locker',
-            new LockManager(db.collection('mongo-locks'))
-          )
+          // Real locking is tested with the seeding service; here the lock is always free.
+          srv.decorate('server', 'locker', {
+            lock: async () => ({ free: async () => true })
+          })
           srv.decorate('server', 'logger', { info: vi.fn() })
         }
       }
