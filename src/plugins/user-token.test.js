@@ -1,65 +1,29 @@
-import { generateKeyPairSync } from 'node:crypto'
 import Hapi from '@hapi/hapi'
-import Jwt from '@hapi/jwt'
 
 import { requireRole, roles, userToken } from './user-token.js'
+import {
+  audience,
+  issuer,
+  makeKey,
+  makeToken,
+  startJwksServer,
+  userTokenHeader
+} from '#/common/test-helpers/user-tokens.js'
 
-const issuer = 'https://made-up-tenant.example.com/v2.0'
-const audience = 'made-up-client-id'
-
-function makeKey(kid) {
-  const { privateKey, publicKey } = generateKeyPairSync('rsa', {
-    modulusLength: 2048
-  })
-  return {
-    kid,
-    privateKey: privateKey.export({ type: 'pkcs8', format: 'pem' }),
-    jwk: {
-      ...publicKey.export({ format: 'jwk' }),
-      kid,
-      alg: 'RS256',
-      use: 'sig'
-    }
-  }
-}
-
-const trustedKey = makeKey('trusted')
 const otherKey = makeKey('other')
-
-function makeToken(claims = {}, { key = trustedKey, ttlSec = 300 } = {}) {
-  return Jwt.token.generate(
-    {
-      iss: issuer,
-      aud: audience,
-      oid: '00000000-0000-4000-8000-000000000001',
-      name: 'Test Reader',
-      roles: [roles.reader],
-      ...claims
-    },
-    { key: key.privateKey, algorithm: 'RS256' },
-    { header: { kid: key.kid }, ttlSec }
-  )
-}
-
-const userTokenHeader = (token) => ({ 'x-user-token': `Bearer ${token}` })
 
 describe('#userToken', () => {
   let jwksServer
   let server
 
   beforeAll(async () => {
-    jwksServer = Hapi.server({ host: 'localhost', port: 0 })
-    jwksServer.route({
-      method: 'GET',
-      path: '/keys',
-      handler: () => ({ keys: [trustedKey.jwk] })
-    })
-    await jwksServer.start()
+    const jwks = await startJwksServer()
+    jwksServer = jwks.server
 
     server = Hapi.server()
     await server.register({
       plugin: userToken.plugin,
-      options: { issuer, audience, jwksUri: `${jwksServer.info.uri}/keys` }
+      options: { issuer, audience, jwksUri: jwks.jwksUri }
     })
     const handler = (request) => request.pre.user
     server.route([
@@ -93,8 +57,23 @@ describe('#userToken', () => {
     expect(response.result).toEqual({
       oid: '00000000-0000-4000-8000-000000000001',
       name: 'Test Reader',
+      email: 'reader@example.com',
       roles: [roles.reader]
     })
+  })
+
+  test('takes the email from preferred_username when there is no email claim', async () => {
+    const response = await post(
+      '/for-readers',
+      userTokenHeader(
+        makeToken({
+          email: undefined,
+          preferred_username: 'Reader@Example.com'
+        })
+      )
+    )
+
+    expect(response.result.email).toBe('Reader@Example.com')
   })
 
   test('accepts any one of the allowed roles', async () => {
