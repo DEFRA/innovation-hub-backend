@@ -17,12 +17,16 @@ import { validateItem } from './kinds/index.js'
 
 export const knownFormatVersions = [1]
 
+// Sizes count a megabyte as 1000 * 1000 bytes, as CDP's uploader does, so the package limit here
+// and the one the uploader enforces read the same.
+const megabyte = 1000 * 1000
+
 export const limits = {
-  packageSize: 250 * 1024 * 1024,
-  totalSize: 1024 * 1024 * 1024,
+  packageSize: 100 * megabyte,
+  totalSize: 1000 * megabyte,
   entries: 5000,
-  jsonSize: 50 * 1024 * 1024,
-  mediaFileSize: 50 * 1024 * 1024,
+  jsonSize: 50 * megabyte,
+  mediaFileSize: 50 * megabyte,
   reportedErrors: 200
 }
 
@@ -483,5 +487,5 @@ function sha256(buffer) {
 }
 
 function megabytes(bytes) {
-  return `${bytes / 1024 / 1024} MB`
+  return `${bytes / megabyte} MB`
 }

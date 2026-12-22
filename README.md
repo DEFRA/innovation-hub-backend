@@ -121,6 +121,9 @@ Each has a fixed made-up object ID and an `@example.com` email address. There ar
   a key made from their contents, and uploaded content packages under `imports/`. `MEDIA_BUCKET`
   names the bucket, and locally `MEDIA_LOCAL_ENDPOINT` points at the emulator (`http://floci:4566`
   from the container).
+- Content packages are uploaded through CDP's uploader, which scans them before they reach the
+  bucket. Only the backend calls the uploader, at `UPLOADER_URL`; a package is a zip of at most
+  100 MB.
 - Imports of content packages are kept in the `contentImports` collection for 90 days. Only one is
   open at a time, and checking and loading run under the `content-import` lock, so a version left
   half-built by a stopped service is marked failed before the next import.
