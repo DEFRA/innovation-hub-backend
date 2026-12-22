@@ -293,8 +293,20 @@ async function carryOn(db, { mediaStore, logger, id, now, found, lock }) {
 }
 
 /** The details of a version that come from the package's package.json. */
-export function versionDetails({ contentHash, snapshotCommit, deltaCommit }) {
-  return { contentHash, snapshotCommit, deltaCommit }
+export function versionDetails({
+  contentHash,
+  snapshotCommit,
+  deltaCommit,
+  createdAt
+}) {
+  // The manifest's createdAt is the date of the content's commit in the Hub's copy, not of the
+  // export, so pages can say how current the content is
+  return {
+    contentHash,
+    snapshotCommit,
+    deltaCommit,
+    contentDate: new Date(createdAt)
+  }
 }
 
 /**

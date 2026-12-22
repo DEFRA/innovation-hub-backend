@@ -86,7 +86,8 @@ export async function createContentVersion(
     importedBy,
     contentHash,
     snapshotCommit,
-    deltaCommit
+    deltaCommit,
+    contentDate
   }
 ) {
   if (!contentVersionSources.includes(source)) {
@@ -99,7 +100,8 @@ export async function createContentVersion(
       importedBy,
       contentHash,
       snapshotCommit,
-      deltaCommit
+      deltaCommit,
+      contentDate
     }).filter(([, value]) => value !== undefined)
   )
 
@@ -327,6 +329,7 @@ function toContentVersion(version, { active }) {
     status,
     snapshotCommit,
     deltaCommit,
+    contentDate,
     counts
   } = version
 
@@ -334,6 +337,9 @@ function toContentVersion(version, { active }) {
     id: _id,
     source,
     createdAt,
+    // When the content itself is from: its package's date, or, for versions imported before
+    // versions kept it, when it was imported
+    contentDate: contentDate ?? createdAt,
     status,
     active,
     ...(snapshotCommit && { snapshotCommit }),
