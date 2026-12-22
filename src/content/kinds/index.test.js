@@ -241,7 +241,7 @@ describe('#kinds', () => {
         smallestMeaningfulExperiment: 'A made-up first step.',
         stillNeedToLearn: ['A made-up unknown'],
         anticipateFocus: 'A made-up focus.',
-        illustration: 'a-made-up-drawing',
+        illustration: 'media/illustrations/a-made-up-drawing.svg',
         cardVariant: 'a',
         cardColour: 'yellow',
         exportVisibility: { internal: true, shareable: false },
@@ -391,14 +391,18 @@ describe('#kinds', () => {
         theIdea: prose('A made-up idea.'),
         example: {
           scene: prose('A made-up scene in {{currentYear}}.'),
-          illustration: 'made-up',
-          video: 'media/assets/made-up.mp4',
+          illustration: 'media/illustrations/made-up.svg',
+          video: {
+            media: 'media/assets/made-up.mp4',
+            poster: 'media/assets/made-up-poster.jpg',
+            captions: 'media/assets/made-up.vtt'
+          },
           variants: [
             {
               id: 2,
               label: 'Another view',
               scene: prose('Another made-up scene.'),
-              illustration: 'made-up',
+              illustration: 'media/illustrations/made-up.svg',
               linksTo: 3
             }
           ]
@@ -431,7 +435,7 @@ describe('#kinds', () => {
             line: 'Made up.',
             reachFor: 'Made-up reasons.',
             limit: 'Made-up limits.',
-            illustration: 'made-up'
+            illustration: 'media/illustrations/made-up.svg'
           }
         ],
         examplesNote: 'A made-up note.',
@@ -591,12 +595,12 @@ describe('#kinds', () => {
               problem: 'Plain text',
               example: {
                 ...experiment().data.example,
-                video: 'media/assets/made-up.png'
+                video: { media: 'media/assets/made-up.png' }
               }
             })
           )
         )
-      ).toEqual(['data.role', 'data.problem', 'data.example.video'])
+      ).toEqual(['data.role', 'data.problem', 'data.example.video.media'])
       expect(fieldsOf(validateItem(area({ template: 'made-up' })))).toEqual([
         'data.template'
       ])
@@ -885,6 +889,23 @@ describe('#kinds', () => {
             '"path" must be /inspired-by/made-up-person/2 for this personStory'
         }
       ])
+    })
+
+    test('accepts the artwork a poster draws, by name, and refuses a name that is not a field name', () => {
+      const artwork = {
+        portraitGlow: 'media/stories/made-up-person/portrait-glow.svg',
+        tableGroup1: 'media/stories/made-up-person/table/group-1.svg'
+      }
+      expect(validateItem(story('steps', { artwork }))).toEqual([])
+      expect(
+        fieldsOf(
+          validateItem(
+            story('steps', {
+              artwork: { 'portrait-glow': artwork.portraitGlow }
+            })
+          )
+        )
+      ).toEqual(['data.artwork.portrait-glow'])
     })
 
     test("refuses an unknown layout, and another layout's fields", () => {

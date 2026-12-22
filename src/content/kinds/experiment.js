@@ -1,7 +1,14 @@
 import Joi from 'joi'
 
 import { blocks } from '../blocks.js'
-import { ideaNumber, mediaPath, text, token } from './fields.js'
+import {
+  ideaNumber,
+  illustration,
+  mediaPath,
+  text,
+  token,
+  video
+} from './fields.js'
 
 const texts = Joi.array().items(text)
 
@@ -15,10 +22,6 @@ export const experimentRoles = [
   'wildcard',
   'basic'
 ]
-
-const video = mediaPath
-  .pattern(/\.mp4$/)
-  .messages({ 'string.pattern.base': '{{#label}} must be an MP4 video' })
 
 /**
  * An experiment with a page of its own, at /experiment/<key>: one of the curated pack's, or one of
@@ -40,15 +43,15 @@ export const experiment = {
     // Without a scene of its own, an experiment's page shows its original experiment's example
     example: Joi.object({
       scene: blocks,
-      illustration: token.required(),
-      video,
+      illustration: illustration.required(),
+      video: Joi.object(video),
       variants: Joi.array()
         .items(
           Joi.object({
             id: ideaNumber.required(),
             label: text.required(),
             scene: blocks.required(),
-            illustration: token.required(),
+            illustration: illustration.required(),
             linksTo: ideaNumber
           })
         )
@@ -84,7 +87,7 @@ export const experiment = {
         line: text.required(),
         reachFor: text.required(),
         limit: text.required(),
-        illustration: token.required()
+        illustration: illustration.required()
       })
     ),
     examplesNote: text,

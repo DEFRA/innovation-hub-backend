@@ -97,7 +97,12 @@ describe('#blocks', () => {
         [
           paragraph({ text: 'Before.' }),
           { type: 'break' },
-          { type: 'video', media: 'media/assets/made-up.mp4' },
+          {
+            type: 'video',
+            media: 'media/assets/made-up.mp4',
+            poster: 'media/assets/made-up-poster.jpg',
+            captions: 'media/assets/made-up.vtt'
+          },
           { type: 'diagram', name: 'a-made-up-diagram' },
           paragraph({ text: 'After.' })
         ]
@@ -148,6 +153,28 @@ describe('#blocks', () => {
         'a video that is not an MP4',
         [{ type: 'video', media: 'media/assets/made-up.png' }],
         'must be an MP4 video'
+      ],
+      [
+        'a video poster that is not an image',
+        [
+          {
+            type: 'video',
+            media: 'media/assets/made-up.mp4',
+            poster: 'media/assets/made-up.mp4'
+          }
+        ],
+        'must be a JPEG, PNG or WebP image'
+      ],
+      [
+        'video captions that are not WebVTT',
+        [
+          {
+            type: 'video',
+            media: 'media/assets/made-up.mp4',
+            captions: 'media/assets/made-up.srt'
+          }
+        ],
+        'must be a WebVTT captions file'
       ],
       [
         'a video outside media/',
