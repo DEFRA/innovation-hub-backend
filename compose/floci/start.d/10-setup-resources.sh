@@ -28,5 +28,20 @@ IMAGE
 aws s3 cp /tmp/sample.jpg s3://innovation-hub-media/fixtures/sample.jpg --content-type image/jpeg
 rm /tmp/sample.jpg
 
-# SQS queues
-#aws sqs create-queue --queue-name my-queue
+# CDP's uploader, which scans uploaded content packages before delivering them to the media
+# bucket: its quarantine bucket, queues and session table, as in the uploader's own local set-up.
+# Its mock scanner learns of each new file from the quarantine bucket's notices on mock-clamav.
+aws s3 mb s3://cdp-uploader-quarantine
+aws sqs create-queue --queue-name cdp-clamav-results
+aws sqs create-queue --queue-name cdp-uploader-scan-results-callback.fifo \
+  --attributes '{"FifoQueue":"true","ContentBasedDeduplication":"true"}'
+aws sqs create-queue --queue-name cdp-uploader-download-requests
+aws sqs create-queue --queue-name mock-clamav
+aws s3api put-bucket-notification-configuration --bucket cdp-uploader-quarantine \
+  --notification-configuration '{"QueueConfigurations":[{"QueueArn":"arn:aws:sqs:eu-west-2:000000000000:mock-clamav","Events":["s3:ObjectCreated:*"]}]}'
+aws dynamodb create-table --table-name cdp-uploader-session \
+  --attribute-definitions AttributeName=id,AttributeType=S \
+  --key-schema AttributeName=id,KeyType=HASH \
+  --provisioned-throughput ReadCapacityUnits=1,WriteCapacityUnits=1
+aws dynamodb update-time-to-live --table-name cdp-uploader-session \
+  --time-to-live-specification Enabled=true,AttributeName=expiresAt
