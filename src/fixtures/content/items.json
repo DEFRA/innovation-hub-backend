@@ -201,7 +201,7 @@
               ]
             }
           ],
-          "illustration": "made-up"
+          "illustration": "media/images/placeholder-icon.svg"
         },
         "smallestExperiment": {
           "first": "Try something made up.",
@@ -624,7 +624,7 @@
         "stillNeedToLearn": [
           "Whether any of this is real"
         ],
-        "illustration": "made-up",
+        "illustration": "media/images/placeholder-icon.svg",
         "cardVariant": "a",
         "cardColour": "yellow",
         "relatedExperimentIds": [
@@ -852,6 +852,9 @@
         "illustration": {
           "media": "media/images/placeholder-hero.svg",
           "alt": "A made-up illustration"
+        },
+        "artwork": {
+          "portraitGlow": "media/images/placeholder-hero.svg"
         }
       }
     },

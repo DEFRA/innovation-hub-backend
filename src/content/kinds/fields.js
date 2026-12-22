@@ -46,9 +46,29 @@ export const fieldName = /^[a-z][a-zA-Z0-9]{0,63}$/
 // Plain text: one or more characters, shown as written.
 export const text = Joi.string().min(1)
 
-// A short identifier the site uses to choose how something looks or which drawing to show, such
-// as a colour, a card variant or an illustration: lower-case letters, digits and hyphens.
+// A short identifier the site uses to choose how something looks, such as a colour or a card
+// variant: lower-case letters, digits and hyphens.
 export const token = Joi.string().pattern(/^[a-z0-9-]{1,64}$/)
+
+// A line drawing, as an SVG file, which the page draws inline so the site's styles colour it.
+export const illustration = mediaPath
+  .pattern(/\.svg$/)
+  .messages({ 'string.pattern.base': '{{#label}} must be an SVG drawing' })
+
+// A video: the MP4, the still shown until it plays, and its captions. Every media file an item
+// shows is named in the item, so the package carries it and each kept version keeps it.
+export const video = {
+  media: mediaPath
+    .pattern(/\.mp4$/)
+    .required()
+    .messages({ 'string.pattern.base': '{{#label}} must be an MP4 video' }),
+  poster: mediaPath.pattern(/\.(jpe?g|png|webp)$/).messages({
+    'string.pattern.base': '{{#label}} must be a JPEG, PNG or WebP image'
+  }),
+  captions: mediaPath.pattern(/\.vtt$/).messages({
+    'string.pattern.base': '{{#label}} must be a WebVTT captions file'
+  })
+}
 
 // An idea's number, shared by the original experiments, the curated ones and every list about
 // them, and shown on pages.

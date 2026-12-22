@@ -1,6 +1,6 @@
 import Joi from 'joi'
 
-import { mediaPath } from './kinds/fields.js'
+import { video as videoFields } from './kinds/fields.js'
 
 /**
  * Prose in the content model is a list of blocks: headings, paragraphs, lists and quotes, holding
@@ -96,10 +96,7 @@ const pause = Joi.object({
 
 const video = Joi.object({
   type: Joi.string().valid('video').required(),
-  media: mediaPath
-    .pattern(/\.mp4$/)
-    .required()
-    .messages({ 'string.pattern.base': '{{#label}} must be an MP4 video' })
+  ...videoFields
 })
 
 // A diagram the site draws itself; its words are content of their own, found by its name

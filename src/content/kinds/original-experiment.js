@@ -1,7 +1,7 @@
 import Joi from 'joi'
 
 import { blocks } from '../blocks.js'
-import { ideaNumber, text, token } from './fields.js'
+import { illustration, ideaNumber, text, token } from './fields.js'
 
 const texts = Joi.array().items(text)
 
@@ -56,7 +56,7 @@ export const originalExperiment = {
     smallestMeaningfulExperiment: text.required(),
     stillNeedToLearn: texts.required(),
     anticipateFocus: text,
-    illustration: token.required(),
+    illustration: illustration.required(),
     cardVariant: token.required(),
     cardColour: token.required(),
     exportVisibility: Joi.object({

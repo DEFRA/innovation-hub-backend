@@ -1,6 +1,6 @@
 import Joi from 'joi'
 
-import { mediaPath, text, token } from './fields.js'
+import { fieldName, mediaPath, text, token } from './fields.js'
 
 const texts = Joi.array().items(text)
 // An empty alt marks an image as decorative
@@ -172,7 +172,9 @@ const base = {
   person: token.required(),
   part: Joi.number().integer().min(2),
   team: text,
-  need: text
+  need: text,
+  // The pieces of artwork its layout draws besides its images, by name, such as portraitGlow
+  artwork: Joi.object().pattern(fieldName, mediaPath).min(1)
 }
 const layoutNames = Object.keys(layouts)
 
