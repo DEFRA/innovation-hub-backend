@@ -12,6 +12,18 @@ describe('findBlockedFiles', () => {
     expect(findBlockedFiles(paths)).toEqual(paths)
   })
 
+  test('blocks archives, such as content packages', () => {
+    const paths = [
+      'dist/content-package.zip',
+      'backup/media.tar',
+      'backup/media.tar.gz',
+      'backup/media.tgz',
+      'downloads/pack.7z',
+      'downloads/pack.RAR'
+    ]
+    expect(findBlockedFiles(paths)).toEqual(paths)
+  })
+
   test('blocks .env files at any depth', () => {
     expect(
       findBlockedFiles(['.env', 'compose/.env.local', 'config/.env.production'])
