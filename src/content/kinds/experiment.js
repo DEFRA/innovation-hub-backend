@@ -4,6 +4,7 @@ import { blocks } from '../blocks.js'
 import {
   ideaNumber,
   illustration,
+  looks,
   mediaPath,
   text,
   token,
@@ -150,7 +151,8 @@ export const experiment = {
         )
         .min(1)
         .required()
-    })
+    }),
+    looks
   }),
   pathFor: (key) => `/experiment/${key}`
 }

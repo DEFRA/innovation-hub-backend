@@ -50,6 +50,9 @@ export const text = Joi.string().min(1)
 // variant: lower-case letters, digits and hyphens.
 export const token = Joi.string().pattern(/^[a-z0-9-]{1,64}$/)
 
+// Looks a page takes from the stylesheet, each the name of a `look-<name>` class its template adds
+export const looks = Joi.array().items(token).min(1).unique()
+
 // A line drawing, as an SVG file, which the page draws inline so the site's styles colour it.
 export const illustration = mediaPath
   .pattern(/\.svg$/)

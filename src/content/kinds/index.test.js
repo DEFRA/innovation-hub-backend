@@ -483,6 +483,7 @@ describe('#kinds', () => {
           intro: 'Made up.',
           groups: [{ title: 'A topic', questions: ['A made-up question?'] }]
         },
+        looks: ['made-up-look', 'another-made-up-look'],
         ...data
       }
     })
@@ -515,6 +516,7 @@ describe('#kinds', () => {
         ],
         alsoShows: [9],
         loop: [{ mode: 'ASK', question: 'A made-up question?', idea: 1 }],
+        looks: ['made-up-look'],
         ...data
       }
     })
@@ -568,9 +570,10 @@ describe('#kinds', () => {
         evidence: { narrative, gap, findings, ...evidence },
         figure,
         questions,
+        looks: experimentLooks,
         ...required
       } = experiment().data
-      const { groups, alsoShows, loop, ...areaRequired } = area().data
+      const { groups, alsoShows, loop, looks, ...areaRequired } = area().data
 
       expect(
         validateItem(
@@ -605,6 +608,18 @@ describe('#kinds', () => {
       ).toEqual(['data.role', 'data.problem', 'data.example.video.media'])
       expect(fieldsOf(validateItem(area({ template: 'made-up' })))).toEqual([
         'data.template'
+      ])
+    })
+
+    test('refuses a look that is not a token, a repeated look, and an empty list', () => {
+      expect(
+        fieldsOf(validateItem(experiment({ looks: ['Made Up'] })))
+      ).toEqual(['data.looks.0'])
+      expect(
+        fieldsOf(validateItem(area({ looks: ['made-up', 'made-up'] })))
+      ).toEqual(['data.looks.1'])
+      expect(fieldsOf(validateItem(area({ looks: [] })))).toEqual([
+        'data.looks'
       ])
     })
 

@@ -1,7 +1,7 @@
 import Joi from 'joi'
 
 import { blocks } from '../blocks.js'
-import { ideaNumber, text, token } from './fields.js'
+import { ideaNumber, looks, text, token } from './fields.js'
 
 // How an area's page is laid out
 export const areaTemplates = ['sequencing', 'connected', 'themes', 'light']
@@ -54,7 +54,8 @@ export const area = {
           idea: ideaNumber.required()
         })
       )
-      .min(1)
+      .min(1),
+    looks
   }),
   pathFor: (key) => `/area/${key}`
 }
