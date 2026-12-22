@@ -19,51 +19,11 @@ import {
   openFolderPackage,
   openZipPackage
 } from './package.js'
-
-// Made-up content only.
-const svg =
-  '<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1"/></svg>'
-
-const items = () => [
-  {
-    kind: 'page',
-    key: 'home',
-    path: '/',
-    data: {
-      text: { heading: 'A made-up home page' },
-      media: { hero: 'media/images/hero.png', logo: 'media/images/logo.svg' }
-    }
-  },
-  {
-    kind: 'page',
-    key: 'about',
-    path: '/about',
-    data: { text: { heading: 'About' } }
-  },
-  {
-    kind: 'oldAddress',
-    key: 'about-us',
-    data: { from: '/about-us', to: '/about' }
-  }
-]
-
-function packageFiles({ itemList = items(), manifest = {}, extra = {} } = {}) {
-  const itemsJson = JSON.stringify({ items: itemList })
-  return {
-    'package.json': JSON.stringify({
-      formatVersion: 1,
-      snapshotCommit: '0123abc',
-      contentHash: createHash('sha256').update(itemsJson).digest('hex'),
-      createdAt: '2026-12-22T13:16:00Z',
-      ...manifest
-    }),
-    'items.json': itemsJson,
-    'media/images/hero.png': 'made-up png bytes',
-    'media/images/logo.svg': svg,
-    'media/images/unused.png': 'not used by any item',
-    ...extra
-  }
-}
+import {
+  madeUpItems as items,
+  madeUpSvg as svg,
+  packageFiles
+} from '#/common/test-helpers/content-package.js'
 
 let folder
 
