@@ -1,3 +1,5 @@
+import { audit } from '@defra/cdp-auditing'
+
 /**
  * Content versions: complete sets of pack content. A version is built, then completed or failed,
  * and only a complete version can be active. Older complete versions are kept so an admin can
@@ -5,6 +7,9 @@
  *
  * Which version is active is held in one document in `contentState`, so a switch is a single
  * write and readers never see a moment with no active version, or two.
+ *
+ * Changes to which versions exist or are active run under the `content-import` lock: an import
+ * while it checks and loads, and an admin's switch, so neither sees the other half done.
  */
 const versions = (db) => db.collection('contentVersions')
 const state = (db) => db.collection('contentState')
@@ -15,6 +20,15 @@ const namespaceNotFound = 26
 const indexNotFound = 27
 
 export const contentVersionSources = ['fixture', 'import']
+export const contentLock = 'content-import'
+
+export class SwitchRefused extends Error {
+  /** @param {'not-found' | 'not-complete' | 'busy'} reason */
+  constructor(reason, message) {
+    super(message)
+    this.reason = reason
+  }
+}
 
 /**
  * Prepares the store at start-up. Spec 001 marked the active version with an `active` flag on
@@ -145,6 +159,57 @@ export async function activateContentVersion(
   )
 
   return previous?.versionId
+}
+
+/**
+ * An admin makes a kept, complete version active, under the `content-import` lock, and the
+ * `content-version-activated` audit event records it with the version it replaced. Making the
+ * active version active again changes nothing and sends no event. Refused with `SwitchRefused`
+ * if there is no such version, it is not complete, or an import is running.
+ */
+export async function switchContentVersion(
+  db,
+  id,
+  { locker, logger, oid, now = new Date() }
+) {
+  const lock = await locker.lock(contentLock)
+  if (!lock) {
+    throw new SwitchRefused('busy', 'An import is running')
+  }
+
+  let previous
+  try {
+    const version = await versions(db).findOne({ _id: id })
+    if (!version) {
+      throw new SwitchRefused('not-found', `No content version ${id}`)
+    }
+    if (version.status !== 'complete') {
+      throw new SwitchRefused(
+        'not-complete',
+        `Content version ${id} is not complete`
+      )
+    }
+
+    const active = await state(db).findOne({ _id: activeStateId })
+    if (active?.versionId === id) {
+      return
+    }
+
+    previous = await activateContentVersion(db, id, { switchedBy: oid, now })
+  } finally {
+    await lock.free()
+  }
+
+  logger.info(
+    `Content version ${id} made active, replacing ${previous ?? 'none'}`
+  )
+  audit({
+    event: 'content-version-activated',
+    service: 'backend',
+    oid,
+    versionId: id,
+    ...(previous && { replacedVersionId: previous })
+  })
 }
 
 export async function findActiveContentVersion(db) {

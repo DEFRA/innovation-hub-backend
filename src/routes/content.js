@@ -10,8 +10,10 @@ import {
   listActiveItems
 } from '#/services/content-items.js'
 import {
+  SwitchRefused,
   findActiveContentVersion,
-  listContentVersions
+  listContentVersions,
+  switchContentVersion
 } from '#/services/content-versions.js'
 import { requireRole, roles } from '#/plugins/user-token.js'
 
@@ -49,6 +51,33 @@ export const content = [
     path: '/content/versions',
     options: { pre: [requireRole(roles.admin)] },
     handler: (request) => listContentVersions(request.db)
+  },
+  {
+    // An admin makes a kept, complete version active; readers see it on their next page
+    method: 'PUT',
+    path: '/content/state',
+    options: {
+      pre: [requireRole(roles.admin)],
+      validate: {
+        payload: Joi.object({ versionId: Joi.string().max(100).required() })
+      }
+    },
+    async handler(request, h) {
+      try {
+        await switchContentVersion(request.db, request.payload.versionId, {
+          locker: request.locker,
+          logger: request.logger,
+          oid: request.pre.user.oid
+        })
+      } catch (error) {
+        if (!(error instanceof SwitchRefused)) throw error
+        throw error.reason === 'not-found'
+          ? Boom.notFound(error.message)
+          : Boom.conflict(error.message)
+      }
+
+      return h.response().code(204)
+    }
   },
   {
     method: 'GET',

@@ -16,6 +16,7 @@ import { insertContentItems, insertMediaFiles } from './content-items.js'
 import {
   activateContentVersion,
   completeContentVersion,
+  contentLock,
   createContentVersion,
   failContentVersion,
   findActiveContentVersion
@@ -35,7 +36,7 @@ import {
 const imports = (db) => db.collection('contentImports')
 const versions = (db) => db.collection('contentVersions')
 
-export const lockName = 'content-import'
+export const lockName = contentLock
 export const abandonedAfter = 60 * 60 * 1000
 const keptFor = 90 * 24 * 60 * 60
 const duplicateKey = 11000
