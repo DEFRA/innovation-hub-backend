@@ -209,7 +209,7 @@ git config --global core.autocrlf false
 | :--------------------------------- | :------------------------------------ | :------------------------------------------------------- |
 | `GET: /health`                     | Nothing                               | Health                                                   |
 | `GET: /content/active`             | Service token                         | The active content version                               |
-| `GET: /people?email=`              | Service token, user token, admin role | People who have signed in with that email, in any case   |
+| `POST: /people/search`             | Service token, user token, admin role | People who have signed in with an email, and audits it   |
 | `POST: /people/sign-ins`           | Service token, user token and role    | Records a person's sign-in to a service                  |
 | `POST: /sessions/revocations`      | Service token, user token, admin role | Ends a person's sessions in every service, and audits it |
 | `GET: /sessions/revocations/{oid}` | Service token                         | When a person's sessions were last ended, or 404         |

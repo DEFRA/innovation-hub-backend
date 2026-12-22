@@ -1,4 +1,5 @@
 import Joi from 'joi'
+import { audit } from '@defra/cdp-auditing'
 
 import {
   findPeopleByEmail,
@@ -9,18 +10,31 @@ import { requireRole, roles } from '#/plugins/user-token.js'
 
 export const people = [
   {
-    method: 'GET',
-    path: '/people',
+    // A search, so the email is sent in the body, never the URL, which request logs record.
+    // An admin's search is audited, with the email; the application logs never hold it.
+    method: 'POST',
+    path: '/people/search',
     options: {
       pre: [requireRole(roles.admin)],
       validate: {
-        query: Joi.object({
+        payload: Joi.object({
           email: Joi.string().email().required()
         })
       }
     },
-    handler(request) {
-      return findPeopleByEmail(request.db, request.query.email)
+    async handler(request) {
+      const { email } = request.payload
+      const found = await findPeopleByEmail(request.db, email)
+
+      audit({
+        event: 'person-search',
+        service: 'backend',
+        oid: request.pre.user.oid,
+        searchedEmail: email.toLowerCase(),
+        found: found.length
+      })
+
+      return found
     }
   },
   {
