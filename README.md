@@ -83,7 +83,8 @@ as well; the backend seeds its made-up content again when it next starts.
 | 3000  | Frontend                                                                              |
 | 3001  | This service                                                                          |
 | 3002  | Admin service                                                                         |
-| 4566  | Floci, standing in for AWS (S3, SQS, SNS)                                             |
+| 4566  | Floci, standing in for AWS (S3, SQS, SNS, DynamoDB)                                   |
+| 7337  | CDP's uploader, with its mock virus scanner                                           |
 | 6379  | Redis, for the frontend's and admin service's sessions when they run with `npm start` |
 | 8180  | Sign-in stub ([mock-oauth2-server](https://github.com/navikt/mock-oauth2-server))     |
 | 27017 | MongoDB                                                                               |
@@ -123,12 +124,40 @@ Each has a fixed made-up object ID and an `@example.com` email address. There ar
   from the container).
 - Content packages are uploaded through CDP's uploader, which scans them before they reach the
   bucket. Only the backend calls the uploader, at `UPLOADER_URL`; a package is a zip of at most
-  100 MB.
+  100 MB. See [Uploading content packages](#uploading-content-packages).
 - Imports of content packages are kept in the `contentImports` collection for 90 days. Only one is
   open at a time, and checking and loading run under the `content-import` lock, so a version left
   half-built by a stopped service is marked failed before the next import.
 
 Never load real content into a committed file: this repo is public.
+
+### Uploading content packages
+
+The stack runs [CDP's uploader](https://github.com/DEFRA/cdp-uploader) on port 7337, as CDP does
+in its environments, with its mock virus scanner in place of the real one:
+
+1. The backend asks the uploader to start an upload (`POST /content/imports`). Locally the
+   uploader answers with an absolute upload address on <http://localhost:7337>; in CDP it is
+   relative, on the admin service's own address.
+2. The admin service's form posts the file there. The uploader keeps it in its quarantine bucket,
+   then redirects the browser to the admin service's `/content/import/uploaded`.
+3. The mock scanner gives its answer after 3 seconds. A clean file is moved to the media bucket
+   under `imports/`; a file whose name contains `virus` is rejected with `FILE_VIRUS`, as a real
+   virus would be.
+4. Reading the import (`GET /content/imports/{importId}`) asks the uploader for the result.
+
+Floci's start-up script creates what the uploader needs: its quarantine bucket, its queues and its
+session table. The uploader may only deliver to the media bucket (`CONSUMER_BUCKETS`).
+
+If your stack was started before the uploader was added, add it with:
+
+```bash
+docker compose up -d cdp-uploader innovation-hub-backend
+```
+
+Floci keeps its data in its container, so recreating it loses media the backend wrote: its
+start-up script makes the buckets and queues again, but not those files. Remove MongoDB's data as
+well (`docker compose down -v`) so the backend seeds its made-up content, with its media, again.
 
 ### Development service token
 
@@ -222,14 +251,22 @@ git config --global core.autocrlf false
 
 ## API endpoints
 
-| Endpoint                           | Needs                                 | Description                                              |
-| :--------------------------------- | :------------------------------------ | :------------------------------------------------------- |
-| `GET: /health`                     | Nothing                               | Health                                                   |
-| `GET: /content/active`             | Service token                         | The active content version                               |
-| `POST: /people/search`             | Service token, user token, admin role | People who have signed in with an email, and audits it   |
-| `POST: /people/sign-ins`           | Service token, user token and role    | Records a person's sign-in to a service                  |
-| `POST: /sessions/revocations`      | Service token, user token, admin role | Ends a person's sessions in every service, and audits it |
-| `GET: /sessions/revocations/{oid}` | Service token                         | When a person's sessions were last ended, or 404         |
+| Endpoint                                  | Needs                                 | Description                                                   |
+| :---------------------------------------- | :------------------------------------ | :------------------------------------------------------------ |
+| `GET: /health`                            | Nothing                               | Health                                                        |
+| `GET: /content/active`                    | Service token                         | The active content version                                    |
+| `GET: /content/items/{kind}`              | Service token                         | Every item of a kind in the active version, in order          |
+| `GET: /content/items/{kind}/{key}`        | Service token                         | One item of the active version                                |
+| `GET: /content/paths/{path*}`             | Service token                         | The item at a page address, or where an old address now leads |
+| `GET: /content/media/{path*}`             | Service token                         | Where a media file of the active version is stored            |
+| `POST: /content/imports`                  | Service token, user token, admin role | Starts an upload of a content package through the uploader    |
+| `GET: /content/imports`                   | Service token, user token, admin role | Recent imports, newest first                                  |
+| `GET: /content/imports/{importId}`        | Service token, user token, admin role | An import, following its virus scan                           |
+| `POST: /content/imports/{importId}/start` | Service token, user token, admin role | Starts a ready import, and audits it                          |
+| `POST: /people/search`                    | Service token, user token, admin role | People who have signed in with an email, and audits it        |
+| `POST: /people/sign-ins`                  | Service token, user token and role    | Records a person's sign-in to a service                       |
+| `POST: /sessions/revocations`             | Service token, user token, admin role | Ends a person's sessions in every service, and audits it      |
+| `GET: /sessions/revocations/{oid}`        | Service token                         | When a person's sessions were last ended, or 404              |
 
 ## Development helpers
 
@@ -306,7 +343,8 @@ docker run -e PORT=3001 -p 3001:3001 innovation-hub-backend
 
 A local environment with:
 
-- Floci for AWS services (S3, SQS, SNS etc)
+- Floci for AWS services (S3, SQS, SNS, DynamoDB etc)
+- CDP's uploader, with its mock virus scanner
 - Redis
 - MongoDB
 - The sign-in stub
