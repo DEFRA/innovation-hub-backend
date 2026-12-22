@@ -264,4 +264,103 @@ describe('reading the active version', () => {
       )
     })
   })
+
+  describe('GET /content/view', () => {
+    const about = {
+      version: 'v1',
+      kind: 'page',
+      key: 'about',
+      path: '/about',
+      data: { text: { heading: 'About' } },
+      media: {}
+    }
+    const oldAddress = {
+      version: 'v1',
+      kind: 'oldAddress',
+      key: 'about-us',
+      data: { from: '/about-us', to: '/about' },
+      media: {}
+    }
+
+    test('gives a page, named items and whole kinds from the active version', async () => {
+      await version('v1', madeUpItems())
+
+      const { status, body } = await get(
+        '/content/view?path=%2F&item=page%2Fabout&item=page%2Fmissing&kind=oldAddress&kind=area'
+      )
+
+      expect(status).toBe(200)
+      expect(body).toEqual({
+        version: { id: 'v1', contentDate: expect.any(String) },
+        page: home,
+        items: { 'page/about': about },
+        kinds: { oldAddress: [oldAddress], area: [] }
+      })
+    })
+
+    test('gives named items alone, without an address', async () => {
+      await version('v1', madeUpItems())
+
+      const { status, body } = await get('/content/view?item=page%2Fhome')
+
+      expect(status).toBe(200)
+      expect(body.items).toEqual({ 'page/home': home })
+      expect(body.page).toBeUndefined()
+      expect(body.kinds).toEqual({})
+    })
+
+    test('answers an old address with its current one, and nothing else', async () => {
+      await version('v1', madeUpItems())
+
+      const { status, body } = await get(
+        '/content/view?path=%2Fabout-us&kind=page'
+      )
+
+      expect(status).toBe(200)
+      expect(body).toEqual({
+        version: { id: 'v1', contentDate: expect.any(String) },
+        redirectTo: '/about'
+      })
+    })
+
+    test('reads every part from the active version only', async () => {
+      await version('v1', madeUpItems())
+      await version('v2', [madeUpItems('A newer home page')[0]], {
+        active: false
+      })
+
+      const { body } = await get('/content/view?path=%2F&kind=page')
+
+      expect(body.version.id).toBe('v1')
+      expect(body.page.data.text.heading).toBe('A made-up home page')
+      expect(body.kinds.page.map((item) => item.version)).toEqual(['v1', 'v1'])
+    })
+
+    test.each([
+      ['an unknown address', '/content/view?path=%2Fnot-a-page'],
+      ['an address no page could have', '/content/view?path=not%20a%20path'],
+      ['no active version', '/content/view?item=page%2Fhome']
+    ])('404 for %s', async (name, url) => {
+      if (name !== 'no active version') await version('v1', madeUpItems())
+
+      expect((await get(url)).status).toBe(404)
+    })
+
+    test.each([
+      ['nothing asked for', '/content/view'],
+      ['an unknown kind', '/content/view?kind=nonsense'],
+      ['a named item of an unknown kind', '/content/view?item=nonsense%2Fhome'],
+      ['a named item without a key', '/content/view?item=page'],
+      ['a named item with a bad key', '/content/view?item=page%2FHome%20Page'],
+      ['a repeated kind', '/content/view?kind=page&kind=page'],
+      [
+        'too many named items',
+        `/content/view?${Array.from({ length: 21 }, (_, i) => `item=page%2Fp${i}`).join('&')}`
+      ]
+    ])('400 for %s', async (_, url) => {
+      await version('v1', madeUpItems())
+
+      expect((await get(url)).status).toBe(400)
+    })
+  })
 })

@@ -90,21 +90,85 @@ export async function listActiveItems(db, kind) {
  */
 export async function findActivePath(db, path) {
   return withActiveVersion(db, async (versionId) => {
-    const item = await items(db).findOne({ versionId, path })
-    if (item) {
-      return (await withMedia(db, versionId, [item]))[0]
-    }
-
-    // An old address's key follows from the old path, so it can be found by key.
-    const oldAddress = await items(db).findOne({
-      versionId,
-      kind: 'oldAddress',
-      key: path.slice(1).replaceAll('/', '-'),
-      'data.from': path
-    })
-
-    return oldAddress && { redirectTo: oldAddress.data.to }
+    const found = await findPath(db, versionId, path)
+    return found?.item
+      ? (await withMedia(db, versionId, [found.item]))[0]
+      : found
   })
+}
+
+/**
+ * Everything one page needs, from the active version in one go, so a page never mixes two
+ * versions: the item at its address, if it has one, named items, and every item of some kinds.
+ * Returns null when no version is active, and `{ notFound: true }` when the address is neither a
+ * current nor an old one.
+ */
+export async function readActiveView(db, { path, named = [], kinds = [] }) {
+  const version = await findActiveContentVersion(db)
+  if (!version) return null
+  const versionId = version.id
+  const about = { id: versionId, contentDate: version.contentDate }
+
+  const found = path === undefined ? {} : await findPath(db, versionId, path)
+  if (!found) return { notFound: true }
+  if (found.redirectTo) return { version: about, redirectTo: found.redirectTo }
+
+  const [namedFound, kindsFound] = await Promise.all([
+    named.length === 0
+      ? []
+      : items(db)
+          .find({
+            versionId,
+            $or: named.map(({ kind, key }) => ({ kind, key }))
+          })
+          .toArray(),
+    kinds.length === 0
+      ? []
+      : items(db)
+          .find({ versionId, kind: { $in: kinds } })
+          .sort({ order: 1, key: 1 })
+          .toArray()
+  ])
+
+  // One media lookup for the whole page
+  const all = [
+    ...(found.item ? [found.item] : []),
+    ...namedFound,
+    ...kindsFound
+  ]
+  const withAddresses = await withMedia(db, versionId, all)
+  const [page] = found.item ? withAddresses.splice(0, 1) : []
+  const namedItems = withAddresses.splice(0, namedFound.length)
+
+  return {
+    version: about,
+    ...(page && { page }),
+    items: Object.fromEntries(
+      namedItems.map((item) => [`${item.kind}/${item.key}`, item])
+    ),
+    kinds: Object.fromEntries(
+      kinds.map((kind) => [
+        kind,
+        withAddresses.filter((item) => item.kind === kind)
+      ])
+    )
+  }
+}
+
+/** The item at an address in a version, `{ redirectTo }` for an old address, or null. */
+async function findPath(db, versionId, path) {
+  const item = await items(db).findOne({ versionId, path })
+  if (item) return { item }
+
+  // An old address's key follows from the old path, so it can be found by key.
+  const oldAddress = await items(db).findOne({
+    versionId,
+    kind: 'oldAddress',
+    key: path.slice(1).replaceAll('/', '-'),
+    'data.from': path
+  })
+
+  return oldAddress ? { redirectTo: oldAddress.data.to } : null
 }
 
 /** Where a media path of the active version is stored. */
