@@ -50,6 +50,22 @@ export const text = Joi.string().min(1)
 // variant: lower-case letters, digits and hyphens.
 export const token = Joi.string().pattern(/^[a-z0-9-]{1,64}$/)
 
+// One of the site's own colours, which the frontend's stylesheet has a class for: content names
+// a colour, never a value
+export const siteColours = [
+  'coral',
+  'orange',
+  'yellow',
+  'cyan',
+  'blue',
+  'green',
+  'pink',
+  'lavender',
+  'cream',
+  'offwhite'
+]
+export const colour = Joi.string().valid(...siteColours)
+
 // Looks a page takes from the stylesheet, each the name of a `look-<name>` class its template adds
 export const looks = Joi.array().items(token).min(1).unique()
 

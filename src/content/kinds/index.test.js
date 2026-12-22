@@ -623,6 +623,12 @@ describe('#kinds', () => {
       ])
     })
 
+    test("refuses an area colour that is not one of the site's", () => {
+      expect(fieldsOf(validateItem(area({ colour: 'red' })))).toEqual([
+        'data.colour'
+      ])
+    })
+
     test('refuses an experiment or area whose path does not follow from its key', () => {
       expect(
         validateItem(experiment({}, { path: '/experiment/another' }))
@@ -1245,6 +1251,28 @@ describe('#kinds', () => {
           })
         )
       ).toEqual(['data.scores.s', 'data.scores.d'])
+    })
+
+    test("refuses a canvas colour that is not one of the site's", () => {
+      expect(
+        fieldsOf(
+          validateItem({
+            kind: 'canvas',
+            key: 'made-up-canvas',
+            order: 0,
+            data: {
+              name: 'A made-up canvas',
+              ideas: [1],
+              combinedBecause: 'Made up.',
+              value: 'Made up.',
+              idea: 'Made up.',
+              scope: 'Made up.',
+              constraints: 'Made up.',
+              colour: 'forest'
+            }
+          })
+        )
+      ).toEqual(['data.colour'])
     })
 
     test('refuses an investment or pipeline check with another key', () => {
