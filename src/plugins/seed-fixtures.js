@@ -1,3 +1,4 @@
+import { getMediaStore } from '#/common/helpers/media-store.js'
 import { seedFixtures } from '#/services/seed-fixtures.js'
 
 const environmentsAllowingFixtures = ['local', 'dev']
@@ -26,7 +27,8 @@ export const seedFixturesOnStart = {
         seedFixtures({
           db: server.db,
           locker: server.locker,
-          logger: server.logger
+          logger: server.logger,
+          mediaStore: getMediaStore()
         })
       )
     }

@@ -80,7 +80,7 @@ services:
       SERVICE_AUTH_DEVELOPMENT_TOKEN: local-development-token
       # The container reaches the sign-in stub by its service name; the issuer stays localhost.
       USER_TOKEN_JWKS_URI: http://entra-stub:8180/entra/jwks
-      # Seeds a made-up content version, so /content/active has something to return.
+      # Loads the made-up content package when no version is active.
       SEED_FIXTURES: true
       # The container reaches the S3 emulator by its service name.
       MEDIA_LOCAL_ENDPOINT: http://floci:4566

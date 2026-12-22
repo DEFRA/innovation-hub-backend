@@ -7,6 +7,12 @@ import {
   findActiveContentVersion
 } from '#/services/content-versions.js'
 
+// The fixture media go to a stand-in bucket.
+vi.mock('#/common/helpers/media-store.js', async (importOriginal) => ({
+  ...(await importOriginal()),
+  getMediaStore: () => ({ putMediaFile: async () => ({ written: true }) })
+}))
+
 describe('#seedFixturesOnStart', () => {
   let client
   let db
@@ -37,7 +43,7 @@ describe('#seedFixturesOnStart', () => {
           srv.decorate('server', 'locker', {
             lock: async () => ({ free: async () => true })
           })
-          srv.decorate('server', 'logger', { info: vi.fn() })
+          srv.decorate('server', 'logger', { info: vi.fn(), error: vi.fn() })
         }
       }
     })

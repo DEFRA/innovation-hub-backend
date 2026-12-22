@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "kind": "page",
+      "key": "home",
+      "path": "/",
+      "order": 0,
+      "data": {
+        "text": {
+          "title": "A made-up hub",
+          "intro": "Made-up content for trying the service locally."
+        },
+        "prose": {
+          "body": [
+            {
+              "type": "heading",
+              "level": 2,
+              "content": [
+                {
+                  "text": "What this is"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "This page and everything on it is invented. Read "
+                },
+                {
+                  "link": "/about",
+                  "content": [
+                    {
+                      "text": "about the made-up hub"
+                    }
+                  ]
+                },
+                {
+                  "text": ", or see the "
+                },
+                {
+                  "link": "/guide",
+                  "content": [
+                    {
+                      "text": "sample guide",
+                      "strong": true
+                    }
+                  ]
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        "media": {
+          "hero": "media/images/placeholder-hero.svg"
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "about",
+      "path": "/about",
+      "order": 1,
+      "data": {
+        "text": {
+          "title": "About the made-up hub"
+        },
+        "prose": {
+          "body": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Nothing here is real. Things it has:"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "pages with headings, lists and links"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "a placeholder picture and a download"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Write to "
+                },
+                {
+                  "link": "mailto:hub@example.com",
+                  "content": [
+                    {
+                      "text": "hub@example.com"
+                    }
+                  ]
+                },
+                {
+                  "text": ", which goes nowhere.",
+                  "emphasis": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "guide",
+      "path": "/guide",
+      "order": 2,
+      "data": {
+        "text": {
+          "title": "Sample guide",
+          "steps": [
+            "Read the notes",
+            "Try the service",
+            "Tell no one"
+          ]
+        },
+        "media": {
+          "icon": "media/images/placeholder-icon.svg",
+          "notes": "media/downloads/sample-notes.md"
+        }
+      }
+    },
+    {
+      "kind": "oldAddress",
+      "key": "about-us",
+      "order": 0,
+      "data": {
+        "from": "/about-us",
+        "to": "/about"
+      }
+    }
+  ]
+}
