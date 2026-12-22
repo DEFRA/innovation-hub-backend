@@ -1,6 +1,6 @@
 import Joi from 'joi'
 
-import { ideaNumber, text, token } from './fields.js'
+import { colour, ideaNumber, text, token } from './fields.js'
 
 const texts = Joi.array().items(text)
 const date = Joi.string()
@@ -137,7 +137,7 @@ export const canvas = {
     // Its wording is new for this page, not yet agreed
     draft: Joi.boolean(),
     sessionNotes: texts.min(1),
-    colour: token.required()
+    colour: colour.required()
   })
 }
 

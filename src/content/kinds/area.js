@@ -1,7 +1,7 @@
 import Joi from 'joi'
 
 import { blocks } from '../blocks.js'
-import { ideaNumber, looks, text, token } from './fields.js'
+import { colour, ideaNumber, looks, text } from './fields.js'
 
 // How an area's page is laid out
 export const areaTemplates = ['sequencing', 'connected', 'themes', 'light']
@@ -18,7 +18,7 @@ export const area = {
     template: Joi.string()
       .valid(...areaTemplates)
       .required(),
-    colour: token.required(),
+    colour: colour.required(),
     eyebrow: text.required(),
     standfirst: blocks.required(),
     groups: Joi.array()
