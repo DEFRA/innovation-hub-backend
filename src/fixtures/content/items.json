@@ -1,6 +1,50 @@
 {
   "items": [
     {
+      "kind": "area",
+      "key": "made-up-area",
+      "path": "/area/made-up-area",
+      "order": 0,
+      "data": {
+        "number": "01",
+        "name": "Made-up area",
+        "template": "themes",
+        "colour": "yellow",
+        "eyebrow": "A made-up area",
+        "standfirst": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "text": "Made-up experiments, grouped for trying the service locally."
+              }
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "name": "Made-up group",
+            "note": "Grouped because they are made up.",
+            "entries": [
+              {
+                "idea": 1,
+                "title": "A made-up curated experiment",
+                "line": "The made-up one with a page."
+              },
+              {
+                "title": "An idea with no page yet",
+                "line": "Made up, and not yet written.",
+                "status": {
+                  "label": "Coming",
+                  "note": "Not written yet."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "kind": "capability",
       "key": "connect",
       "order": 0,
@@ -14,6 +58,179 @@
       "order": 1,
       "data": {
         "name": "LEARN"
+      }
+    },
+    {
+      "kind": "experiment",
+      "key": "a-made-up-curated-experiment",
+      "path": "/experiment/a-made-up-curated-experiment",
+      "order": 0,
+      "data": {
+        "id": 1,
+        "area": "made-up-area",
+        "title": "A made-up curated experiment",
+        "role": "basic",
+        "roleNote": "Made up for trying the service locally.",
+        "problem": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "text": "A made-up problem."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "text": "Which has a second paragraph."
+              }
+            ]
+          }
+        ],
+        "theIdea": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "text": "A made-up idea."
+              }
+            ]
+          }
+        ],
+        "example": {
+          "scene": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "In {{currentYear}}, a made-up scene."
+                }
+              ]
+            },
+            {
+              "type": "break"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "After the made-up break."
+                }
+              ]
+            }
+          ],
+          "illustration": "made-up"
+        },
+        "smallestExperiment": {
+          "first": "Try something made up.",
+          "detail": [
+            {
+              "type": "heading",
+              "level": 3,
+              "content": [
+                {
+                  "text": "Two made-up steps"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "First"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Second"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "value": {
+          "where": "Made up",
+          "whereNote": "Anywhere made up.",
+          "who": "Made-up people.",
+          "what": "Made-up things.",
+          "howMuch": "A made-up amount.",
+          "stats": [
+            {
+              "figure": "42",
+              "label": "made-up figures"
+            }
+          ]
+        },
+        "connectedIdeas": {
+          "inPack": [
+            {
+              "title": "An idea with no page yet"
+            }
+          ],
+          "defraWork": [
+            "Made-up work"
+          ],
+          "note": "Connected in made-up ways."
+        },
+        "meta": {
+          "standalone": true,
+          "standaloneNote": "It can run on its own."
+        },
+        "explore": {
+          "hypothesis": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "If this were real, something would improve."
+                }
+              ]
+            }
+          ],
+          "stillToLearn": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Whether it is real"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "who": "Made-up people we did not speak to.",
+          "quotes": [
+            {
+              "text": "This is made up.",
+              "role": "A made-up person"
+            }
+          ],
+          "gap": "Everything, as it is made up."
+        }
       }
     },
     {
@@ -204,6 +421,54 @@
         "relatedExperimentIds": [
           2
         ]
+      }
+    },
+    {
+      "kind": "pack",
+      "key": "pack",
+      "data": {
+        "counts": {
+          "areas": 1,
+          "originals": 1
+        },
+        "navigation": [
+          {
+            "area": "made-up-area",
+            "label": "Made-up area"
+          }
+        ],
+        "landing": {
+          "title": "A made-up pack",
+          "standfirst": "Made-up content for trying the service locally.",
+          "sections": [
+            {
+              "heading": "Where to start",
+              "body": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Start with a made-up experiment."
+                    }
+                  ]
+                }
+              ],
+              "starts": [
+                {
+                  "slug": "a-made-up-curated-experiment",
+                  "title": "A made-up curated experiment",
+                  "reason": "It is the only one."
+                },
+                {
+                  "title": "An idea with no page yet",
+                  "reason": "It is made up."
+                }
+              ],
+              "closing": "Then see what else is made up."
+            }
+          ],
+          "note": "Nothing here is real."
+        }
       }
     },
     {
