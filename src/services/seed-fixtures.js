@@ -40,7 +40,9 @@ export async function seedFixtures({ db, locker, logger }) {
     }
 
     if (!(await findActiveContentVersion(db))) {
-      await activateContentVersion(db, fixtureContentVersionId)
+      await activateContentVersion(db, fixtureContentVersionId, {
+        switchedBy: 'seed'
+      })
       logger.info(
         `Fixture content version ${fixtureContentVersionId} is active`
       )

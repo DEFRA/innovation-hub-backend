@@ -3,7 +3,7 @@ import { MongoClient } from 'mongodb'
 
 import { seedFixturesOnStart } from './seed-fixtures.js'
 import {
-  createContentVersionIndexes,
+  prepareContentVersions,
   findActiveContentVersion
 } from '#/services/content-versions.js'
 
@@ -18,7 +18,7 @@ describe('#seedFixturesOnStart', () => {
 
   beforeEach(async () => {
     await db.dropDatabase()
-    await createContentVersionIndexes(db)
+    await prepareContentVersions(db)
   })
 
   afterAll(async () => {

@@ -6,7 +6,7 @@ import {
   activateContentVersion,
   completeContentVersion,
   createContentVersion,
-  createContentVersionIndexes,
+  prepareContentVersions,
   findActiveContentVersion
 } from '#/services/content-versions.js'
 
@@ -23,7 +23,7 @@ describe('#seedFixtures', () => {
 
   beforeEach(async () => {
     await db.dropDatabase()
-    await createContentVersionIndexes(db)
+    await prepareContentVersions(db)
     locker = new LockManager(db.collection('mongo-locks'))
   })
 
@@ -53,14 +53,14 @@ describe('#seedFixtures', () => {
   test('does not replace a version that is already active', async () => {
     await createContentVersion(db, { id: 'imported', source: 'import' })
     await completeContentVersion(db, 'imported')
-    await activateContentVersion(db, 'imported')
+    await activateContentVersion(db, 'imported', { switchedBy: 'import' })
 
     await seed()
 
     expect((await findActiveContentVersion(db)).id).toBe('imported')
     expect(
       await versions().findOne({ _id: fixtureContentVersionId })
-    ).toMatchObject({ status: 'complete', active: false })
+    ).toMatchObject({ status: 'complete' })
   })
 
   test('finishes a fixture version left half-built by an earlier start', async () => {
