@@ -1,4 +1,5 @@
 import Hapi from '@hapi/hapi'
+import { audit } from '@defra/cdp-auditing'
 import { MongoClient } from 'mongodb'
 
 import { people } from './people.js'
@@ -11,6 +12,8 @@ import {
   startJwksServer,
   userTokenHeader
 } from '#/common/test-helpers/user-tokens.js'
+
+vi.mock('@defra/cdp-auditing', () => ({ audit: vi.fn() }))
 
 describe('people routes', () => {
   let client
@@ -38,6 +41,7 @@ describe('people routes', () => {
   })
 
   beforeEach(async () => {
+    audit.mockClear()
     await db.dropDatabase()
     await createPeopleIndexes(db)
   })
@@ -117,13 +121,18 @@ describe('people routes', () => {
     })
   })
 
-  describe('GET /people', () => {
+  describe('POST /people/search', () => {
+    const adminOid = '00000000-0000-4000-8000-000000000002'
     const adminToken = () =>
-      userTokenHeader(makeToken({ roles: [roles.reader, roles.admin] }))
+      userTokenHeader(
+        makeToken({ oid: adminOid, roles: [roles.reader, roles.admin] })
+      )
     const find = (email, headers = adminToken()) =>
       server.inject({
-        url: `/people?email=${encodeURIComponent(email)}`,
-        headers
+        method: 'POST',
+        url: '/people/search',
+        headers,
+        payload: { email }
       })
 
     beforeEach(async () => {
@@ -160,25 +169,65 @@ describe('people routes', () => {
       expect(response.result).toEqual([])
     })
 
+    test("sends a person-search audit event, with the admin's object ID and the email searched for", async () => {
+      await find('Reader@Example.com')
+
+      expect(audit).toHaveBeenCalledTimes(1)
+      expect(audit).toHaveBeenCalledWith({
+        event: 'person-search',
+        service: 'backend',
+        oid: adminOid,
+        searchedEmail: 'reader@example.com',
+        found: 1
+      })
+    })
+
+    test('audits a search that finds nobody too', async () => {
+      await find('someone@example.com')
+
+      expect(audit).toHaveBeenCalledWith(
+        expect.objectContaining({
+          searchedEmail: 'someone@example.com',
+          found: 0
+        })
+      )
+    })
+
     test.each([
       ['no user token', {}, 401],
       ['a reader', userTokenHeader(makeToken()), 403],
       ['a person with no role', userTokenHeader(makeToken({ roles: [] })), 403]
-    ])('refuses %s', async (_name, headers, statusCode) => {
+    ])('refuses %s, and audits nothing', async (_name, headers, statusCode) => {
       const response = await find('reader@example.com', headers)
 
       expect(response.statusCode).toBe(statusCode)
       expect(response.payload).not.toContain('reader@example.com')
+      expect(audit).not.toHaveBeenCalled()
     })
 
     test.each([
-      ['no email', '/people'],
-      ['something that is not an email', '/people?email=reader'],
-      ['a query operator', '/people?email[$ne]=x']
-    ])('refuses %s with 400', async (_name, url) => {
-      const response = await server.inject({ url, headers: adminToken() })
+      ['no email', {}],
+      ['something that is not an email', { email: 'reader' }],
+      ['a query operator', { email: { $ne: 'x' } }]
+    ])('refuses %s with 400', async (_name, payload) => {
+      const response = await server.inject({
+        method: 'POST',
+        url: '/people/search',
+        headers: adminToken(),
+        payload
+      })
 
       expect(response.statusCode).toBe(400)
+      expect(audit).not.toHaveBeenCalled()
+    })
+
+    test('no longer answers a search by URL', async () => {
+      const response = await server.inject({
+        url: '/people?email=reader%40example.com',
+        headers: adminToken()
+      })
+
+      expect(response.statusCode).toBe(404)
     })
   })
 })
