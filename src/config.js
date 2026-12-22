@@ -170,6 +170,12 @@ export const config = convict({
       env: 'SERVICE_AUTH_DEVELOPMENT_TOKEN'
     }
   },
+  contentVersionsKept: {
+    doc: 'How many complete content versions are kept after an import, besides the active one, so an admin can switch back to them',
+    format: 'nat',
+    default: 3,
+    env: 'CONTENT_VERSIONS_KEPT'
+  },
   seedFixtures: {
     doc: 'Seed made-up fixture content at start-up. Local and dev only: the server refuses to start with it on elsewhere.',
     format: Boolean,

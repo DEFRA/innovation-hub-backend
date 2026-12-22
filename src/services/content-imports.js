@@ -7,6 +7,7 @@ import { pipeline } from 'node:stream/promises'
 import { audit } from '@defra/cdp-auditing'
 
 import { mediaKey } from '#/common/helpers/media-store.js'
+import { config } from '#/config.js'
 import {
   PackageError,
   checkPackage,
@@ -19,7 +20,8 @@ import {
   contentLock,
   createContentVersion,
   failContentVersion,
-  findActiveContentVersion
+  findActiveContentVersion,
+  removeOldContentVersions
 } from './content-versions.js'
 
 /**
@@ -239,6 +241,16 @@ async function carryOn(db, { mediaStore, logger, id, now, found, lock }) {
     await activateContentVersion(db, versionId, {
       switchedBy: 'import',
       now: now()
+    })
+    // The new version is active whatever happens here: what is left is removed after the next
+    await removeOldContentVersions(db, {
+      mediaStore,
+      logger,
+      keep: config.get('contentVersionsKept')
+    }).catch((error) => {
+      logger.warn(
+        `Import ${id}: older versions could not be removed (${error.name})`
+      )
     })
 
     return await finish(
