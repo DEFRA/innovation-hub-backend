@@ -162,6 +162,41 @@ export async function findActiveContentVersion(db) {
   return version && toContentVersion(version, { active: true })
 }
 
+/**
+ * The kept versions, newest first, with the active one marked. Only complete versions: one
+ * being built or one that failed was never content anyone could see. A version made by an import
+ * says who imported it, with their name from the people who have signed in.
+ */
+export async function listContentVersions(db) {
+  const [found, active] = await Promise.all([
+    versions(db).find({ status: 'complete' }).sort({ createdAt: -1 }).toArray(),
+    state(db).findOne({ _id: activeStateId })
+  ])
+
+  const oids = [
+    ...new Set(found.map(({ importedBy }) => importedBy).filter(Boolean))
+  ]
+  const people =
+    oids.length === 0
+      ? []
+      : await db
+          .collection('people')
+          .find({ _id: { $in: oids } }, { projection: { name: 1 } })
+          .toArray()
+  const nameOf = new Map(people.map(({ _id, name }) => [_id, name]))
+
+  return found.map((version) => ({
+    ...toContentVersion(version, { active: version._id === active?.versionId }),
+    ...(version.importId && { importId: version.importId }),
+    ...(version.importedBy && {
+      importedBy: {
+        oid: version.importedBy,
+        name: nameOf.get(version.importedBy) ?? null
+      }
+    })
+  }))
+}
+
 function toContentVersion(version, { active }) {
   const {
     _id,

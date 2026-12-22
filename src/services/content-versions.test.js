@@ -6,6 +6,7 @@ import {
   createContentVersion,
   failContentVersion,
   findActiveContentVersion,
+  listContentVersions,
   prepareContentVersions
 } from './content-versions.js'
 
@@ -308,6 +309,88 @@ describe('content versions', () => {
       await prepareContentVersions(db)
 
       expect(await activeState()).toBeNull()
+    })
+  })
+
+  describe('#listContentVersions', () => {
+    async function complete(id, { at, ...details }) {
+      await createContentVersion(db, {
+        id,
+        source: 'import',
+        now: new Date(at),
+        ...details
+      })
+      await completeContentVersion(db, id, { counts: { page: 1 } })
+    }
+
+    test('lists complete versions newest first, the active one marked, with who imported each', async () => {
+      await db
+        .collection('people')
+        .insertOne({ _id: 'admin-oid', name: 'Made-up Admin' })
+      await createContentVersion(db, {
+        id: 'fixture',
+        source: 'fixture',
+        now: new Date('2026-01-01')
+      })
+      await completeContentVersion(db, 'fixture')
+      await complete('first', {
+        at: '2026-02-01',
+        importId: 'upload-1',
+        importedBy: 'admin-oid',
+        snapshotCommit: 'abc1234'
+      })
+      await complete('second', {
+        at: '2026-03-01',
+        importId: 'upload-2',
+        importedBy: 'gone-oid'
+      })
+      await createContentVersion(db, {
+        id: 'building',
+        source: 'import',
+        now: new Date('2026-04-01')
+      })
+      await createContentVersion(db, {
+        id: 'failed',
+        source: 'import',
+        now: new Date('2026-04-02')
+      })
+      await failContentVersion(db, 'failed')
+      await activateContentVersion(db, 'first', { switchedBy: 'import' })
+
+      expect(await listContentVersions(db)).toEqual([
+        {
+          id: 'second',
+          source: 'import',
+          createdAt: new Date('2026-03-01'),
+          status: 'complete',
+          active: false,
+          counts: { page: 1 },
+          importId: 'upload-2',
+          importedBy: { oid: 'gone-oid', name: null }
+        },
+        {
+          id: 'first',
+          source: 'import',
+          createdAt: new Date('2026-02-01'),
+          status: 'complete',
+          active: true,
+          snapshotCommit: 'abc1234',
+          counts: { page: 1 },
+          importId: 'upload-1',
+          importedBy: { oid: 'admin-oid', name: 'Made-up Admin' }
+        },
+        {
+          id: 'fixture',
+          source: 'fixture',
+          createdAt: new Date('2026-01-01'),
+          status: 'complete',
+          active: false
+        }
+      ])
+    })
+
+    test('an empty list before any version is complete', async () => {
+      expect(await listContentVersions(db)).toEqual([])
     })
   })
 })
