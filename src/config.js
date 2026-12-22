@@ -176,6 +176,14 @@ export const config = convict({
     default: false,
     env: 'SEED_FIXTURES'
   },
+  uploader: {
+    url: {
+      doc: "CDP's uploader, which scans uploaded content packages before they reach the media bucket",
+      format: String,
+      default: 'http://localhost:7337',
+      env: 'UPLOADER_URL'
+    }
+  },
   media: {
     bucket: {
       doc: 'S3 bucket the media and uploaded content packages are kept in. Only the backend writes to it',
