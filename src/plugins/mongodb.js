@@ -1,6 +1,7 @@
 import { MongoClient } from 'mongodb'
 import { LockManager } from 'mongo-locks'
 
+import { prepareContentImports } from '#/services/content-imports.js'
 import { prepareContentItems } from '#/services/content-items.js'
 import { prepareContentVersions } from '#/services/content-versions.js'
 import { createPeopleIndexes } from '#/services/people.js'
@@ -47,5 +48,6 @@ async function createIndexes(db) {
 
   await prepareContentVersions(db)
   await prepareContentItems(db)
+  await prepareContentImports(db)
   await createPeopleIndexes(db)
 }
