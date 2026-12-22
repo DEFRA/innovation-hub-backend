@@ -1,6 +1,212 @@
 {
   "items": [
     {
+      "kind": "capability",
+      "key": "connect",
+      "order": 0,
+      "data": {
+        "name": "CONNECT"
+      }
+    },
+    {
+      "kind": "capability",
+      "key": "learn",
+      "order": 1,
+      "data": {
+        "name": "LEARN"
+      }
+    },
+    {
+      "kind": "horizon",
+      "key": "now",
+      "order": 0,
+      "data": {
+        "name": "Now"
+      }
+    },
+    {
+      "kind": "horizon",
+      "key": "later",
+      "order": 1,
+      "data": {
+        "name": "Later"
+      }
+    },
+    {
+      "kind": "oldAddress",
+      "key": "about-us",
+      "order": 0,
+      "data": {
+        "from": "/about-us",
+        "to": "/about"
+      }
+    },
+    {
+      "kind": "originalExperiment",
+      "key": "01-a-made-up-experiment",
+      "data": {
+        "id": 1,
+        "title": "A made-up experiment",
+        "proposition": "Made-up content for trying the service locally.",
+        "primaryTags": [
+          "Made up"
+        ],
+        "capabilities": [
+          "CONNECT",
+          "LEARN"
+        ],
+        "horizon": "Now",
+        "evidenceStatus": "Made up",
+        "domainExpressions": {
+          "defaultDomain": "field",
+          "expressions": {
+            "field": {
+              "evidenceState": "evidenced",
+              "example": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "A made-up visit to a made-up place."
+                    }
+                  ]
+                },
+                {
+                  "type": "quote",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "text": "This is made up."
+                        }
+                      ]
+                    },
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "text": "So is this."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "domainValue": "Made-up value in the field."
+            },
+            "office": {
+              "evidenceState": "hypothesis",
+              "example": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "A made-up day in a made-up office."
+                    }
+                  ]
+                },
+                {
+                  "type": "break"
+                },
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Later that made-up day."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "strategy": {
+          "primaryMission": "M1",
+          "rationale": "A made-up reason."
+        },
+        "value": {
+          "lenses": [
+            "MADE UP"
+          ],
+          "valueChain": [
+            "Made up",
+            "still made up"
+          ]
+        },
+        "problemToAddress": "A made-up problem.",
+        "evidenceTellsUs": "Made-up evidence.",
+        "idea": "A made-up idea.",
+        "hypothesis": "A made-up hypothesis.",
+        "howItCouldWork": "In a made-up way.",
+        "example": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "text": "Imagine a made-up flow:"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "style": "flow",
+            "items": [
+              [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "First"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Then"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Finally"
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          {
+            "type": "diagram",
+            "name": "made-up-diagram"
+          }
+        ],
+        "aiRole": "A made-up role.",
+        "potentialValue": [
+          "Made-up value"
+        ],
+        "smallestMeaningfulExperiment": "A made-up first step.",
+        "stillNeedToLearn": [
+          "Whether any of this is real"
+        ],
+        "illustration": "made-up",
+        "cardVariant": "a",
+        "cardColour": "yellow",
+        "relatedExperimentIds": [
+          2
+        ]
+      }
+    },
+    {
       "kind": "page",
       "key": "home",
       "path": "/",
@@ -149,12 +355,42 @@
       }
     },
     {
-      "kind": "oldAddress",
-      "key": "about-us",
+      "kind": "priorityOutcomeMap",
+      "key": "1",
+      "data": {
+        "outcomes": [
+          "A made-up outcome"
+        ]
+      }
+    },
+    {
+      "kind": "tag",
+      "key": "made-up",
       "order": 0,
       "data": {
-        "from": "/about-us",
-        "to": "/about"
+        "name": "Made up"
+      }
+    },
+    {
+      "kind": "theme",
+      "key": "made-up-theme",
+      "order": 0,
+      "data": {
+        "title": "A made-up theme",
+        "summary": "Ideas grouped for trying the service locally.",
+        "ideas": [
+          1
+        ]
+      }
+    },
+    {
+      "kind": "transformationMission",
+      "key": "m1",
+      "order": 0,
+      "data": {
+        "code": "M1",
+        "name": "A made-up mission",
+        "prompt": "What would a made-up mission ask?"
       }
     }
   ]

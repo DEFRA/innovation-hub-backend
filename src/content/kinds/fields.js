@@ -42,3 +42,20 @@ export const mediaPath = Joi.string()
 
 // The name of a field within an item, such as `heading` or `introText`.
 export const fieldName = /^[a-z][a-zA-Z0-9]{0,63}$/
+
+// Plain text: one or more characters, shown as written.
+export const text = Joi.string().min(1)
+
+// A short identifier the site uses to choose how something looks or which drawing to show, such
+// as a colour, a card variant or an illustration: lower-case letters, digits and hyphens.
+export const token = Joi.string().pattern(/^[a-z0-9-]{1,64}$/)
+
+// An idea's number, shared by the original experiments, the curated ones and every list about
+// them, and shown on pages.
+export const ideaNumber = Joi.number().integer().min(1).max(999)
+
+/** A kind with a name and nothing else, kept in order: a tag, a horizon or a capability. */
+export const nameOnly = {
+  path: 'forbidden',
+  data: Joi.object({ name: text.required() })
+}

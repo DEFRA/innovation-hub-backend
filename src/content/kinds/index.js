@@ -1,15 +1,29 @@
 import Joi from 'joi'
 
+import { nameOnly, pagePath } from './fields.js'
 import { oldAddress } from './old-address.js'
+import { originalExperiment } from './original-experiment.js'
 import { page } from './page.js'
-import { pagePath } from './fields.js'
+import { priorityOutcomeMap } from './priority-outcome-map.js'
+import { theme } from './theme.js'
+import { transformationMission } from './transformation-mission.js'
 
 /**
  * The kinds of content a package may hold. Each kind says whether its items have a page of their
  * own (`path`: required, optional or forbidden), the schema of its `data`, and, where the key
  * follows from the data, how to work it out.
  */
-export const kinds = { page, oldAddress }
+export const kinds = {
+  page,
+  oldAddress,
+  originalExperiment,
+  capability: nameOnly,
+  horizon: nameOnly,
+  tag: nameOnly,
+  theme,
+  transformationMission,
+  priorityOutcomeMap
+}
 
 export const kindNames = Object.keys(kinds)
 
