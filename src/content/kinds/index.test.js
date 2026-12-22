@@ -24,8 +24,18 @@ const oldAddress = (from, to, key = from.slice(1).replaceAll('/', '-')) => ({
 const fieldsOf = (problems) => problems.map(({ field }) => field)
 
 describe('#kinds', () => {
-  test('knows the page and oldAddress kinds', () => {
-    expect(kindNames).toEqual(['page', 'oldAddress'])
+  test('knows each kind', () => {
+    expect(kindNames).toEqual([
+      'page',
+      'oldAddress',
+      'originalExperiment',
+      'capability',
+      'horizon',
+      'tag',
+      'theme',
+      'transformationMission',
+      'priorityOutcomeMap'
+    ])
   })
 
   describe('the item envelope', () => {
@@ -153,6 +163,185 @@ describe('#kinds', () => {
           })
         )
       ).toEqual(['path', 'data.to'])
+    })
+  })
+
+  describe('the experiment kinds', () => {
+    const paragraph = (text) => ({
+      type: 'paragraph',
+      content: [{ text }]
+    })
+
+    // A made-up original experiment with every optional part
+    const originalExperiment = (data = {}) => ({
+      kind: 'originalExperiment',
+      key: '01-a-made-up-experiment',
+      data: {
+        id: 1,
+        title: 'A made-up experiment',
+        whatIf: 'What if this were made up?',
+        proposition: 'A made-up proposition.',
+        primaryTags: ['Made-up tag'],
+        capabilities: ['MADE-UP'],
+        horizon: 'Now -> Next',
+        evidenceStatus: 'Made-up status',
+        reach: 'cross-domain',
+        evidenceLead: 'domain-a',
+        domainExpressions: {
+          defaultDomain: 'domain-a',
+          expressions: {
+            'domain-a': {
+              evidenceState: 'evidenced',
+              example: [
+                paragraph('A made-up scene.'),
+                { type: 'quote', blocks: [paragraph('A made-up line.')] },
+                { type: 'break' },
+                { type: 'diagram', name: 'a-made-up-diagram' }
+              ],
+              domainValue: 'Made-up value.'
+            }
+          }
+        },
+        strategy: {
+          primaryMission: 'M1',
+          secondaryMission: 'M2',
+          rationale: 'A made-up rationale.'
+        },
+        value: { lenses: ['MADE-UP'], valueChain: ['One', 'Two'] },
+        problemToAddress: 'A made-up problem.',
+        evidenceTellsUs: 'Made-up evidence.',
+        idea: 'A made-up idea.',
+        hypothesis: 'A made-up hypothesis.',
+        howItCouldWork: 'Made-up workings.',
+        example: [paragraph('A made-up example.')],
+        aiRole: 'A made-up role.',
+        potentialValue: ['Made-up value'],
+        smallestMeaningfulExperiment: 'A made-up first step.',
+        stillNeedToLearn: ['A made-up unknown'],
+        anticipateFocus: 'A made-up focus.',
+        illustration: 'a-made-up-drawing',
+        cardVariant: 'a',
+        cardColour: 'yellow',
+        exportVisibility: { internal: true, shareable: false },
+        relatedExperimentIds: [2, 3],
+        ...data
+      }
+    })
+
+    test.each([
+      ['an original experiment', originalExperiment()],
+      [
+        'a capability, a horizon and a tag',
+        {
+          kind: 'capability',
+          key: 'made-up',
+          order: 0,
+          data: { name: 'MADE-UP' }
+        }
+      ],
+      [
+        'a theme',
+        {
+          kind: 'theme',
+          key: 'a-made-up-theme',
+          order: 0,
+          data: { title: 'A made-up theme', summary: 'Made up.', ideas: [1, 2] }
+        }
+      ],
+      [
+        'a transformation mission, keyed by its code',
+        {
+          kind: 'transformationMission',
+          key: 'm1',
+          order: 0,
+          data: { code: 'M1', name: 'A made-up mission', prompt: 'Made up?' }
+        }
+      ],
+      [
+        'a priority outcome map',
+        {
+          kind: 'priorityOutcomeMap',
+          key: '7',
+          data: { outcomes: ['A made-up outcome'] }
+        }
+      ]
+    ])('accepts %s', (_, item) => {
+      expect(validateItem(item)).toEqual([])
+    })
+
+    test('an original experiment needs only its required parts, and prose for its example', () => {
+      const {
+        whatIf,
+        reach,
+        evidenceLead,
+        domainExpressions,
+        strategy,
+        value,
+        anticipateFocus,
+        exportVisibility,
+        relatedExperimentIds,
+        ...required
+      } = originalExperiment().data
+
+      expect(validateItem(originalExperiment(required))).toEqual([])
+      expect(
+        fieldsOf(
+          validateItem(
+            originalExperiment({ ...required, example: 'Plain text' })
+          )
+        )
+      ).toEqual(['data.example'])
+    })
+
+    test('refuses an idea number that is not a whole number from 1, and a bad token', () => {
+      expect(
+        fieldsOf(
+          validateItem(
+            originalExperiment({
+              id: 0,
+              cardColour: 'Yellow',
+              relatedExperimentIds: [1.5]
+            })
+          )
+        )
+      ).toEqual(['data.id', 'data.cardColour', 'data.relatedExperimentIds.0'])
+    })
+
+    test('refuses a theme with no ideas, and a mission whose key is not its code', () => {
+      expect(
+        fieldsOf(
+          validateItem({
+            kind: 'theme',
+            key: 'empty',
+            data: { title: 'Made up', summary: 'Made up.', ideas: [] }
+          })
+        )
+      ).toEqual(['data.ideas'])
+      expect(
+        validateItem({
+          kind: 'transformationMission',
+          key: 'm2',
+          data: { code: 'M1', name: 'Made up', prompt: 'Made up?' }
+        })
+      ).toEqual([
+        {
+          field: 'key',
+          message: '"key" must be m1 for this transformationMission'
+        }
+      ])
+    })
+
+    test('refuses a capability with more than a name, and a page path on any of them', () => {
+      expect(
+        fieldsOf(
+          validateItem({
+            kind: 'tag',
+            key: 'made-up',
+            path: '/made-up',
+            data: { name: 'Made up', colour: 'red' }
+          })
+        )
+      ).toEqual(['path', 'data.colour'])
     })
   })
 })

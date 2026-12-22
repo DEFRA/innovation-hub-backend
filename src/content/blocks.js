@@ -1,9 +1,12 @@
 import Joi from 'joi'
 
+import { mediaPath } from './kinds/fields.js'
+
 /**
- * Prose in the content model is a list of blocks: headings, paragraphs and lists, holding runs of
- * text that may be emphasised, strong or a link. Nothing else is allowed, so copy can never carry
- * markup, scripts or styles to a page.
+ * Prose in the content model is a list of blocks: headings, paragraphs, lists and quotes, holding
+ * runs of text that may be emphasised, strong or a link. A few blocks place something within the
+ * prose without holding copy: a break, a video, or a diagram the site draws itself, by name.
+ * Nothing else is allowed, so copy can never carry markup, scripts or styles to a page.
  */
 
 // A path on the Hub: one leading slash, not two (which would leave the site), and no spaces or
@@ -72,9 +75,38 @@ const paragraph = Joi.object({
 const list = Joi.object({
   type: Joi.string().valid('list').required(),
   ordered: Joi.boolean().required(),
+  // A list drawn as steps, one leading to the next
+  style: Joi.string().valid('flow'),
   items: Joi.array()
     .items(Joi.array().items(Joi.link('#block')).min(1))
     .min(1)
+    .required()
+})
+
+// Quoted lines, each its own paragraph
+const quote = Joi.object({
+  type: Joi.string().valid('quote').required(),
+  blocks: Joi.array().items(paragraph).min(1).required()
+})
+
+// A visual pause between parts of the prose
+const pause = Joi.object({
+  type: Joi.string().valid('break').required()
+})
+
+const video = Joi.object({
+  type: Joi.string().valid('video').required(),
+  media: mediaPath
+    .pattern(/\.mp4$/)
+    .required()
+    .messages({ 'string.pattern.base': '{{#label}} must be an MP4 video' })
+})
+
+// A diagram the site draws itself; its words are content of their own, found by its name
+const diagram = Joi.object({
+  type: Joi.string().valid('diagram').required(),
+  name: Joi.string()
+    .pattern(/^[a-z0-9-]{1,64}$/)
     .required()
 })
 
@@ -83,10 +115,15 @@ const block = Joi.alternatives()
     switch: [
       { is: 'heading', then: heading },
       { is: 'paragraph', then: paragraph },
-      { is: 'list', then: list }
+      { is: 'list', then: list },
+      { is: 'quote', then: quote },
+      { is: 'break', then: pause },
+      { is: 'video', then: video },
+      { is: 'diagram', then: diagram }
     ],
     otherwise: Joi.forbidden().messages({
-      'any.unknown': '{{#label}} must be a heading, paragraph or list'
+      'any.unknown':
+        '{{#label}} must be a heading, paragraph, list, quote, break, video or diagram'
     })
   })
   .id('block')

@@ -76,7 +76,46 @@ describe('#blocks', () => {
           }
         ]
       ],
-      ['text with a less-than sign', [paragraph({ text: 'Fewer than 5 < 10' })]]
+      [
+        'text with a less-than sign',
+        [paragraph({ text: 'Fewer than 5 < 10' })]
+      ],
+      [
+        'quotes, each line its own paragraph',
+        [
+          {
+            type: 'quote',
+            blocks: [
+              paragraph({ text: 'A made-up line.' }),
+              paragraph({ text: 'Another, ' }, { text: 'strong', strong: true })
+            ]
+          }
+        ]
+      ],
+      [
+        'a break, a video and a diagram between paragraphs',
+        [
+          paragraph({ text: 'Before.' }),
+          { type: 'break' },
+          { type: 'video', media: 'media/assets/made-up.mp4' },
+          { type: 'diagram', name: 'a-made-up-diagram' },
+          paragraph({ text: 'After.' })
+        ]
+      ],
+      [
+        'a list drawn as a flow',
+        [
+          {
+            type: 'list',
+            ordered: false,
+            style: 'flow',
+            items: [
+              [paragraph({ text: 'First' })],
+              [paragraph({ text: 'Then' })]
+            ]
+          }
+        ]
+      ]
     ])('%s', (_, value) => {
       expect(errorFor(value)).toBeUndefined()
     })
@@ -88,7 +127,54 @@ describe('#blocks', () => {
       [
         'an unknown block type',
         [{ type: 'image', src: '/a.png' }],
-        'heading, paragraph or list'
+        'heading, paragraph, list, quote, break, video or diagram'
+      ],
+      [
+        'a quote holding something other than paragraphs',
+        [
+          {
+            type: 'quote',
+            blocks: [{ type: 'heading', level: 2, content: [{ text: 'H' }] }]
+          }
+        ],
+        'must be [paragraph]'
+      ],
+      [
+        'an empty quote',
+        [{ type: 'quote', blocks: [] }],
+        'must contain at least 1 items'
+      ],
+      [
+        'a video that is not an MP4',
+        [{ type: 'video', media: 'media/assets/made-up.png' }],
+        'must be an MP4 video'
+      ],
+      [
+        'a video outside media/',
+        [{ type: 'video', media: '/assets/made-up.mp4' }],
+        'must be the path of a file under media/'
+      ],
+      [
+        'a diagram with a name that is not a key',
+        [{ type: 'diagram', name: 'Made Up' }],
+        'fails to match the required pattern'
+      ],
+      [
+        'a list style other than flow',
+        [
+          {
+            type: 'list',
+            ordered: false,
+            style: 'fancy',
+            items: [[paragraph({ text: 'A' })]]
+          }
+        ],
+        'must be [flow]'
+      ],
+      [
+        'a break holding copy',
+        [{ type: 'break', content: [{ text: 'Copy' }] }],
+        'is not allowed'
       ],
       [
         'a heading at level 1',
@@ -178,7 +264,7 @@ describe('#blocks', () => {
       [
         'a block in a list that is not a block',
         [{ type: 'list', ordered: false, items: [[{ type: 'table' }]] }],
-        'heading, paragraph or list'
+        'heading, paragraph, list, quote, break, video or diagram'
       ]
     ])('%s', (_, value, message) => {
       expect(errorFor(value)).toContain(message)
