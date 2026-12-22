@@ -176,6 +176,26 @@ export const config = convict({
     default: false,
     env: 'SEED_FIXTURES'
   },
+  media: {
+    bucket: {
+      doc: 'S3 bucket the media and uploaded content packages are kept in. Only the backend writes to it',
+      format: String,
+      default: 'innovation-hub-media',
+      env: 'MEDIA_BUCKET'
+    },
+    region: {
+      doc: 'AWS region of the media bucket',
+      format: String,
+      default: 'eu-west-2',
+      env: 'AWS_REGION'
+    },
+    localEndpoint: {
+      doc: 'Local development only: the S3 emulator (Floci) the media is kept in',
+      format: String,
+      default: 'http://localhost:4566',
+      env: 'MEDIA_LOCAL_ENDPOINT'
+    }
+  },
   userToken: {
     issuer: {
       doc: 'Issuer of the Entra access tokens callers forward. Defaults to the local sign-in stub.',

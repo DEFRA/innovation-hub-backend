@@ -82,6 +82,8 @@ services:
       USER_TOKEN_JWKS_URI: http://entra-stub:8180/entra/jwks
       # Seeds a made-up content version, so /content/active has something to return.
       SEED_FIXTURES: true
+      # The container reaches the S3 emulator by its service name.
+      MEDIA_LOCAL_ENDPOINT: http://floci:4566
     networks:
       - cdp-tenant
     volumes:

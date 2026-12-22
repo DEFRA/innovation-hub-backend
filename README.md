@@ -113,6 +113,10 @@ Each has a fixed made-up object ID and an `@example.com` email address. There ar
   an earlier release into it, and drops the flag's index.
 - Floci's start-up script, [compose/floci/start.d/](./compose/floci/start.d/), creates the
   versioned `innovation-hub-media` bucket with one made-up image, `fixtures/sample.jpg`.
+- The backend is the only service that writes to the media bucket: media files under `media/`, at
+  a key made from their contents, and uploaded content packages under `imports/`. `MEDIA_BUCKET`
+  names the bucket, and locally `MEDIA_LOCAL_ENDPOINT` points at the emulator (`http://floci:4566`
+  from the container).
 
 Never load real content into a committed file: this repo is public.
 
