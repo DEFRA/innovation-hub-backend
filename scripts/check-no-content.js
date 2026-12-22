@@ -1,5 +1,6 @@
 // Fails the build if the repo holds files that could carry content not approved for
-// publication: images other than SVG, video, audio, documents, or .env files.
+// publication: images other than SVG, video, audio, documents, archives such as content
+// packages, or .env files.
 // This repo is public, so anything committed here is published.
 //
 //   npm run check:content
@@ -8,7 +9,8 @@ import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const blockedExtensions = new Set([
-  // images (SVG is allowed: the site's illustrations are code)
+  // images (SVG is allowed for the services' own icons and made-up fixtures; the pack's
+  // artwork is content and is never committed here)
   'png',
   'jpg',
   'jpeg',
@@ -45,7 +47,14 @@ const blockedExtensions = new Set([
   'odp',
   'key',
   'numbers',
-  'pages'
+  'pages',
+  // archives, such as content packages
+  'zip',
+  'tar',
+  'gz',
+  'tgz',
+  '7z',
+  'rar'
 ])
 
 export function findBlockedFiles(paths) {
