@@ -1,8 +1,11 @@
 import Joi from 'joi'
 
+import { area } from './area.js'
+import { experiment } from './experiment.js'
 import { nameOnly, pagePath } from './fields.js'
 import { oldAddress } from './old-address.js'
 import { originalExperiment } from './original-experiment.js'
+import { pack } from './pack.js'
 import { page } from './page.js'
 import { priorityOutcomeMap } from './priority-outcome-map.js'
 import { theme } from './theme.js'
@@ -10,8 +13,9 @@ import { transformationMission } from './transformation-mission.js'
 
 /**
  * The kinds of content a package may hold. Each kind says whether its items have a page of their
- * own (`path`: required, optional or forbidden), the schema of its `data`, and, where the key
- * follows from the data, how to work it out.
+ * own (`path`: required, optional or forbidden), the schema of its `data`, where the key follows
+ * from the data, how to work it out (`key`), and where the path follows from the key, how to work
+ * that out (`pathFor`).
  */
 export const kinds = {
   page,
@@ -22,7 +26,10 @@ export const kinds = {
   tag: nameOnly,
   theme,
   transformationMission,
-  priorityOutcomeMap
+  priorityOutcomeMap,
+  experiment,
+  area,
+  pack
 }
 
 export const kindNames = Object.keys(kinds)
@@ -74,6 +81,12 @@ export function validateItem(value) {
     problems.push({
       field: 'key',
       message: `"key" must be ${kind.key(value.data)} for this ${value.kind}`
+    })
+  }
+  if (!error && kind?.pathFor && kind.pathFor(value.key) !== value.path) {
+    problems.push({
+      field: 'path',
+      message: `"path" must be ${kind.pathFor(value.key)} for this ${value.kind}`
     })
   }
 

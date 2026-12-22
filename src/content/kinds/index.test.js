@@ -34,7 +34,10 @@ describe('#kinds', () => {
       'tag',
       'theme',
       'transformationMission',
-      'priorityOutcomeMap'
+      'priorityOutcomeMap',
+      'experiment',
+      'area',
+      'pack'
     ])
   })
 
@@ -342,6 +345,272 @@ describe('#kinds', () => {
           })
         )
       ).toEqual(['path', 'data.colour'])
+    })
+  })
+
+  describe('the curated pack kinds', () => {
+    const paragraph = (text) => ({
+      type: 'paragraph',
+      content: [{ text }]
+    })
+    const prose = (text) => [paragraph(text)]
+
+    // A made-up experiment with every optional part
+    const experiment = (data = {}, envelope = {}) => ({
+      kind: 'experiment',
+      key: 'a-made-up-experiment',
+      path: '/experiment/a-made-up-experiment',
+      order: 0,
+      ...envelope,
+      data: {
+        id: 1,
+        area: 'a-made-up-area',
+        title: 'A made-up experiment',
+        role: 'core',
+        roleNote: 'Made up for the tests.',
+        problem: [paragraph('A made-up problem.'), paragraph('More of it.')],
+        theIdea: prose('A made-up idea.'),
+        example: {
+          scene: prose('A made-up scene in {{currentYear}}.'),
+          illustration: 'made-up',
+          video: 'media/assets/made-up.mp4',
+          variants: [
+            {
+              id: 2,
+              label: 'Another view',
+              scene: prose('Another made-up scene.'),
+              illustration: 'made-up',
+              linksTo: 3
+            }
+          ]
+        },
+        smallestExperiment: {
+          first: 'A made-up first step.',
+          detail: prose('Made-up detail.')
+        },
+        value: {
+          where: 'Made up',
+          whereNote: 'A made-up note.',
+          who: 'Made-up people.',
+          what: 'Made-up things.',
+          howMuch: 'A made-up amount.',
+          stats: [{ figure: '42', label: 'made-up figures' }],
+          points: ['A made-up point']
+        },
+        connectedIdeas: {
+          inPack: [
+            { idea: 2, title: 'Another' },
+            { title: 'One with no page yet' }
+          ],
+          defraWork: ['Made-up work'],
+          note: 'A made-up note.'
+        },
+        examples: [
+          {
+            id: 4,
+            title: 'A made-up example',
+            line: 'Made up.',
+            reachFor: 'Made-up reasons.',
+            limit: 'Made-up limits.',
+            illustration: 'made-up'
+          }
+        ],
+        examplesNote: 'A made-up note.',
+        meta: { standalone: true, standaloneNote: 'Made up.' },
+        explore: {
+          hypothesis: prose('A made-up hypothesis.'),
+          howItCouldWork: prose('Made up.'),
+          aiRole: prose('Made up.'),
+          stillToLearn: prose('Made up.'),
+          caution: prose('Made up.')
+        },
+        evidence: {
+          who: 'Made-up people.',
+          quotes: [
+            { text: 'A made-up quote.', role: 'A made-up role' },
+            { text: 'Unattributed.' }
+          ],
+          narrative: prose('Made-up evidence.'),
+          gap: 'A made-up gap.',
+          findings: [
+            {
+              title: 'Made-up findings',
+              body: prose('Made up.'),
+              items: [
+                {
+                  figure: '1 in 2',
+                  text: 'made up',
+                  source: 'A made-up source'
+                }
+              ]
+            }
+          ]
+        },
+        figure: {
+          media: 'media/assets/made-up.png',
+          alt: 'A made-up poster',
+          caption: 'Made up.',
+          width: 800,
+          height: 600
+        },
+        questions: {
+          title: 'Made-up questions',
+          intro: 'Made up.',
+          groups: [{ title: 'A topic', questions: ['A made-up question?'] }]
+        },
+        ...data
+      }
+    })
+
+    const area = (data = {}) => ({
+      kind: 'area',
+      key: 'a-made-up-area',
+      path: '/area/a-made-up-area',
+      order: 0,
+      data: {
+        number: '01',
+        name: 'A made-up area',
+        template: 'themes',
+        colour: 'yellow',
+        eyebrow: 'Made up',
+        standfirst: prose('A made-up standfirst.'),
+        groups: [
+          {
+            name: 'A made-up group',
+            note: 'Made up.',
+            entries: [
+              { idea: 1, title: 'A made-up entry', line: 'Made up.' },
+              {
+                title: 'One with no page yet',
+                line: 'Made up.',
+                status: { label: 'Soon', note: 'Made up.' }
+              }
+            ]
+          }
+        ],
+        alsoShows: [9],
+        loop: [{ mode: 'ASK', question: 'A made-up question?', idea: 1 }],
+        ...data
+      }
+    })
+
+    const pack = (key = 'pack') => ({
+      kind: 'pack',
+      key,
+      data: {
+        counts: { areas: 1, originals: 2 },
+        navigation: [{ area: 'a-made-up-area', label: 'Made up' }],
+        landing: {
+          title: 'A made-up pack',
+          standfirst: 'Made up.',
+          sections: [
+            {
+              heading: 'A made-up section',
+              body: prose('Made up.'),
+              starts: [
+                {
+                  slug: 'a-made-up-experiment',
+                  title: 'Made up',
+                  reason: 'Made up.'
+                },
+                { title: 'No page yet', reason: 'Made up.' }
+              ],
+              closing: 'Made up.'
+            }
+          ],
+          note: 'A made-up note.'
+        }
+      }
+    })
+
+    test.each([
+      ['an experiment with every part', experiment()],
+      ['an area with every part', area()],
+      ['the pack', pack()]
+    ])('accepts %s', (_, item) => {
+      expect(validateItem(item)).toEqual([])
+    })
+
+    test('an experiment and an area need only their required parts', () => {
+      const {
+        example: { video, variants, ...example },
+        smallestExperiment: { detail, ...smallestExperiment },
+        value: { where, points, ...value },
+        connectedIdeas: { note, ...connectedIdeas },
+        examples,
+        examplesNote,
+        evidence: { narrative, gap, findings, ...evidence },
+        figure,
+        questions,
+        ...required
+      } = experiment().data
+      const { groups, alsoShows, loop, ...areaRequired } = area().data
+
+      expect(
+        validateItem(
+          experiment({
+            ...required,
+            example,
+            smallestExperiment,
+            value,
+            connectedIdeas,
+            explore: {},
+            evidence
+          })
+        )
+      ).toEqual([])
+      expect(validateItem({ ...area(), data: areaRequired })).toEqual([])
+    })
+
+    test('refuses an unknown role or template, plain text for prose, and a video that is not an MP4', () => {
+      expect(
+        fieldsOf(
+          validateItem(
+            experiment({
+              role: 'made-up',
+              problem: 'Plain text',
+              example: {
+                ...experiment().data.example,
+                video: 'media/assets/made-up.png'
+              }
+            })
+          )
+        )
+      ).toEqual(['data.role', 'data.problem', 'data.example.video'])
+      expect(fieldsOf(validateItem(area({ template: 'made-up' })))).toEqual([
+        'data.template'
+      ])
+    })
+
+    test('refuses an experiment or area whose path does not follow from its key', () => {
+      expect(
+        validateItem(experiment({}, { path: '/experiment/another' }))
+      ).toEqual([
+        {
+          field: 'path',
+          message:
+            '"path" must be /experiment/a-made-up-experiment for this experiment'
+        }
+      ])
+      expect(validateItem({ ...area(), path: '/a-made-up-area' })).toEqual([
+        {
+          field: 'path',
+          message: '"path" must be /area/a-made-up-area for this area'
+        }
+      ])
+    })
+
+    test('refuses a pack with another key, and a group with no entries', () => {
+      expect(validateItem(pack('another'))).toEqual([
+        { field: 'key', message: '"key" must be pack for this pack' }
+      ])
+      expect(
+        fieldsOf(
+          validateItem(
+            area({ groups: [{ name: 'Empty', note: 'Made up.', entries: [] }] })
+          )
+        )
+      ).toEqual(['data.groups.0.entries'])
     })
   })
 })
