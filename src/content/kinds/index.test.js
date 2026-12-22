@@ -47,7 +47,15 @@ describe('#kinds', () => {
       'inspirationPerson',
       'inspirationLane',
       'visionOutcome',
-      'personStory'
+      'personStory',
+      'investment',
+      'priorityOutcome',
+      'canvas',
+      'scoredItem',
+      'setAside',
+      'pipelineCheck',
+      'pipelineInitiative',
+      'pipelineNote'
     ])
   })
 
@@ -426,7 +434,7 @@ describe('#kinds', () => {
           }
         ],
         examplesNote: 'A made-up note.',
-        meta: { standalone: true, standaloneNote: 'Made up.' },
+        meta: { size: 'Small', standalone: true, standaloneNote: 'Made up.' },
         explore: {
           hypothesis: prose('A made-up hypothesis.'),
           howItCouldWork: prose('Made up.'),
@@ -529,7 +537,8 @@ describe('#kinds', () => {
             }
           ],
           note: 'A made-up note.'
-        }
+        },
+        merged: [{ idea: 5, title: 'A merged idea', into: 1, why: 'Made up.' }]
       }
     })
 
@@ -993,6 +1002,219 @@ describe('#kinds', () => {
           })
         )
       ).toEqual(['data.people'])
+    })
+  })
+
+  describe('the investment kinds', () => {
+    const investment = (data = {}) => ({
+      kind: 'investment',
+      key: 'investment',
+      data: {
+        status: {
+          workshopDate: '2026-01-02',
+          workshopLabel: 'A made-up workshop',
+          teamShapeMeeting: 'A made-up meeting',
+          lastUpdated: '2026-01-03'
+        },
+        chapters: [
+          {
+            id: 'why',
+            number: '01',
+            title: 'Why',
+            short: 'Why',
+            takeaway: 'Made up.'
+          },
+          { id: 'how', number: '02', title: 'How', short: 'How' }
+        ],
+        whatIsAnIip: ['Made up.'],
+        socialValueNote: 'Made up.',
+        modernisationDrivers: ['Made up.', 'More made up.'],
+        criteria: [
+          {
+            key: 's',
+            letter: 'S',
+            name: 'A made-up criterion',
+            axis: 'Impact',
+            question: 'Is it made up?',
+            scale: [
+              { score: 3, text: 'Very' },
+              { score: 1, text: 'Barely' }
+            ],
+            lookFor: 'Made-up things.'
+          }
+        ],
+        criteriaAgreement: 'Made up.',
+        screeningChecks: [
+          {
+            question: 'Made up?',
+            detail: 'Made up.',
+            setAsideIf: 'Yes',
+            then: 'Set it aside.'
+          }
+        ],
+        consolidateStep: 'Made up.',
+        setAsideReasons: [
+          { key: 'not-now', name: 'Not now', explainer: 'Made up.' }
+        ],
+        quadrants: {
+          'quick-win': {
+            name: 'Quick win',
+            position: 'Top left',
+            action: 'Do it.'
+          }
+        },
+        scoringNotes: ['Made up.'],
+        recommendations: [
+          {
+            key: 'start',
+            name: 'Start',
+            summary: 'Made up.',
+            items: [{ scored: 'made-up-canvas', why: 'Made up.' }]
+          }
+        ],
+        farmingCheck: 'Made up.',
+        ...data
+      }
+    })
+
+    test.each([
+      ['the investment page', investment()],
+      [
+        'a priority outcome',
+        {
+          kind: 'priorityOutcome',
+          key: 'made-up',
+          order: 0,
+          data: { name: 'Made up', text: 'Made up.' }
+        }
+      ],
+      [
+        'a canvas',
+        {
+          kind: 'canvas',
+          key: 'made-up-canvas',
+          order: 0,
+          data: {
+            name: 'A made-up canvas',
+            ideas: [1, 2],
+            combinedBecause: 'Made up.',
+            value: 'Made up.',
+            idea: 'Made up.',
+            scope: 'Made up.',
+            constraints: 'Made up.',
+            draft: true,
+            sessionNotes: ['A made-up note'],
+            colour: 'green'
+          }
+        }
+      ],
+      [
+        'a scored item',
+        {
+          kind: 'scoredItem',
+          key: 'made-up-canvas',
+          order: 0,
+          data: {
+            canvas: 'made-up-canvas',
+            label: 'Made up',
+            version: 'v2',
+            ideas: [1],
+            rowNote: 'Made up.',
+            scores: { s: 3, e: 2.5, r: 1, d: 2 },
+            marker: '1',
+            placedBy: { quadrant: 'fill-in', reason: 'Made up.' },
+            team: {
+              people: '3 to 4',
+              roles: ['A made-up role'],
+              defra: 'A made-up sponsor'
+            }
+          }
+        }
+      ],
+      [
+        'a set-aside idea',
+        {
+          kind: 'setAside',
+          key: '7',
+          data: { reason: 'not-now', note: 'Made up.' }
+        }
+      ],
+      [
+        'the pipeline check',
+        {
+          kind: 'pipelineCheck',
+          key: 'pipeline-check',
+          data: {
+            ratings: { clear: { label: 'Clear', hint: 'Made up.' } },
+            relations: { related: 'Related to' },
+            sources: {
+              checkedOn: '2026-01-04',
+              sources: ['A made-up source'],
+              caveat: 'Made up.'
+            }
+          }
+        }
+      ],
+      [
+        'a pipeline initiative',
+        {
+          kind: 'pipelineInitiative',
+          key: 'made-up-work',
+          data: { title: 'Made up', stage: 'Next', detail: 'Made up.' }
+        }
+      ],
+      [
+        'a pipeline note',
+        {
+          kind: 'pipelineNote',
+          key: '7',
+          data: {
+            rating: 'check',
+            summary: 'Made up.',
+            work: [{ initiative: 'made-up-work', relation: 'related' }],
+            next: 'Made up.'
+          }
+        }
+      ]
+    ])('accepts %s', (_, item) => {
+      expect(validateItem(item)).toEqual([])
+    })
+
+    test('refuses a date that is not a date, and scores outside 1 to 3', () => {
+      expect(
+        fieldsOf(
+          validateItem(
+            investment({
+              status: {
+                ...investment().data.status,
+                lastUpdated: '18 December'
+              }
+            })
+          )
+        )
+      ).toEqual(['data.status.lastUpdated'])
+      expect(
+        fieldsOf(
+          validateItem({
+            kind: 'scoredItem',
+            key: 'made-up',
+            data: {
+              canvas: 'made-up',
+              label: 'Made up',
+              scores: { s: 4, d: 0 }
+            }
+          })
+        )
+      ).toEqual(['data.scores.s', 'data.scores.d'])
+    })
+
+    test('refuses an investment or pipeline check with another key', () => {
+      expect(validateItem({ ...investment(), key: 'another' })).toEqual([
+        {
+          field: 'key',
+          message: '"key" must be investment for this investment'
+        }
+      ])
     })
   })
 })

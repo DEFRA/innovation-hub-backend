@@ -89,6 +89,7 @@ export const experiment = {
     ),
     examplesNote: text,
     meta: Joi.object({
+      size: text,
       standalone: Joi.boolean().required(),
       standaloneNote: text.required()
     }).required(),
