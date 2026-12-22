@@ -105,9 +105,13 @@ Each has a fixed made-up object ID and an `@example.com` email address. There ar
 
 ### Made-up content and media
 
-- `SEED_FIXTURES: true` in [compose.yml](./compose.yml) seeds one made-up content version into
-  MongoDB at start-up, so `GET /content/active` has something to return. The service refuses to
-  start with it on outside local development and the dev environment.
+- `SEED_FIXTURES: true` in [compose.yml](./compose.yml) loads a made-up content package,
+  [src/fixtures/content/](./src/fixtures/content/), at start-up when no version is active, so the
+  other services have pages to read. It goes through the same checks and load as an import, and
+  its media go to the bucket. The service refuses to start with it on outside local development
+  and the dev environment. Its `package.json` holds a hash of `items.json`, so after changing the
+  items, update the hash (`shasum -a 256 src/fixtures/content/items.json`); the seed tests fail
+  until it matches.
 - Which version is active is held in one document in the `contentState` collection, so switching
   versions is a single write. At start-up the service moves any `active` flag left on a version by
   an earlier release into it, and drops the flag's index.

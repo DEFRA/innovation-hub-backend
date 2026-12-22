@@ -212,24 +212,10 @@ export async function runImport(
       now: now(),
       importId: id,
       importedBy: found.startedBy,
-      contentHash: checked.manifest.contentHash,
-      snapshotCommit: checked.manifest.snapshotCommit,
-      deltaCommit: checked.manifest.deltaCommit
+      ...versionDetails(checked.manifest)
     })
     await setStatus(db, found, 'loading', { logger, now: now(), versionId })
-
-    const files = []
-    for (const { path, size, contentType } of checked.media) {
-      const contents = await source.read(path)
-      const key = mediaKey(contents, path)
-      await mediaStore.putMediaFile({ key, contents, contentType })
-      files.push({ path, key, contentType, size })
-    }
-    await insertMediaFiles(db, versionId, files)
-    await insertContentItems(db, versionId, checked.items)
-    await completeContentVersion(db, versionId, {
-      counts: { ...checked.summary.items, media: files.length }
-    })
+    await loadVersion(db, { mediaStore, source, checked, versionId })
     await activateContentVersion(db, versionId, {
       switchedBy: 'import',
       now: now()
@@ -278,6 +264,33 @@ export async function runImport(
     }
     await lock.free()
   }
+}
+
+/** The details of a version that come from the package's package.json. */
+export function versionDetails({ contentHash, snapshotCommit, deltaCommit }) {
+  return { contentHash, snapshotCommit, deltaCommit }
+}
+
+/**
+ * Writes a checked package into a version that is being built: its media to the bucket, then its
+ * media files and items, then marks it complete. Making it active is left to the caller.
+ */
+export async function loadVersion(
+  db,
+  { mediaStore, source, checked, versionId }
+) {
+  const files = []
+  for (const { path, size, contentType } of checked.media) {
+    const contents = await source.read(path)
+    const key = mediaKey(contents, path)
+    await mediaStore.putMediaFile({ key, contents, contentType })
+    files.push({ path, key, contentType, size })
+  }
+  await insertMediaFiles(db, versionId, files)
+  await insertContentItems(db, versionId, checked.items)
+  await completeContentVersion(db, versionId, {
+    counts: { ...checked.summary.items, media: files.length }
+  })
 }
 
 /**
