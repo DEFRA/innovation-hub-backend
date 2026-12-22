@@ -7,7 +7,8 @@ import {
   findActiveItem,
   findActiveMediaFile,
   findActivePath,
-  listActiveItems
+  listActiveItems,
+  readActiveView
 } from '#/services/content-items.js'
 import {
   SwitchRefused,
@@ -28,6 +29,25 @@ const kind = Joi.string()
 const key = Joi.string()
   .pattern(/^[a-z0-9-]{1,100}$/)
   .required()
+
+// A named item for GET /content/view: <kind>/<key>
+const namedItem = Joi.string()
+  .max(200)
+  .custom((value, helpers) => {
+    const [itemKind, itemKey, ...rest] = value.split('/')
+    if (
+      rest.length ||
+      kind.validate(itemKind).error ||
+      key.validate(itemKey).error
+    ) {
+      return helpers.error('any.invalid')
+    }
+    return { kind: itemKind, key: itemKey }
+  })
+  .messages({
+    'any.invalid': '{{#label}} must be <kind>/<key> of a known kind'
+  })
+const viewLimit = 20
 
 const noActiveVersion = () => Boom.notFound('No content version is active')
 
@@ -106,6 +126,47 @@ export const content = [
       }
 
       return item
+    }
+  },
+  {
+    // Everything one page needs, from one version: the item at its address, named items and
+    // whole kinds. An old address answers with where to send the reader instead.
+    method: 'GET',
+    path: '/content/view',
+    options: {
+      validate: {
+        query: Joi.object({
+          path: Joi.string().max(200),
+          item: Joi.array().items(namedItem).single().max(viewLimit),
+          kind: Joi.array()
+            .items(kind.optional())
+            .single()
+            .unique()
+            .max(viewLimit)
+        }).or('path', 'item', 'kind')
+      }
+    },
+    handler: async (request) => {
+      const { path, item = [], kind: kinds = [] } = request.query
+
+      if (path !== undefined && pagePath.validate(path).error) {
+        throw Boom.notFound('Neither a current nor an old address')
+      }
+
+      const view = await readActiveView(request.db, {
+        path,
+        named: item,
+        kinds
+      })
+
+      if (!view) {
+        throw noActiveVersion()
+      }
+      if (view.notFound) {
+        throw Boom.notFound('Neither a current nor an old address')
+      }
+
+      return view
     }
   },
   {

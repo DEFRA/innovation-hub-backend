@@ -259,6 +259,7 @@ git config --global core.autocrlf false
 | `GET: /content/items/{kind}`              | Service token                         | Every item of a kind in the active version, in order                           |
 | `GET: /content/items/{kind}/{key}`        | Service token                         | One item of the active version                                                 |
 | `GET: /content/paths/{path*}`             | Service token                         | The item at a page address, or where an old address now leads                  |
+| `GET: /content/view`                      | Service token                         | What one page needs, from one version: `path`, `item` and `kind` (up to 20)    |
 | `GET: /content/media/{path*}`             | Service token                         | Where a media file of the active version is stored                             |
 | `POST: /content/imports`                  | Service token, user token, admin role | Starts an upload of a content package through the uploader                     |
 | `GET: /content/imports`                   | Service token, user token, admin role | Recent imports, newest first                                                   |
