@@ -9,7 +9,11 @@ import {
   findActivePath,
   listActiveItems
 } from '#/services/content-items.js'
-import { findActiveContentVersion } from '#/services/content-versions.js'
+import {
+  findActiveContentVersion,
+  listContentVersions
+} from '#/services/content-versions.js'
+import { requireRole, roles } from '#/plugins/user-token.js'
 
 /**
  * Reads of the active content version, for the frontend. Each answers only from the active
@@ -38,6 +42,13 @@ export const content = [
 
       return version
     }
+  },
+  {
+    // For the admin service's content page
+    method: 'GET',
+    path: '/content/versions',
+    options: { pre: [requireRole(roles.admin)] },
+    handler: (request) => listContentVersions(request.db)
   },
   {
     method: 'GET',

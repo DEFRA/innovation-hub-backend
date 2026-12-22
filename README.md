@@ -251,22 +251,23 @@ git config --global core.autocrlf false
 
 ## API endpoints
 
-| Endpoint                                  | Needs                                 | Description                                                   |
-| :---------------------------------------- | :------------------------------------ | :------------------------------------------------------------ |
-| `GET: /health`                            | Nothing                               | Health                                                        |
-| `GET: /content/active`                    | Service token                         | The active content version                                    |
-| `GET: /content/items/{kind}`              | Service token                         | Every item of a kind in the active version, in order          |
-| `GET: /content/items/{kind}/{key}`        | Service token                         | One item of the active version                                |
-| `GET: /content/paths/{path*}`             | Service token                         | The item at a page address, or where an old address now leads |
-| `GET: /content/media/{path*}`             | Service token                         | Where a media file of the active version is stored            |
-| `POST: /content/imports`                  | Service token, user token, admin role | Starts an upload of a content package through the uploader    |
-| `GET: /content/imports`                   | Service token, user token, admin role | Recent imports, newest first                                  |
-| `GET: /content/imports/{importId}`        | Service token, user token, admin role | An import, following its virus scan                           |
-| `POST: /content/imports/{importId}/start` | Service token, user token, admin role | Starts a ready import, and audits it                          |
-| `POST: /people/search`                    | Service token, user token, admin role | People who have signed in with an email, and audits it        |
-| `POST: /people/sign-ins`                  | Service token, user token and role    | Records a person's sign-in to a service                       |
-| `POST: /sessions/revocations`             | Service token, user token, admin role | Ends a person's sessions in every service, and audits it      |
-| `GET: /sessions/revocations/{oid}`        | Service token                         | When a person's sessions were last ended, or 404              |
+| Endpoint                                  | Needs                                 | Description                                                                    |
+| :---------------------------------------- | :------------------------------------ | :----------------------------------------------------------------------------- |
+| `GET: /health`                            | Nothing                               | Health                                                                         |
+| `GET: /content/active`                    | Service token                         | The active content version                                                     |
+| `GET: /content/versions`                  | Service token, user token, admin role | The kept versions, newest first, the active one marked, with who imported each |
+| `GET: /content/items/{kind}`              | Service token                         | Every item of a kind in the active version, in order                           |
+| `GET: /content/items/{kind}/{key}`        | Service token                         | One item of the active version                                                 |
+| `GET: /content/paths/{path*}`             | Service token                         | The item at a page address, or where an old address now leads                  |
+| `GET: /content/media/{path*}`             | Service token                         | Where a media file of the active version is stored                             |
+| `POST: /content/imports`                  | Service token, user token, admin role | Starts an upload of a content package through the uploader                     |
+| `GET: /content/imports`                   | Service token, user token, admin role | Recent imports, newest first                                                   |
+| `GET: /content/imports/{importId}`        | Service token, user token, admin role | An import, following its virus scan                                            |
+| `POST: /content/imports/{importId}/start` | Service token, user token, admin role | Starts a ready import, and audits it                                           |
+| `POST: /people/search`                    | Service token, user token, admin role | People who have signed in with an email, and audits it                         |
+| `POST: /people/sign-ins`                  | Service token, user token and role    | Records a person's sign-in to a service                                        |
+| `POST: /sessions/revocations`             | Service token, user token, admin role | Ends a person's sessions in every service, and audits it                       |
+| `GET: /sessions/revocations/{oid}`        | Service token                         | When a person's sessions were last ended, or 404                               |
 
 ## Development helpers
 
