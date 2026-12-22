@@ -54,7 +54,7 @@ export const token = Joi.string().pattern(/^[a-z0-9-]{1,64}$/)
 // them, and shown on pages.
 export const ideaNumber = Joi.number().integer().min(1).max(999)
 
-/** A kind with a name and nothing else, kept in order: a tag, a horizon or a capability. */
+/** A kind with a name and nothing else, kept in order, such as a tag or a horizon. */
 export const nameOnly = {
   path: 'forbidden',
   data: Joi.object({ name: text.required() })
