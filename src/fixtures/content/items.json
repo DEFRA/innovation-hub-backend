@@ -287,6 +287,37 @@
       }
     },
     {
+      "kind": "inspirationLane",
+      "key": "made-up-area",
+      "order": 0,
+      "data": {
+        "area": "made-up-area",
+        "theme": "Made-up things",
+        "spark": "A made-up person asked a made-up question.",
+        "people": [
+          {
+            "person": "made-up-person",
+            "link": "inspired"
+          }
+        ],
+        "ideas": [
+          1
+        ]
+      }
+    },
+    {
+      "kind": "inspirationPerson",
+      "key": "made-up-person",
+      "order": 0,
+      "data": {
+        "name": "Made-up person",
+        "role": "Someone made up",
+        "portrait": "media/images/placeholder-icon.svg",
+        "question": "Is any of this real?",
+        "link": "/inspired-by/made-up-person"
+      }
+    },
+    {
       "kind": "makeOrBreak",
       "key": "1",
       "data": {
@@ -666,6 +697,53 @@
       }
     },
     {
+      "kind": "personStory",
+      "key": "made-up-person",
+      "path": "/inspired-by/made-up-person",
+      "data": {
+        "person": "made-up-person",
+        "team": "Made-up team",
+        "need": "I need to know whether any of this is real.",
+        "layout": "steps",
+        "steps": [
+          {
+            "text": "Open a made-up system",
+            "icon": "monitor"
+          },
+          {
+            "text": "Copy made-up figures",
+            "icon": "table",
+            "tag": "manual"
+          }
+        ],
+        "quote": "It is all made up.",
+        "illustration": {
+          "media": "media/images/placeholder-hero.svg",
+          "alt": "A made-up illustration"
+        }
+      }
+    },
+    {
+      "kind": "persona",
+      "key": "made-up-person",
+      "order": 0,
+      "data": {
+        "name": "Made-up person",
+        "descriptor": "Someone made up",
+        "group": "Made-up people",
+        "question": "Is any of this real?",
+        "image": "media/images/placeholder-icon.svg",
+        "matches": [
+          {
+            "idea": 1,
+            "fit": "answers",
+            "basis": "pack",
+            "note": "The made-up experiment answers it."
+          }
+        ]
+      }
+    },
+    {
       "kind": "portfolioCall",
       "key": "try-first",
       "order": 0,
@@ -718,6 +796,17 @@
         "code": "M1",
         "name": "A made-up mission",
         "prompt": "What would a made-up mission ask?"
+      }
+    },
+    {
+      "kind": "visionOutcome",
+      "key": "nothing-is-real",
+      "order": 0,
+      "data": {
+        "outcome": "Nothing here is real",
+        "people": [
+          "made-up-person"
+        ]
       }
     }
   ]

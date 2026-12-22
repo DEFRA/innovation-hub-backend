@@ -13,6 +13,13 @@ import { oldAddress } from './old-address.js'
 import { originalExperiment } from './original-experiment.js'
 import { pack } from './pack.js'
 import { page } from './page.js'
+import {
+  inspirationLane,
+  inspirationPerson,
+  persona,
+  visionOutcome
+} from './people.js'
+import { personStory } from './person-story.js'
 import { priorityOutcomeMap } from './priority-outcome-map.js'
 import { theme } from './theme.js'
 import { transformationMission } from './transformation-mission.js'
@@ -40,7 +47,12 @@ export const kinds = {
   assessment,
   makeOrBreak,
   deliveryTeam,
-  deliveryTeamFit
+  deliveryTeamFit,
+  persona,
+  inspirationPerson,
+  inspirationLane,
+  visionOutcome,
+  personStory
 }
 
 export const kindNames = Object.keys(kinds)
