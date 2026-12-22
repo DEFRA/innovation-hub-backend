@@ -6,7 +6,7 @@ import {
   activateContentVersion,
   completeContentVersion,
   createContentVersion,
-  createContentVersionIndexes
+  prepareContentVersions
 } from '#/services/content-versions.js'
 
 describe('GET /content/active', () => {
@@ -25,7 +25,7 @@ describe('GET /content/active', () => {
 
   beforeEach(async () => {
     await db.dropDatabase()
-    await createContentVersionIndexes(db)
+    await prepareContentVersions(db)
   })
 
   afterAll(async () => {
@@ -41,7 +41,7 @@ describe('GET /content/active', () => {
       now: createdAt
     })
     await completeContentVersion(db, 'v1')
-    await activateContentVersion(db, 'v1')
+    await activateContentVersion(db, 'v1', { switchedBy: 'seed' })
 
     const response = await server.inject({ url: '/content/active' })
 
@@ -49,7 +49,9 @@ describe('GET /content/active', () => {
     expect(JSON.parse(response.payload)).toEqual({
       id: 'v1',
       source: 'fixture',
-      createdAt: '2026-01-01T00:00:00.000Z'
+      createdAt: '2026-01-01T00:00:00.000Z',
+      status: 'complete',
+      active: true
     })
   })
 

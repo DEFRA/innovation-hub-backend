@@ -1,7 +1,7 @@
 import { MongoClient } from 'mongodb'
 import { LockManager } from 'mongo-locks'
 
-import { createContentVersionIndexes } from '#/services/content-versions.js'
+import { prepareContentVersions } from '#/services/content-versions.js'
 import { createPeopleIndexes } from '#/services/people.js'
 
 export const mongoDb = {
@@ -44,6 +44,6 @@ export const mongoDb = {
 async function createIndexes(db) {
   await db.collection('mongo-locks').createIndex({ id: 1 })
 
-  await createContentVersionIndexes(db)
+  await prepareContentVersions(db)
   await createPeopleIndexes(db)
 }

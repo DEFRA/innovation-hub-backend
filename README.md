@@ -108,6 +108,9 @@ Each has a fixed made-up object ID and an `@example.com` email address. There ar
 - `SEED_FIXTURES: true` in [compose.yml](./compose.yml) seeds one made-up content version into
   MongoDB at start-up, so `GET /content/active` has something to return. The service refuses to
   start with it on outside local development and the dev environment.
+- Which version is active is held in one document in the `contentState` collection, so switching
+  versions is a single write. At start-up the service moves any `active` flag left on a version by
+  an earlier release into it, and drops the flag's index.
 - Floci's start-up script, [compose/floci/start.d/](./compose/floci/start.d/), creates the
   versioned `innovation-hub-media` bucket with one made-up image, `fixtures/sample.jpg`.
 
