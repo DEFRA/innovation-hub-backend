@@ -1,0 +1,67 @@
+/**
+ * The names each page's copy must hold, by page key: the contract between the frontend's
+ * templates and the content (spec 003 research R3). A page item must have every name its page
+ * lists in `text`, `prose` and `media`; it may have more. A page key not listed here is refused.
+ *
+ * The names grow page by page as the frontend's templates are built: a template asks only for
+ * names listed here, so the export and the import catch missing copy before a reader does.
+ */
+const keys = [
+  'about',
+  'accessibility',
+  'area-page',
+  'assess',
+  'assess-missions',
+  'assess-navigation',
+  'assess-personas',
+  'assess-teams',
+  'assess-themes',
+  'challenges',
+  'diagram-assembly-line',
+  'diagram-delivery-passport',
+  'diagram-evidence-stack',
+  'diagram-inquiry-stack',
+  'diagram-know-before-team',
+  'diagram-know-before-you-build',
+  'diagram-living-land-shift',
+  'diagram-prevent-reconcile',
+  'diagram-prevent-reconcile-shift',
+  'diagram-proactive-funding',
+  'experiment-page',
+  'home',
+  'how-we-got-here',
+  'how-we-got-here-pipeline-check',
+  'inspired-by',
+  'layout',
+  'publication',
+  'story-page',
+  'styleguide',
+  'workshop'
+]
+
+const empty = () => ({ text: [], prose: [], media: [] })
+
+/** @type {Record<string, { text: string[], prose: string[], media: string[] }>} */
+export const pageShapes = Object.fromEntries(keys.map((key) => [key, empty()]))
+
+/** What a page item lacks of its page's shape, as problems for validateItem. */
+export function shapeProblems({ key, data }, shapes = pageShapes) {
+  const shape = shapes[key]
+  if (!shape) {
+    return [
+      {
+        field: 'key',
+        message: `"key" must be one of the pages the site has, not ${JSON.stringify(key)}`
+      }
+    ]
+  }
+
+  return Object.entries(shape).flatMap(([map, names]) =>
+    names
+      .filter((name) => data?.[map]?.[name] === undefined)
+      .map((name) => ({
+        field: `data.${map}.${name}`,
+        message: `"data.${map}.${name}" is required for the ${key} page`
+      }))
+  )
+}

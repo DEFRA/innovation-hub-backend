@@ -69,7 +69,7 @@ describe('content items', () => {
       await createContentVersion(db, { id: 'v1', source: 'fixture' })
       await insertContentItems(db, 'v1', [
         page('about', { order: 2 }),
-        { kind: 'page', key: 'footer', data: { text: { note: 'Made up' } } }
+        { kind: 'page', key: 'layout', data: { text: { note: 'Made up' } } }
       ])
       await insertMediaFiles(db, 'v1', [media('media/images/about.png', 'aa')])
 
@@ -84,7 +84,7 @@ describe('content items', () => {
         {
           versionId: 'v1',
           kind: 'page',
-          key: 'footer',
+          key: 'layout',
           data: { text: { note: 'Made up' } }
         }
       ])

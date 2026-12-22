@@ -2,8 +2,8 @@ import { kindNames, validateItem } from './index.js'
 
 const page = (overrides = {}) => ({
   kind: 'page',
-  key: 'a-made-up-page',
-  path: '/a-made-up-page',
+  key: 'about',
+  path: '/about',
   order: 0,
   data: {
     text: { heading: 'A made-up heading', steps: ['One', 'Two'] },
@@ -67,7 +67,7 @@ describe('#kinds', () => {
 
     test('accepts the home page and a page without a path', () => {
       expect(validateItem(page({ path: '/' }))).toEqual([])
-      expect(validateItem(page({ key: 'footer', path: undefined }))).toEqual([])
+      expect(validateItem(page({ key: 'layout', path: undefined }))).toEqual([])
     })
 
     test('refuses an unknown kind', () => {
