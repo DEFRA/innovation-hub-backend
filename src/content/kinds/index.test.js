@@ -37,7 +37,12 @@ describe('#kinds', () => {
       'priorityOutcomeMap',
       'experiment',
       'area',
-      'pack'
+      'pack',
+      'portfolioCall',
+      'assessment',
+      'makeOrBreak',
+      'deliveryTeam',
+      'deliveryTeamFit'
     ])
   })
 
@@ -611,6 +616,118 @@ describe('#kinds', () => {
           )
         )
       ).toEqual(['data.groups.0.entries'])
+    })
+  })
+
+  describe('the assessment kinds', () => {
+    const scores = {
+      prize: 5,
+      problem: 4,
+      mechanism: 3,
+      learnability: 2,
+      leverage: 1
+    }
+    const assessment = (data = {}) => ({
+      kind: 'assessment',
+      key: '7',
+      data: {
+        ...scores,
+        call: 'made-up-call',
+        shape: 'A made-up test',
+        duration: '2–3 weeks',
+        fte: 2.5,
+        ...data
+      }
+    })
+
+    test.each([
+      ['an assessment', assessment()],
+      [
+        'a portfolio call',
+        {
+          kind: 'portfolioCall',
+          key: 'made-up-call',
+          order: 0,
+          data: { name: 'MADE UP' }
+        }
+      ],
+      [
+        'a make-or-break question',
+        {
+          kind: 'makeOrBreak',
+          key: '7',
+          data: {
+            question: 'Is it made up?',
+            why: 'Made up.',
+            stopIf: 'It is real.'
+          }
+        }
+      ],
+      [
+        'a delivery team',
+        {
+          kind: 'deliveryTeam',
+          key: 'made-up-team',
+          order: 0,
+          data: {
+            name: 'MADE-UP TEAM',
+            shortName: 'Made up',
+            title: 'A made-up team',
+            composition: 'Made-up people',
+            mission: 'To be made up.',
+            bestWhen: 'Things are made up.',
+            boundary: 'Real things.'
+          }
+        }
+      ],
+      [
+        'a delivery team fit',
+        {
+          kind: 'deliveryTeamFit',
+          key: '7',
+          data: {
+            lead: 'made-up-team',
+            alsoFits: ['another-team'],
+            rationale: 'Made up.'
+          }
+        }
+      ]
+    ])('accepts %s', (_, item) => {
+      expect(validateItem(item)).toEqual([])
+    })
+
+    test('refuses scores outside 1 to 5, a call that is not a key, and no team size', () => {
+      expect(
+        fieldsOf(
+          validateItem(
+            assessment({
+              prize: 0,
+              leverage: 6,
+              mechanism: 3.5,
+              call: 'DO FIRST',
+              fte: 0
+            })
+          )
+        )
+      ).toEqual([
+        'data.prize',
+        'data.mechanism',
+        'data.leverage',
+        'data.call',
+        'data.fte'
+      ])
+    })
+
+    test('refuses a delivery team fit with no lead or rationale', () => {
+      expect(
+        fieldsOf(
+          validateItem({
+            kind: 'deliveryTeamFit',
+            key: '7',
+            data: { alsoFits: [] }
+          })
+        )
+      ).toEqual(['data.lead', 'data.alsoFits', 'data.rationale'])
     })
   })
 })

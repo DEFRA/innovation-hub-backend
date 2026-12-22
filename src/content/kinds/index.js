@@ -1,6 +1,12 @@
 import Joi from 'joi'
 
 import { area } from './area.js'
+import {
+  assessment,
+  deliveryTeam,
+  deliveryTeamFit,
+  makeOrBreak
+} from './assessment.js'
 import { experiment } from './experiment.js'
 import { nameOnly, pagePath } from './fields.js'
 import { oldAddress } from './old-address.js'
@@ -29,7 +35,12 @@ export const kinds = {
   priorityOutcomeMap,
   experiment,
   area,
-  pack
+  pack,
+  portfolioCall: nameOnly,
+  assessment,
+  makeOrBreak,
+  deliveryTeam,
+  deliveryTeamFit
 }
 
 export const kindNames = Object.keys(kinds)

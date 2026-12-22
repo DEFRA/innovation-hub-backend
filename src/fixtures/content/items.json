@@ -45,6 +45,21 @@
       }
     },
     {
+      "kind": "assessment",
+      "key": "1",
+      "data": {
+        "prize": 4,
+        "problem": 5,
+        "mechanism": 3,
+        "learnability": 4,
+        "leverage": 2,
+        "call": "try-first",
+        "shape": "A made-up probe",
+        "duration": "2–3 weeks",
+        "fte": 2
+      }
+    },
+    {
       "kind": "capability",
       "key": "connect",
       "order": 0,
@@ -58,6 +73,28 @@
       "order": 1,
       "data": {
         "name": "LEARN"
+      }
+    },
+    {
+      "kind": "deliveryTeam",
+      "key": "made-up-team",
+      "order": 0,
+      "data": {
+        "name": "MADE-UP TEAM",
+        "shortName": "Made-up team",
+        "title": "A team for made-up work",
+        "composition": "Made-up people, part time",
+        "mission": "To try made-up ideas.",
+        "bestWhen": "The idea is made up.",
+        "boundary": "Anything real."
+      }
+    },
+    {
+      "kind": "deliveryTeamFit",
+      "key": "1",
+      "data": {
+        "lead": "made-up-team",
+        "rationale": "It is made up, like the team."
       }
     },
     {
@@ -247,6 +284,15 @@
       "order": 1,
       "data": {
         "name": "Later"
+      }
+    },
+    {
+      "kind": "makeOrBreak",
+      "key": "1",
+      "data": {
+        "question": "Would anyone use a made-up thing?",
+        "why": "Nothing else matters if not.",
+        "stopIf": "Nobody does."
       }
     },
     {
@@ -617,6 +663,22 @@
           "icon": "media/images/placeholder-icon.svg",
           "notes": "media/downloads/sample-notes.md"
         }
+      }
+    },
+    {
+      "kind": "portfolioCall",
+      "key": "try-first",
+      "order": 0,
+      "data": {
+        "name": "TRY FIRST"
+      }
+    },
+    {
+      "kind": "portfolioCall",
+      "key": "later",
+      "order": 1,
+      "data": {
+        "name": "LATER"
       }
     },
     {
