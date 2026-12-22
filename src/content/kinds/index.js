@@ -1,5 +1,6 @@
 import Joi from 'joi'
 
+import { accessibilityStatement } from './accessibility-statement.js'
 import { area } from './area.js'
 import {
   assessment,
@@ -70,7 +71,8 @@ export const kinds = {
   setAside,
   pipelineCheck,
   pipelineInitiative,
-  pipelineNote
+  pipelineNote,
+  accessibilityStatement
 }
 
 export const kindNames = Object.keys(kinds)

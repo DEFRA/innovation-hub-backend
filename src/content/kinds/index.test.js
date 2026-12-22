@@ -55,7 +55,8 @@ describe('#kinds', () => {
       'setAside',
       'pipelineCheck',
       'pipelineInitiative',
-      'pipelineNote'
+      'pipelineNote',
+      'accessibilityStatement'
     ])
   })
 
@@ -1215,6 +1216,58 @@ describe('#kinds', () => {
           message: '"key" must be investment for this investment'
         }
       ])
+    })
+  })
+
+  describe('accessibilityStatement', () => {
+    const statement = (data = {}) => ({
+      kind: 'accessibilityStatement',
+      key: 'accessibility-statement',
+      data: {
+        siteName: 'A made-up site',
+        siteUrl: 'https://made-up.example.com',
+        organisation: 'A made-up organisation',
+        contactEmail: 'made-up@example.com',
+        responseDays: '5 working days',
+        compliance: 'partial',
+        preparedOn: '1 January 2026',
+        lastReviewedOn: '2 January 2026',
+        lastTestedOn: '3 January 2026',
+        testedBy: 'A made-up team',
+        testing: {
+          pagesTested: 12,
+          tools: ['A made-up tool'],
+          manualChecks: ['Made-up check']
+        },
+        nonCompliances: [
+          { issue: 'A made-up issue.', criterion: '1.1.1', fixBy: 'March 2026' }
+        ],
+        notYetTested: ['Made-up pages'],
+        ...data
+      }
+    })
+
+    test('accepts the statement, with nothing failing and nothing untested', () => {
+      expect(validateItem(statement())).toEqual([])
+      expect(
+        validateItem(
+          statement({
+            compliance: 'full',
+            nonCompliances: [],
+            notYetTested: []
+          })
+        )
+      ).toEqual([])
+    })
+
+    test('refuses an unknown compliance and a missing contact', () => {
+      expect(
+        fieldsOf(
+          validateItem(
+            statement({ compliance: 'mostly', contactEmail: undefined })
+          )
+        )
+      ).toEqual(['data.contactEmail', 'data.compliance'])
     })
   })
 })
