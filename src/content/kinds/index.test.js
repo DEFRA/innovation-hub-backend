@@ -533,7 +533,7 @@ describe('#kinds', () => {
 
     test('an experiment and an area need only their required parts', () => {
       const {
-        example: { video, variants, ...example },
+        example: { scene, video, variants, ...example },
         smallestExperiment: { detail, ...smallestExperiment },
         value: { where, points, ...value },
         connectedIdeas: { note, ...connectedIdeas },

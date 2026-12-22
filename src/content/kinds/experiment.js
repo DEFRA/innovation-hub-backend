@@ -37,8 +37,9 @@ export const experiment = {
     roleNote: text.required(),
     problem: blocks.required(),
     theIdea: blocks.required(),
+    // Without a scene of its own, an experiment's page shows its original experiment's example
     example: Joi.object({
-      scene: blocks.required(),
+      scene: blocks,
       illustration: token.required(),
       video,
       variants: Joi.array()
