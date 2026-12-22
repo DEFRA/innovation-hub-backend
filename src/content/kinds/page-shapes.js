@@ -60,6 +60,9 @@ pageShapes.layout.text.push(
 )
 pageShapes.layout.media.push('favicon')
 
+// Labels today's CSS wrote with content:, now from the copy (research R6)
+pageShapes.styleguide.text.push('dreamBigCardLabel')
+
 /** What a page item lacks of its page's shape, as problems for validateItem. */
 export function shapeProblems({ key, data }, shapes = pageShapes) {
   const shape = shapes[key]
