@@ -829,6 +829,35 @@
       }
     },
     {
+      "kind": "page",
+      "key": "layout",
+      "data": {
+        "text": {
+          "metaTitle": "Made-up hub",
+          "metaDescription": "A made-up description of the made-up hub.",
+          "skipLinkText": "Skip to the made-up content",
+          "headerWordmark": "Made-up hub",
+          "headerHomeLabel": "Made-up hub home",
+          "menuButtonText": "Menu",
+          "menuButtonCloseText": "Close",
+          "navLabel": "Made-up areas",
+          "navStoriesLinkText": "Made-up stories",
+          "navInvestmentLinkText": "How it was made up",
+          "backLinkText": "Back",
+          "backToTopLabel": "Back to the top",
+          "footerText": "Nothing on this made-up hub is real.",
+          "openGraphTitle": "Made-up hub",
+          "openGraphDescription": "Made up.",
+          "twitterTitle": "Made-up hub",
+          "twitterDescription": "Made up."
+        },
+        "media": {
+          "favicon": "media/images/placeholder-icon.svg",
+          "ogImage": "media/images/placeholder-hero.svg"
+        }
+      }
+    },
+    {
       "kind": "personStory",
       "key": "made-up-person",
       "path": "/inspired-by/made-up-person",

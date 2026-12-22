@@ -67,7 +67,9 @@ describe('#kinds', () => {
 
     test('accepts the home page and a page without a path', () => {
       expect(validateItem(page({ path: '/' }))).toEqual([])
-      expect(validateItem(page({ key: 'layout', path: undefined }))).toEqual([])
+      expect(
+        validateItem(page({ key: 'story-page', path: undefined }))
+      ).toEqual([])
     })
 
     test('refuses an unknown kind', () => {

@@ -44,6 +44,22 @@ const empty = () => ({ text: [], prose: [], media: [] })
 /** @type {Record<string, { text: string[], prose: string[], media: string[] }>} */
 export const pageShapes = Object.fromEntries(keys.map((key) => [key, empty()]))
 
+// The layout every page shares: the skip link, the header and its menu, and the footer
+pageShapes.layout.text.push(
+  'metaTitle',
+  'metaDescription',
+  'skipLinkText',
+  'headerWordmark',
+  'headerHomeLabel',
+  'menuButtonText',
+  'menuButtonCloseText',
+  'navLabel',
+  'navStoriesLinkText',
+  'navInvestmentLinkText',
+  'footerText'
+)
+pageShapes.layout.media.push('favicon')
+
 /** What a page item lacks of its page's shape, as problems for validateItem. */
 export function shapeProblems({ key, data }, shapes = pageShapes) {
   const shape = shapes[key]
