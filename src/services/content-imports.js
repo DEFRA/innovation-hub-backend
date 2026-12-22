@@ -81,6 +81,12 @@ export async function createImport(
   logger.info(`Import ${id}: waiting for its virus scan`)
 }
 
+/** The open import, if there is one. */
+export async function findOpenImport(db) {
+  const found = await imports(db).findOne({ open: true })
+  return found && toImport(found)
+}
+
 export async function findImport(db, id) {
   const found = await imports(db).findOne({ _id: id })
   return found && toImport(found)
@@ -133,25 +139,20 @@ export async function failImport(
 }
 
 /**
- * Runs a ready import: checks the whole package, then writes it as a new version and makes that
- * version active. Any failure leaves the active version as it was. Refused if the import is not
- * ready or another import is running.
+ * Starts a ready import: takes the `content-import` lock and marks the import `checking`, then
+ * returns with the rest of the run under way as `finished`. Refused, with nothing changed, if the
+ * import is not ready or another import holds the lock. The run checks the whole package, then
+ * writes it as a new version and makes that version active; any failure leaves the active version
+ * as it was.
  */
-export async function runImport(
-  db,
-  { locker, mediaStore, logger, id, now = () => new Date() }
-) {
+export async function startImport(db, options) {
+  const { locker, logger, id, now = () => new Date() } = options
   const lock = await locker.lock(lockName)
   if (!lock) {
     throw new ImportRefused('Another import is running')
   }
 
-  let folder
-  let source
   let found
-  let started = false
-  let versionId
-
   try {
     await failInterrupted(db, { logger, now: now() })
 
@@ -161,8 +162,26 @@ export async function runImport(
     }
 
     await setStatus(db, found, 'checking', { logger, now: now() })
-    started = true
+  } catch (error) {
+    await lock.free()
+    throw error
+  }
 
+  return { finished: carryOn(db, { ...options, now, found, lock }) }
+}
+
+/** Runs a ready import to the end. */
+export async function runImport(db, options) {
+  const { finished } = await startImport(db, options)
+  return finished
+}
+
+async function carryOn(db, { mediaStore, logger, id, now, found, lock }) {
+  let folder
+  let source
+  let versionId
+
+  try {
     folder = await mkdtemp(join(tmpdir(), 'content-import-'))
     const zipPath = join(folder, 'package.zip')
     await pipeline(
@@ -228,40 +247,34 @@ export async function runImport(
       { logger, now: now() }
     )
   } catch (error) {
-    if (error instanceof ImportRefused) throw error
-
     logger.error(`Import ${id}: stopped by ${error.name}`)
     if (versionId) {
       await failContentVersion(db, versionId).catch(() => {})
     }
-    if (found) {
-      await finish(
-        db,
-        found,
-        {
-          status: 'failed',
-          errors: [
-            {
-              code: 'IMPORT_STOPPED',
-              where: 'import',
-              message:
-                'The import stopped part way. Nothing has changed: the content people see is as it was. Try again, or ask the team to check the logs'
-            }
-          ]
-        },
-        { logger, now: now() }
-      )
-    }
+    await finish(
+      db,
+      found,
+      {
+        status: 'failed',
+        errors: [
+          {
+            code: 'IMPORT_STOPPED',
+            where: 'import',
+            message:
+              'The import stopped part way. Nothing has changed: the content people see is as it was. Try again, or ask the team to check the logs'
+          }
+        ]
+      },
+      { logger, now: now() }
+    )
     throw error
   } finally {
     source?.close()
     if (folder) await rm(folder, { recursive: true, force: true })
     // The uploaded package is not kept once an import has run.
-    if (started) {
-      await mediaStore.deleteKeys([found.s3Key]).catch(() => {
-        logger.warn(`Import ${id}: the uploaded package could not be deleted`)
-      })
-    }
+    await mediaStore.deleteKeys([found.s3Key]).catch(() => {
+      logger.warn(`Import ${id}: the uploaded package could not be deleted`)
+    })
     await lock.free()
   }
 }
