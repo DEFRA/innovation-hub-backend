@@ -42,7 +42,12 @@ describe('#kinds', () => {
       'assessment',
       'makeOrBreak',
       'deliveryTeam',
-      'deliveryTeamFit'
+      'deliveryTeamFit',
+      'persona',
+      'inspirationPerson',
+      'inspirationLane',
+      'visionOutcome',
+      'personStory'
     ])
   })
 
@@ -728,6 +733,266 @@ describe('#kinds', () => {
           })
         )
       ).toEqual(['data.lead', 'data.alsoFits', 'data.rationale'])
+    })
+  })
+
+  describe('the people and story kinds', () => {
+    const image = {
+      media: 'media/stories/made-up/image.png',
+      alt: 'A made-up image'
+    }
+    const framed = {
+      ...image,
+      width: 400,
+      height: 300,
+      crop: { x: 0, y: -10, w: 400, h: 320 }
+    }
+
+    // A made-up poster of each layout, with every optional part
+    const layouts = {
+      systems: {
+        portrait: image,
+        quotes: [{ text: 'A made-up quote.' }],
+        howTheyWork: {
+          title: 'How they work',
+          stats: [{ figure: '3', detail: 'made-up systems' }]
+        },
+        tools: [
+          {
+            id: 'made-up-tool',
+            name: 'Made-up tool',
+            detail: 'Made up.',
+            icon: 'media/stories/made-up/tool.svg'
+          }
+        ],
+        cost: {
+          title: 'What it costs',
+          burden: 'Made-up hours.',
+          stats: [{ figure: '2 days' }]
+        }
+      },
+      steps: {
+        steps: [
+          { text: 'A made-up step', icon: 'monitor', tag: 'csv' },
+          { text: 'Another', icon: 'chart' }
+        ],
+        quote: 'A made-up quote.',
+        illustration: image
+      },
+      profile: {
+        portrait: { ...image, caption: 'A made-up caption' },
+        context: ['Made-up context'],
+        gap: {
+          finding: 'A made-up finding.',
+          quote: 'Made up.',
+          notes: ['A made-up note']
+        },
+        quote: 'A made-up quote.',
+        wishlist: [{ title: 'A made-up wish', detail: 'Made up.' }]
+      },
+      notes: {
+        portrait: {
+          ...framed,
+          crop: { ...framed.crop, imageTop: -5, imageHeight: 330 }
+        },
+        blocks: [
+          {
+            paragraphs: [{ text: 'Made up.', strong: true }, { text: 'More.' }],
+            note: { paragraphs: ['A made-up note.'], list: ['One'] }
+          }
+        ],
+        quote: 'A made-up quote.',
+        quoteNote: { paragraphs: ['A made-up note.'] }
+      },
+      scene: {
+        // A decorative image has an empty alt
+        landscape: { ...framed, alt: '', fade: true },
+        portrait: framed,
+        quote: ['A made-up quote,', 'over two lines.'],
+        notes: ['A made-up note'],
+        lead: 'Made-up things:',
+        list: ['One'],
+        card: true
+      },
+      icons: {
+        title: 'A made-up title',
+        themes: [
+          {
+            title: 'A theme',
+            detail: ['Made up.'],
+            icon: 'media/stories/made-up/part-2/icon.svg'
+          }
+        ]
+      },
+      examples: {
+        voice: { ...image, role: 'A made-up leader' },
+        quote: 'A made-up quote.',
+        title: 'Made-up examples',
+        examples: {
+          integration: image,
+          naturalCapital: { ...image, heading: 'Made up', tags: ['A tag'] },
+          scenario: {
+            ...image,
+            heading: 'Made up',
+            list: [{ strong: 'Made', text: ' up', strongFirst: true }]
+          }
+        }
+      }
+    }
+
+    const story = (layout, extra = {}, part) => ({
+      kind: 'personStory',
+      key: part ? `made-up-person-part-${part}` : 'made-up-person',
+      path: part
+        ? `/inspired-by/made-up-person/${part}`
+        : '/inspired-by/made-up-person',
+      data: {
+        person: 'made-up-person',
+        ...(part && { part }),
+        team: 'A made-up team',
+        need: 'I need to make things up.',
+        layout,
+        ...layouts[layout],
+        ...extra
+      }
+    })
+
+    test.each(Object.keys(layouts))('accepts a %s poster', (layout) => {
+      expect(validateItem(story(layout))).toEqual([])
+    })
+
+    test('accepts a later part at its own path, and refuses a path that does not follow', () => {
+      expect(validateItem(story('icons', {}, 2))).toEqual([])
+      expect(
+        validateItem({
+          ...story('icons', {}, 2),
+          path: '/inspired-by/made-up-person'
+        })
+      ).toEqual([
+        {
+          field: 'path',
+          message:
+            '"path" must be /inspired-by/made-up-person/2 for this personStory'
+        }
+      ])
+    })
+
+    test("refuses an unknown layout, and another layout's fields", () => {
+      expect(fieldsOf(validateItem(story('poster')))).toEqual(['data.layout'])
+      expect(
+        fieldsOf(
+          validateItem(story('steps', { wishlist: layouts.profile.wishlist }))
+        )
+      ).toEqual(['data.wishlist'])
+      const { quote, ...withoutQuote } = layouts.steps
+      expect(
+        fieldsOf(
+          validateItem({
+            ...story('steps'),
+            data: { person: 'made-up-person', layout: 'steps', ...withoutQuote }
+          })
+        )
+      ).toEqual(['data.quote'])
+    })
+
+    test.each([
+      [
+        'a persona',
+        {
+          kind: 'persona',
+          key: 'made-up-person',
+          order: 0,
+          data: {
+            name: 'Made-up person',
+            descriptor: 'Made up',
+            group: 'Made-up group',
+            question: 'Is this made up?',
+            image: 'media/personas/made-up.png',
+            matches: [
+              { idea: 1, fit: 'answers', basis: 'pack', note: 'Made up.' }
+            ]
+          }
+        }
+      ],
+      [
+        'a person who inspired ideas',
+        {
+          kind: 'inspirationPerson',
+          key: 'made-up-person',
+          order: 0,
+          data: {
+            name: 'Made-up person',
+            role: 'A made-up role',
+            portrait: 'media/personas/made-up.png',
+            question: 'Is this made up?',
+            link: '/inspired-by/made-up-person'
+          }
+        }
+      ],
+      [
+        'an inspiration lane',
+        {
+          kind: 'inspirationLane',
+          key: 'made-up-area',
+          order: 0,
+          data: {
+            area: 'made-up-area',
+            title: 'A made-up lane',
+            theme: 'Made up',
+            spark: 'A made-up spark.',
+            people: [{ person: 'made-up-person', link: 'inspired' }],
+            ideas: [1, 2],
+            branchFrom: 'another-area'
+          }
+        }
+      ],
+      [
+        'a vision outcome',
+        {
+          kind: 'visionOutcome',
+          key: 'made-up-outcome',
+          order: 0,
+          data: { outcome: 'A made-up outcome', people: ['made-up-person'] }
+        }
+      ]
+    ])('accepts %s', (_, item) => {
+      expect(validateItem(item)).toEqual([])
+    })
+
+    test('refuses a persona match that is neither answers nor helps, and a lane with nobody in it', () => {
+      expect(
+        fieldsOf(
+          validateItem({
+            kind: 'persona',
+            key: 'made-up-person',
+            data: {
+              name: 'Made-up person',
+              descriptor: 'Made up',
+              group: 'Made up',
+              question: 'Made up?',
+              image: '/personas/made-up.png',
+              matches: [
+                { idea: 1, fit: 'maybe', basis: 'pack', note: 'Made up.' }
+              ]
+            }
+          })
+        )
+      ).toEqual(['data.image', 'data.matches.0.fit'])
+      expect(
+        fieldsOf(
+          validateItem({
+            kind: 'inspirationLane',
+            key: 'made-up-area',
+            data: {
+              area: 'made-up-area',
+              theme: 'Made up',
+              spark: 'Made up.',
+              people: [],
+              ideas: []
+            }
+          })
+        )
+      ).toEqual(['data.people'])
     })
   })
 })
