@@ -1,0 +1,67 @@
+import Joi from 'joi'
+
+import { oldAddress } from './old-address.js'
+import { page } from './page.js'
+import { pagePath } from './fields.js'
+
+/**
+ * The kinds of content a package may hold. Each kind says whether its items have a page of their
+ * own (`path`: required, optional or forbidden), the schema of its `data`, and, where the key
+ * follows from the data, how to work it out.
+ */
+export const kinds = { page, oldAddress }
+
+export const kindNames = Object.keys(kinds)
+
+const pathRules = {
+  required: pagePath.required(),
+  optional: pagePath,
+  forbidden: Joi.forbidden()
+}
+
+const kindSwitch = (part) =>
+  kindNames.map((name) => ({ is: name, then: part(kinds[name]) }))
+
+/** An item: the envelope every kind shares, with the kind's own rules for `path` and `data`. */
+export const item = Joi.object({
+  kind: Joi.string()
+    .valid(...kindNames)
+    .required()
+    .messages({ 'any.only': '{{#label}} must be a known kind of content' }),
+  key: Joi.string()
+    .pattern(/^[a-z0-9-]{1,100}$/)
+    .required()
+    .messages({
+      'string.pattern.base':
+        '{{#label}} must be 1 to 100 lower-case letters, digits and hyphens'
+    }),
+  path: Joi.when('kind', {
+    switch: kindSwitch((kind) => pathRules[kind.path])
+  }),
+  order: Joi.number().integer().min(0),
+  data: Joi.when('kind', {
+    switch: kindSwitch((kind) => kind.data.required())
+  })
+})
+
+/**
+ * Checks one item against the envelope and its kind. Returns every problem found, each with the
+ * field it is about, in plain words.
+ */
+export function validateItem(value) {
+  const { error } = item.validate(value, { abortEarly: false })
+  const problems = (error?.details ?? []).map(({ path, message }) => ({
+    field: path.join('.'),
+    message
+  }))
+
+  const kind = kinds[value?.kind]
+  if (!error && kind?.key && kind.key(value.data) !== value.key) {
+    problems.push({
+      field: 'key',
+      message: `"key" must be ${kind.key(value.data)} for this ${value.kind}`
+    })
+  }
+
+  return problems
+}
