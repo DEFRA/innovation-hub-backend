@@ -13,6 +13,8 @@ import { audit } from '@defra/cdp-auditing'
  */
 const versions = (db) => db.collection('contentVersions')
 const state = (db) => db.collection('contentState')
+const items = (db) => db.collection('contentItems')
+const mediaFiles = (db) => db.collection('mediaFiles')
 
 const activeStateId = 'active'
 const duplicateKey = 11000
@@ -210,6 +212,61 @@ export async function switchContentVersion(
     versionId: id,
     ...(previous && { replacedVersionId: previous })
   })
+}
+
+/**
+ * Keeps the newest `keep` complete versions and the active one, and removes the rest: failed
+ * versions and older complete ones, with their items, their media records and the media files no
+ * other version uses. Runs under the `content-import` lock, after an import. Versions are marked
+ * `removing` first, so none is listed or made active part way, and a removal that stops part way
+ * is finished by the next. Returns the IDs removed and how many media files were deleted.
+ */
+export async function removeOldContentVersions(
+  db,
+  { mediaStore, logger, keep }
+) {
+  const [newest, active] = await Promise.all([
+    versions(db)
+      .find({ status: 'complete' }, { projection: { _id: 1 } })
+      .sort({ createdAt: -1 })
+      .limit(keep)
+      .toArray(),
+    state(db).findOne({ _id: activeStateId })
+  ])
+  const kept = [...newest.map(({ _id }) => _id), active?.versionId].filter(
+    Boolean
+  )
+
+  await versions(db).updateMany(
+    { _id: { $nin: kept }, status: { $in: ['complete', 'failed'] } },
+    { $set: { status: 'removing' } }
+  )
+  const removing = await versions(db).distinct('_id', { status: 'removing' })
+  if (removing.length === 0) {
+    return { removed: [], mediaDeleted: 0 }
+  }
+
+  // A media file is kept at a key made from its contents, so versions share keys.
+  const theirKeys = await mediaFiles(db).distinct('key', {
+    versionId: { $in: removing }
+  })
+  const usedElsewhere = new Set(
+    await mediaFiles(db).distinct('key', {
+      versionId: { $nin: removing },
+      key: { $in: theirKeys }
+    })
+  )
+  const unused = theirKeys.filter((key) => !usedElsewhere.has(key))
+
+  await mediaStore.deleteKeys(unused)
+  await items(db).deleteMany({ versionId: { $in: removing } })
+  await mediaFiles(db).deleteMany({ versionId: { $in: removing } })
+  await versions(db).deleteMany({ _id: { $in: removing } })
+
+  logger.info(
+    `Removed ${removing.length} content versions and ${unused.length} media files`
+  )
+  return { removed: removing, mediaDeleted: unused.length }
 }
 
 export async function findActiveContentVersion(db) {

@@ -12,6 +12,7 @@ import {
   findActiveContentVersion,
   listContentVersions,
   prepareContentVersions,
+  removeOldContentVersions,
   switchContentVersion
 } from './content-versions.js'
 
@@ -328,6 +329,111 @@ describe('content versions', () => {
       expect(refused.reason).toBe('busy')
       expect((await activeState()).versionId).toBe('v2')
       await importLock.free()
+    })
+  })
+
+  describe('#removeOldContentVersions', () => {
+    const logger = { info: vi.fn() }
+    let deleted
+    const mediaStore = {
+      deleteKeys: vi.fn(async (keys) => deleted.push(...keys))
+    }
+    const remove = (keep = 3) =>
+      removeOldContentVersions(db, { mediaStore, logger, keep })
+
+    // A complete version a day apart from the others, with one item and the media keys given
+    async function makeVersion(id, day, keys, status = 'complete') {
+      await createContentVersion(db, {
+        id,
+        source: 'import',
+        now: new Date(`2026-01-${String(day).padStart(2, '0')}T00:00:00Z`)
+      })
+      await db
+        .collection('contentItems')
+        .insertOne({ versionId: id, kind: 'page', key: 'home', data: {} })
+      if (keys.length > 0) {
+        await db.collection('mediaFiles').insertMany(
+          keys.map((key, index) => ({
+            versionId: id,
+            path: `media/${index}.png`,
+            key
+          }))
+        )
+      }
+      if (status === 'complete') await completeContentVersion(db, id)
+      if (status === 'failed') await failContentVersion(db, id)
+    }
+
+    const ids = async () =>
+      (await versions().find().sort({ _id: 1 }).toArray()).map(({ _id }) => _id)
+    const recordsOf = async (collection) =>
+      (await db.collection(collection).distinct('versionId')).sort()
+
+    beforeEach(() => {
+      deleted = []
+      vi.clearAllMocks()
+    })
+
+    test('keeps the newest three and the active one, and removes the rest with what only they use', async () => {
+      await makeVersion('v1', 1, ['media/shared.png', 'media/v1.png'])
+      await makeVersion('v2', 2, ['media/shared.png', 'media/v2.png'])
+      await makeVersion('v3', 3, ['media/shared.png'])
+      await makeVersion('v4', 4, ['media/shared.png', 'media/v2.png'])
+      await makeVersion('v5', 5, ['media/shared.png'])
+      await makeVersion('failed', 6, ['media/failed.png'], 'failed')
+      await makeVersion('building', 7, ['media/building.png'], 'building')
+      await activateContentVersion(db, 'v1', { switchedBy: 'admin-oid' })
+
+      const result = await remove()
+
+      expect(result).toEqual({ removed: ['failed', 'v2'], mediaDeleted: 1 })
+      expect(await ids()).toEqual(['building', 'v1', 'v3', 'v4', 'v5'])
+      expect(await recordsOf('contentItems')).toEqual(await ids())
+      expect(await recordsOf('mediaFiles')).toEqual(await ids())
+      // v2.png is still v4's; shared.png is everyone's
+      expect(deleted).toEqual(['media/failed.png'])
+      expect((await activeState()).versionId).toBe('v1')
+      expect(logger.info).toHaveBeenCalledWith(
+        'Removed 2 content versions and 1 media files'
+      )
+    })
+
+    test('removes nothing while there are no more than are kept', async () => {
+      await makeVersion('v1', 1, ['media/v1.png'])
+      await makeVersion('v2', 2, ['media/v2.png'])
+      await activateContentVersion(db, 'v2', { switchedBy: 'import' })
+
+      expect(await remove()).toEqual({ removed: [], mediaDeleted: 0 })
+      expect(await ids()).toEqual(['v1', 'v2'])
+      expect(mediaStore.deleteKeys).not.toHaveBeenCalled()
+    })
+
+    test('keeps another number when set', async () => {
+      await makeVersion('v1', 1, [])
+      await makeVersion('v2', 2, [])
+      await activateContentVersion(db, 'v2', { switchedBy: 'import' })
+
+      expect((await remove(1)).removed).toEqual(['v1'])
+    })
+
+    test('finishes a removal that stopped part way, and never lists or switches to it', async () => {
+      await makeVersion('v1', 1, ['media/v1.png'])
+      await makeVersion('v2', 2, [])
+      await makeVersion('v3', 3, [])
+      await makeVersion('v4', 4, [])
+      await activateContentVersion(db, 'v4', { switchedBy: 'import' })
+      mediaStore.deleteKeys.mockRejectedValueOnce(new Error('S3 is down'))
+
+      await expect(remove()).rejects.toThrow('S3 is down')
+      expect((await listContentVersions(db)).map(({ id }) => id)).toEqual([
+        'v4',
+        'v3',
+        'v2'
+      ])
+
+      expect((await remove()).removed).toEqual(['v1'])
+      expect(deleted).toEqual(['media/v1.png'])
+      expect(await ids()).toEqual(['v2', 'v3', 'v4'])
     })
   })
 
