@@ -3,11 +3,17 @@ import { MongoClient } from 'mongodb'
 
 import { content } from './content.js'
 import {
+  insertContentItems,
+  insertMediaFiles,
+  prepareContentItems
+} from '#/services/content-items.js'
+import {
   activateContentVersion,
   completeContentVersion,
   createContentVersion,
   prepareContentVersions
 } from '#/services/content-versions.js'
+import { madeUpItems } from '#/common/test-helpers/content-package.js'
 
 describe('GET /content/active', () => {
   let client
@@ -59,5 +65,202 @@ describe('GET /content/active', () => {
     const response = await server.inject({ url: '/content/active' })
 
     expect(response.statusCode).toBe(404)
+  })
+})
+
+describe('reading the active version', () => {
+  let client
+  let db
+  let server
+
+  const heroKey = `media/${'a'.repeat(64)}.png`
+  const logoKey = `media/${'b'.repeat(64)}.svg`
+
+  beforeAll(async () => {
+    client = await MongoClient.connect(globalThis.__MONGO_URI__)
+    db = client.db('content-read-route-test')
+    server = Hapi.server()
+    server.decorate('request', 'db', () => db, { apply: true })
+    server.route(content)
+    await server.initialize()
+  })
+
+  beforeEach(async () => {
+    await db.dropDatabase()
+    await prepareContentVersions(db)
+    await prepareContentItems(db)
+  })
+
+  afterAll(async () => {
+    await server.stop({ timeout: 0 })
+    await client.close()
+  })
+
+  async function version(id, items, { active = true } = {}) {
+    await createContentVersion(db, { id, source: 'import' })
+    await insertMediaFiles(db, id, [
+      {
+        path: 'media/images/hero.png',
+        key: heroKey,
+        contentType: 'image/png',
+        size: 17
+      },
+      {
+        path: 'media/images/logo.svg',
+        key: logoKey,
+        contentType: 'image/svg+xml',
+        size: 30
+      }
+    ])
+    await insertContentItems(db, id, items)
+    await completeContentVersion(db, id)
+    if (active) {
+      await activateContentVersion(db, id, { switchedBy: 'import' })
+    }
+  }
+
+  const get = async (url) => {
+    const response = await server.inject({ url })
+    return { status: response.statusCode, body: JSON.parse(response.payload) }
+  }
+
+  const home = {
+    version: 'v1',
+    kind: 'page',
+    key: 'home',
+    path: '/',
+    data: madeUpItems()[0].data,
+    media: {
+      'media/images/hero.png': `/${heroKey}`,
+      'media/images/logo.svg': `/${logoKey}`
+    }
+  }
+
+  describe('GET /content/items/{kind}', () => {
+    test('lists the items of a kind in order, each with its media', async () => {
+      const items = madeUpItems()
+      items[0].order = 1
+      items[1].order = 0
+      await version('v1', items)
+
+      const { status, body } = await get('/content/items/page')
+
+      expect(status).toBe(200)
+      expect(body.version).toBe('v1')
+      expect(body.items.map(({ key }) => key)).toEqual(['about', 'home'])
+      expect(body.items[1]).toEqual({ ...home, order: 1 })
+      expect(body.items[0].media).toEqual({})
+    })
+
+    test('an empty list for a kind with no items', async () => {
+      await version('v1', madeUpItems().slice(0, 2))
+
+      expect(await get('/content/items/oldAddress')).toEqual({
+        status: 200,
+        body: { version: 'v1', items: [] }
+      })
+    })
+
+    test('400 for a kind that does not exist', async () => {
+      await version('v1', madeUpItems())
+
+      expect((await get('/content/items/poster')).status).toBe(400)
+    })
+
+    test('404 when no version is active', async () => {
+      expect((await get('/content/items/page')).status).toBe(404)
+    })
+  })
+
+  describe('GET /content/items/{kind}/{key}', () => {
+    test('gives one item with its media', async () => {
+      await version('v1', madeUpItems())
+
+      expect(await get('/content/items/page/home')).toEqual({
+        status: 200,
+        body: home
+      })
+    })
+
+    test('404 for an item not in the active version', async () => {
+      await version('v1', madeUpItems())
+      await version('v2', [madeUpItems()[1]], { active: false })
+
+      expect((await get('/content/items/page/missing')).status).toBe(404)
+      expect((await get('/content/items/page/about')).body.version).toBe('v1')
+    })
+
+    test('400 for a key that cannot exist', async () => {
+      expect((await get('/content/items/page/Not_A_Key')).status).toBe(400)
+    })
+  })
+
+  describe('GET /content/paths/{path}', () => {
+    beforeEach(async () => {
+      const items = madeUpItems()
+      items[1].path = '/about/team'
+      items[2].data = { from: '/about-us', to: '/about/team' }
+      await version('v1', items)
+    })
+
+    test('the empty address is the home page', async () => {
+      expect(await get('/content/paths/')).toEqual({ status: 200, body: home })
+      expect((await get('/content/paths')).body.key).toBe('home')
+    })
+
+    test('finds a page by its address, as segments or URL-encoded', async () => {
+      expect((await get('/content/paths/about/team')).body.key).toBe('about')
+      expect((await get('/content/paths/about%2Fteam')).body.key).toBe('about')
+    })
+
+    test('gives the current address for an old one', async () => {
+      expect(await get('/content/paths/about-us')).toEqual({
+        status: 200,
+        body: { redirectTo: '/about/team' }
+      })
+    })
+
+    test.each([
+      ['an unknown address', 'nowhere'],
+      ['an address no page could have', 'About%20Us'],
+      ['a climbing address', '..%2F..%2Fetc']
+    ])('404 for %s', async (_, path) => {
+      expect((await get(`/content/paths/${path}`)).status).toBe(404)
+    })
+  })
+
+  describe('GET /content/media/{path}', () => {
+    test('says where a media path of the active version is stored', async () => {
+      await version('v1', madeUpItems())
+
+      expect(await get('/content/media/media/images/hero.png')).toEqual({
+        status: 200,
+        body: {
+          path: 'media/images/hero.png',
+          key: heroKey,
+          contentType: 'image/png',
+          size: 17
+        }
+      })
+      expect(
+        (await get('/content/media/media%2Fimages%2Flogo.svg')).body.key
+      ).toBe(logoKey)
+    })
+
+    test.each([
+      ['a path the version does not have', 'media/images/other.png'],
+      ['a path outside media/', 'items.json'],
+      ['a climbing path', 'media/..%2F..%2Fitems.json']
+    ])('404 for %s', async (_, path) => {
+      await version('v1', madeUpItems())
+
+      expect((await get(`/content/media/${path}`)).status).toBe(404)
+    })
+
+    test('404 when no version is active', async () => {
+      expect((await get('/content/media/media/images/hero.png')).status).toBe(
+        404
+      )
+    })
   })
 })
