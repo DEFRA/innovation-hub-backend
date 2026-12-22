@@ -1,14 +1,21 @@
+import { audit } from '@defra/cdp-auditing'
 import { MongoClient } from 'mongodb'
+import { LockManager } from 'mongo-locks'
 
 import {
+  SwitchRefused,
   activateContentVersion,
   completeContentVersion,
+  contentLock,
   createContentVersion,
   failContentVersion,
   findActiveContentVersion,
   listContentVersions,
-  prepareContentVersions
+  prepareContentVersions,
+  switchContentVersion
 } from './content-versions.js'
+
+vi.mock('@defra/cdp-auditing', () => ({ audit: vi.fn() }))
 
 describe('content versions', () => {
   let client
@@ -229,6 +236,98 @@ describe('content versions', () => {
 
       expect(seen).toHaveLength(20)
       expect(seen.every((id) => id === 'v1' || id === 'v2')).toBe(true)
+    })
+  })
+
+  describe('#switchContentVersion', () => {
+    const logger = { info: vi.fn() }
+    let locker
+    const switchTo = (id) =>
+      switchContentVersion(db, id, {
+        locker,
+        logger,
+        oid: 'admin-oid',
+        now: switchedAt
+      })
+
+    beforeEach(async () => {
+      vi.clearAllMocks()
+      locker = new LockManager(db.collection('mongo-locks'))
+      await makeComplete('v1')
+      await makeComplete('v2')
+      await activateContentVersion(db, 'v2', { switchedBy: 'import' })
+    })
+
+    test('makes a kept version active, recording the admin, and sends the audit event', async () => {
+      await switchTo('v1')
+
+      expect(await activeState()).toEqual({
+        _id: 'active',
+        versionId: 'v1',
+        switchedAt,
+        switchedBy: 'admin-oid'
+      })
+      expect(audit).toHaveBeenCalledExactlyOnceWith({
+        event: 'content-version-activated',
+        service: 'backend',
+        oid: 'admin-oid',
+        versionId: 'v1',
+        replacedVersionId: 'v2'
+      })
+      expect(logger.info).toHaveBeenCalledWith(
+        'Content version v1 made active, replacing v2'
+      )
+      expect(await locker.lock(contentLock)).toBeTruthy()
+    })
+
+    test('changes nothing and sends no event for the version already active', async () => {
+      const before = await activeState()
+
+      await switchTo('v2')
+
+      expect(await activeState()).toEqual(before)
+      expect(audit).not.toHaveBeenCalled()
+    })
+
+    test.each([
+      ['an unknown version', 'v9', 'not-found', async () => {}],
+      [
+        'a version being built',
+        'v3',
+        'not-complete',
+        () => createContentVersion(db, { id: 'v3', source: 'import' })
+      ],
+      [
+        'a failed version',
+        'v3',
+        'not-complete',
+        async () => {
+          await createContentVersion(db, { id: 'v3', source: 'import' })
+          await failContentVersion(db, 'v3')
+        }
+      ]
+    ])('refuses %s', async (_case, id, reason, arrange) => {
+      await arrange()
+      const before = await activeState()
+
+      const refused = await switchTo(id).catch((error) => error)
+
+      expect(refused).toBeInstanceOf(SwitchRefused)
+      expect(refused.reason).toBe(reason)
+      expect(await activeState()).toEqual(before)
+      expect(audit).not.toHaveBeenCalled()
+      expect(await locker.lock(contentLock)).toBeTruthy()
+    })
+
+    test('refuses while an import holds the lock', async () => {
+      const importLock = await locker.lock(contentLock)
+
+      const refused = await switchTo('v1').catch((error) => error)
+
+      expect(refused).toBeInstanceOf(SwitchRefused)
+      expect(refused.reason).toBe('busy')
+      expect((await activeState()).versionId).toBe('v2')
+      await importLock.free()
     })
   })
 
