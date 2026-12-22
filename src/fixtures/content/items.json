@@ -60,6 +60,22 @@
       }
     },
     {
+      "kind": "canvas",
+      "key": "made-up-canvas",
+      "order": 0,
+      "data": {
+        "name": "A made-up canvas",
+        "ideas": [
+          1
+        ],
+        "value": "Made-up value.",
+        "idea": "A made-up idea.",
+        "scope": "A made-up scope.",
+        "constraints": "Made-up constraints.",
+        "colour": "green"
+      }
+    },
+    {
       "kind": "capability",
       "key": "connect",
       "order": 0,
@@ -315,6 +331,95 @@
         "portrait": "media/images/placeholder-icon.svg",
         "question": "Is any of this real?",
         "link": "/inspired-by/made-up-person"
+      }
+    },
+    {
+      "kind": "investment",
+      "key": "investment",
+      "data": {
+        "status": {
+          "workshopDate": "2026-01-02",
+          "workshopLabel": "A made-up workshop",
+          "teamShapeMeeting": "A made-up meeting",
+          "lastUpdated": "2026-01-03"
+        },
+        "chapters": [
+          {
+            "id": "why",
+            "number": "01",
+            "title": "Why invest in made-up ideas",
+            "short": "Why",
+            "takeaway": "Because they are made up."
+          }
+        ],
+        "whatIsAnIip": [
+          "A made-up explanation."
+        ],
+        "socialValueNote": "A made-up note.",
+        "modernisationDrivers": [
+          "A made-up driver"
+        ],
+        "criteria": [
+          {
+            "key": "s",
+            "letter": "S",
+            "name": "Made-up value",
+            "axis": "Impact",
+            "question": "How made up is it?",
+            "scale": [
+              {
+                "score": 3,
+                "text": "Entirely"
+              },
+              {
+                "score": 1,
+                "text": "Slightly"
+              }
+            ],
+            "lookFor": "Made-up signs."
+          }
+        ],
+        "criteriaAgreement": "Agreed in a made-up meeting.",
+        "screeningChecks": [
+          {
+            "question": "Is it real?",
+            "detail": "Made up.",
+            "setAsideIf": "Yes",
+            "then": "Set it aside."
+          }
+        ],
+        "consolidateStep": "Made-up ideas were combined.",
+        "setAsideReasons": [
+          {
+            "key": "not-now",
+            "name": "Not now",
+            "explainer": "Made up for later."
+          }
+        ],
+        "quadrants": {
+          "quick-win": {
+            "name": "Quick win",
+            "position": "High impact, easy",
+            "action": "Start it."
+          }
+        },
+        "scoringNotes": [
+          "Scored in a made-up session."
+        ],
+        "recommendations": [
+          {
+            "key": "start",
+            "name": "Start",
+            "summary": "Start with the made-up canvas.",
+            "items": [
+              {
+                "scored": "made-up-canvas",
+                "why": "It is the only one."
+              }
+            ]
+          }
+        ],
+        "farmingCheck": "A made-up check."
       }
     },
     {
@@ -744,6 +849,52 @@
       }
     },
     {
+      "kind": "pipelineCheck",
+      "key": "pipeline-check",
+      "data": {
+        "ratings": {
+          "clear": {
+            "label": "Clear",
+            "hint": "Nothing made up overlaps."
+          }
+        },
+        "relations": {
+          "related": "Related to"
+        },
+        "sources": {
+          "checkedOn": "2026-01-04",
+          "sources": [
+            "A made-up list"
+          ],
+          "caveat": "Made up."
+        }
+      }
+    },
+    {
+      "kind": "pipelineInitiative",
+      "key": "made-up-work",
+      "data": {
+        "title": "Made-up work",
+        "stage": "Next",
+        "detail": "Made up."
+      }
+    },
+    {
+      "kind": "pipelineNote",
+      "key": "1",
+      "data": {
+        "rating": "clear",
+        "summary": "Nothing overlaps.",
+        "work": [
+          {
+            "initiative": "made-up-work",
+            "relation": "related"
+          }
+        ],
+        "next": "Carry on."
+      }
+    },
+    {
       "kind": "portfolioCall",
       "key": "try-first",
       "order": 0,
@@ -760,12 +911,51 @@
       }
     },
     {
+      "kind": "priorityOutcome",
+      "key": "a-made-up-outcome",
+      "order": 0,
+      "data": {
+        "name": "A made-up outcome",
+        "text": "Made up for trying the service locally."
+      }
+    },
+    {
       "kind": "priorityOutcomeMap",
       "key": "1",
       "data": {
         "outcomes": [
           "A made-up outcome"
         ]
+      }
+    },
+    {
+      "kind": "scoredItem",
+      "key": "made-up-canvas",
+      "order": 0,
+      "data": {
+        "canvas": "made-up-canvas",
+        "label": "Made-up canvas",
+        "scores": {
+          "s": 3,
+          "e": 2.5,
+          "r": 2,
+          "d": 2
+        },
+        "team": {
+          "people": "2 to 3",
+          "roles": [
+            "A made-up role"
+          ],
+          "defra": "A made-up sponsor"
+        }
+      }
+    },
+    {
+      "kind": "setAside",
+      "key": "2",
+      "data": {
+        "reason": "not-now",
+        "note": "Made up for later."
       }
     },
     {

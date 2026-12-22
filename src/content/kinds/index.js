@@ -9,6 +9,16 @@ import {
 } from './assessment.js'
 import { experiment } from './experiment.js'
 import { nameOnly, pagePath } from './fields.js'
+import {
+  canvas,
+  investment,
+  pipelineCheck,
+  pipelineInitiative,
+  pipelineNote,
+  priorityOutcome,
+  scoredItem,
+  setAside
+} from './investment.js'
 import { oldAddress } from './old-address.js'
 import { originalExperiment } from './original-experiment.js'
 import { pack } from './pack.js'
@@ -52,7 +62,15 @@ export const kinds = {
   inspirationPerson,
   inspirationLane,
   visionOutcome,
-  personStory
+  personStory,
+  investment,
+  priorityOutcome,
+  canvas,
+  scoredItem,
+  setAside,
+  pipelineCheck,
+  pipelineInitiative,
+  pipelineNote
 }
 
 export const kindNames = Object.keys(kinds)
