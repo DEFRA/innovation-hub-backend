@@ -147,6 +147,20 @@ describe('content versions', () => {
       expect(await findActiveContentVersion(db)).toBeNull()
     })
 
+    test('gives the content date it was created with, not when it was imported', async () => {
+      const contentDate = new Date('2025-12-22T13:16:53Z')
+      await makeComplete('v1', { contentDate })
+      await activateContentVersion(db, 'v1', {
+        switchedBy: 'seed',
+        now: switchedAt
+      })
+
+      expect(await findActiveContentVersion(db)).toMatchObject({
+        createdAt,
+        contentDate
+      })
+    })
+
     test('finds the active version once it is completed and activated', async () => {
       await makeComplete('v1', { snapshotCommit: '0182c27' })
 
@@ -161,6 +175,7 @@ describe('content versions', () => {
         id: 'v1',
         source: 'fixture',
         createdAt,
+        contentDate: createdAt,
         status: 'complete',
         active: true,
         snapshotCommit: '0182c27'
@@ -567,6 +582,7 @@ describe('content versions', () => {
           id: 'second',
           source: 'import',
           createdAt: new Date('2026-03-01'),
+          contentDate: new Date('2026-03-01'),
           status: 'complete',
           active: false,
           counts: { page: 1 },
@@ -577,6 +593,7 @@ describe('content versions', () => {
           id: 'first',
           source: 'import',
           createdAt: new Date('2026-02-01'),
+          contentDate: new Date('2026-02-01'),
           status: 'complete',
           active: true,
           snapshotCommit: 'abc1234',
@@ -588,6 +605,7 @@ describe('content versions', () => {
           id: 'fixture',
           source: 'fixture',
           createdAt: new Date('2026-01-01'),
+          contentDate: new Date('2026-01-01'),
           status: 'complete',
           active: false
         }

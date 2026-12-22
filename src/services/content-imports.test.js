@@ -227,6 +227,8 @@ describe('content imports', () => {
         id: result.versionId,
         source: 'import',
         snapshotCommit: '0123abc',
+        // The date of the content, from the package, not of the import
+        contentDate: new Date('2026-12-22T13:16:00Z'),
         counts: { page: 2, oldAddress: 1, media: 2 }
       })
 

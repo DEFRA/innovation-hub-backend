@@ -56,6 +56,7 @@ describe('GET /content/active', () => {
       id: 'v1',
       source: 'fixture',
       createdAt: '2026-01-01T00:00:00.000Z',
+      contentDate: '2026-01-01T00:00:00.000Z',
       status: 'complete',
       active: true
     })
