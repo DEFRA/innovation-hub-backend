@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "kind": "accessibilityStatement",
+      "key": "accessibility-statement",
+      "data": {
+        "siteName": "A made-up Innovation Hub",
+        "siteUrl": "http://localhost:3000",
+        "organisation": "A made-up organisation",
+        "contactEmail": "made-up@example.com",
+        "responseDays": "5 working days",
+        "compliance": "full",
+        "preparedOn": "1 January 2026",
+        "lastReviewedOn": "1 January 2026",
+        "lastTestedOn": "1 January 2026",
+        "testedBy": "Nobody: it is made up",
+        "testing": {
+          "pagesTested": 1,
+          "tools": [
+            "A made-up checker"
+          ],
+          "manualChecks": [
+            "Keyboard only"
+          ]
+        },
+        "nonCompliances": [],
+        "notYetTested": []
+      }
+    },
+    {
       "kind": "area",
       "key": "made-up-area",
       "path": "/area/made-up-area",
