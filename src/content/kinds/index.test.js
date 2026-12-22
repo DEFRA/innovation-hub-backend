@@ -805,7 +805,8 @@ describe('#kinds', () => {
         quoteNote: { paragraphs: ['A made-up note.'] }
       },
       scene: {
-        landscape: { ...framed, fade: true },
+        // A decorative image has an empty alt
+        landscape: { ...framed, alt: '', fade: true },
         portrait: framed,
         quote: ['A made-up quote,', 'over two lines.'],
         notes: ['A made-up note'],

@@ -3,7 +3,11 @@ import Joi from 'joi'
 import { mediaPath, text, token } from './fields.js'
 
 const texts = Joi.array().items(text)
-const image = { media: mediaPath.required(), alt: text.required() }
+// An empty alt marks an image as decorative
+const image = {
+  media: mediaPath.required(),
+  alt: Joi.string().allow('').required()
+}
 const box = {
   x: Joi.number().required(),
   y: Joi.number().required(),
