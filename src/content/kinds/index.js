@@ -126,6 +126,9 @@ export function validateItem(value) {
       message: `"key" must be ${kind.key(value.data)} for this ${value.kind}`
     })
   }
+  if (!error && kind?.check) {
+    problems.push(...kind.check(value))
+  }
   if (!error && kind?.pathFor && kind.pathFor(value.key) !== value.path) {
     problems.push({
       field: 'path',

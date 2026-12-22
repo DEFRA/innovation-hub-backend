@@ -263,7 +263,7 @@ describe('#checkPackage', () => {
         { kind: 'page', key: 'about', data: { text: { heading: 'Twice' } } },
         {
           kind: 'page',
-          key: 'other',
+          key: 'challenges',
           path: '/about',
           data: { text: { heading: 'Same path' } }
         }
@@ -279,7 +279,7 @@ describe('#checkPackage', () => {
         },
         {
           code: 'ITEM_DUPLICATE_PATH',
-          where: 'page other',
+          where: 'page challenges',
           message: 'page about has the same path'
         }
       ])
