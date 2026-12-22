@@ -1,4 +1,5 @@
 import { findActiveContentVersion } from './content-versions.js'
+import { mediaPathsIn } from '#/content/package.js'
 
 /**
  * The content of each version: its items, and the media files they use. Items and media are
@@ -143,16 +144,6 @@ async function withMedia(db, versionId, found) {
     )
     return toItem(versionId, item, media)
   })
-}
-
-function mediaPathsIn(value) {
-  if (typeof value === 'string') {
-    return value.startsWith('media/') ? [value] : []
-  }
-  if (value && typeof value === 'object') {
-    return Object.values(value).flatMap(mediaPathsIn)
-  }
-  return []
 }
 
 function toItem(versionId, { kind, key, path, order, data }, media) {
