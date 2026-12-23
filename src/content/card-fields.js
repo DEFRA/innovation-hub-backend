@@ -449,7 +449,17 @@ function checkList(problem, field, value) {
         ])
         break
       case 'quotes':
-        checkParts(problem, at, `Quote ${number}`, item, field.limits, ['text'])
+        checkParts(
+          problem,
+          at,
+          `Quote ${number}`,
+          item,
+          field.limits,
+          ['text'],
+          {
+            text: 'what was said'
+          }
+        )
         break
       case 'findings':
         checkParts(problem, at, `Finding ${number}`, item, field.limits, [
@@ -467,10 +477,11 @@ function checkList(problem, field, value) {
             checkParts(
               problem,
               `${at}.items[${entryIndex}]`,
-              `Finding ${number}, item ${entryIndex + 1},`,
+              `Finding ${number}, item ${entryIndex + 1}`,
               entry,
               field.limits,
-              ['text', 'source']
+              ['text', 'source'],
+              { text: 'what was found' }
             )
           )
         }
@@ -479,17 +490,33 @@ function checkList(problem, field, value) {
   })
 }
 
+// A list item's parts in the form's words, for its messages
+const partWords = {
+  figure: 'the figure',
+  label: 'what it measures',
+  role: 'the role of who said it',
+  title: 'a title',
+  source: 'where it comes from'
+}
+
 // A list item's parts: those named `needed` must be filled in; each within its limit
-function checkParts(problem, at, label, item, limits, needed) {
+function checkParts(problem, at, label, item, limits, needed, words = {}) {
+  const wordsFor = { ...partWords, ...words }
   for (const part of needed) {
     if (isBlank(item?.[part])) {
-      problem(`${at}.${part}`, `${label} needs its ${part}`)
+      problem(`${at}.${part}`, `${label} needs ${wordsFor[part]}`)
     }
   }
   for (const [part, limit] of Object.entries(limits)) {
     const value = item?.[part]
     if (!isBlank(value)) {
-      checkText(problem, `${at}.${part}`, `${label} ${part}`, value, limit)
+      checkText(
+        problem,
+        `${at}.${part}`,
+        `${label}: ${wordsFor[part]}`,
+        value,
+        limit
+      )
     }
   }
 }

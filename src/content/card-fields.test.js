@@ -222,15 +222,37 @@ describe('#checkFields', () => {
     }
 
     expect(checkFields(fields, newCardKept())).toEqual([
-      { path: 'value.stats[0].label', text: 'Figure 1 needs its label' },
+      { path: 'value.stats[0].label', text: 'Figure 1 needs what it measures' },
       {
         path: 'value.stats[0].figure',
-        text: 'Figure 1 figure must be 20 characters or fewer'
+        text: 'Figure 1: the figure must be 20 characters or fewer'
       },
-      { path: 'evidence.quotes[0].text', text: 'Quote 1 needs its text' },
+      { path: 'evidence.quotes[0].text', text: 'Quote 1 needs what was said' },
       {
         path: 'evidence.findings[0].items',
         text: 'Finding 1 needs at least one item'
+      }
+    ])
+  })
+
+  test('names a finding’s missing parts in the form’s words', () => {
+    const fields = {
+      ...newFields(),
+      evidence: {
+        who: 'Made-up',
+        findings: [{ items: [{ figure: '3' }] }]
+      }
+    }
+
+    expect(checkFields(fields, newCardKept())).toEqual([
+      { path: 'evidence.findings[0].title', text: 'Finding 1 needs a title' },
+      {
+        path: 'evidence.findings[0].items[0].text',
+        text: 'Finding 1, item 1 needs what was found'
+      },
+      {
+        path: 'evidence.findings[0].items[0].source',
+        text: 'Finding 1, item 1 needs where it comes from'
       }
     ])
   })
