@@ -1,13 +1,20 @@
 import Boom from '@hapi/boom'
 import Joi from 'joi'
 
+import { mediaPath, token } from '#/content/kinds/fields.js'
 import { viewParts } from '#/routes/content.js'
+import { getMediaStore } from '#/common/helpers/media-store.js'
 import {
   PlaycardRefused,
+  approvePlaycard,
   cardEvents,
   deletePlaycard,
   getPlaycard,
+  listDrawings,
+  listPlaces,
   listPlaycards,
+  placePlaycard,
+  returnPlaycard,
   previewView,
   saveFields,
   sendPlaycard,
@@ -17,6 +24,7 @@ import {
 import { requireRole, roles } from '#/plugins/user-token.js'
 
 const writers = requireRole(roles.author, roles.editor)
+const editors = requireRole(roles.editor)
 const params = Joi.object({ id: Joi.string().guid().required() })
 const revision = Joi.number().integer().min(1).required()
 
@@ -43,6 +51,12 @@ async function refusing(work) {
 }
 
 const using = (request) => ({ logger: request.logger })
+// What a step that publishes needs
+const publishing = (request) => ({
+  logger: request.logger,
+  locker: request.locker,
+  mediaStore: getMediaStore()
+})
 
 export const playcards = [
   {
@@ -172,6 +186,89 @@ export const playcards = [
     handler: (request) =>
       refusing(() =>
         cardEvents(request.db, request.pre.user, request.params.id)
+      )
+  },
+  {
+    // The drawings an editor chooses a card's illustration from
+    method: 'GET',
+    path: '/playcards/illustrations',
+    options: { pre: [editors] },
+    handler: (request) => refusing(() => listDrawings(request.db))
+  },
+  {
+    // Where each area takes a new card
+    method: 'GET',
+    path: '/playcards/areas',
+    options: { pre: [editors] },
+    handler: (request) => refusing(() => listPlaces(request.db))
+  },
+  {
+    method: 'POST',
+    path: '/playcards/{id}/return',
+    options: {
+      pre: [editors],
+      validate: {
+        params,
+        payload: Joi.object({
+          revision,
+          comments: Joi.string().trim().min(1).max(2000).required()
+        })
+      }
+    },
+    handler: (request) =>
+      refusing(() =>
+        returnPlaycard(
+          request.db,
+          request.pre.user,
+          request.params.id,
+          request.payload,
+          using(request)
+        )
+      )
+  },
+  {
+    method: 'PUT',
+    path: '/playcards/{id}/placement',
+    options: {
+      pre: [editors],
+      validate: {
+        params,
+        payload: Joi.object({
+          revision,
+          area: token.required(),
+          group: Joi.number().integer().min(0),
+          position: Joi.number().integer().min(0),
+          illustration: mediaPath.required()
+        })
+      }
+    },
+    handler: (request) =>
+      refusing(() =>
+        placePlaycard(
+          request.db,
+          request.pre.user,
+          request.params.id,
+          request.payload,
+          publishing(request)
+        )
+      )
+  },
+  {
+    method: 'POST',
+    path: '/playcards/{id}/approve',
+    options: {
+      pre: [editors],
+      validate: { params, payload: Joi.object({ revision }) }
+    },
+    handler: (request) =>
+      refusing(() =>
+        approvePlaycard(
+          request.db,
+          request.pre.user,
+          request.params.id,
+          request.payload,
+          publishing(request)
+        )
       )
   }
 ]

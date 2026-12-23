@@ -47,8 +47,9 @@ const asPackageItem = ({ kind, key, path, order, data }) => ({
  * Publishes the service's cards. Under the `content-import` lock, so no import, switch or other
  * publish sees it half done:
  *
- * 1. reads the cards that have been published, and gives them to `cardsAs`, which answers them as
- *    they are to be, such as with the card being approved published;
+ * 1. reads the cards that have been published, and gives them, with the active version's items,
+ *    to `cardsAs`, which answers them as they are to be, such as with the card being approved
+ *    published (it may throw to refuse);
  * 2. composes them into the active version's items and checks the result;
  * 3. builds the new version (source `publish`), sharing the active one's media files;
  * 4. calls `then(versionId)`, which writes what the publish is for, such as the card's new
@@ -95,10 +96,8 @@ export async function publishCards(
         .toArray()
     ])
 
-    const { items } = composeCards(
-      activeItems.map(asPackageItem),
-      cardsAs(stored)
-    )
+    const fromItems = activeItems.map(asPackageItem)
+    const { items } = composeCards(fromItems, cardsAs(stored, fromItems))
     const checked = checkVersionItems(
       items,
       new Set(activeMedia.map(({ path }) => path))

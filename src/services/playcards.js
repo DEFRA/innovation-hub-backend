@@ -12,7 +12,11 @@ import {
   previewData,
   setAt
 } from '#/content/card-fields.js'
+import { placementProblem, placesIn } from '#/content/compose-cards.js'
+import { isAuthoringOn } from '#/services/authoring-switch.js'
 import { readActiveView } from '#/services/content-items.js'
+import { findActiveContentVersion } from '#/services/content-versions.js'
+import { PublishRefused, publishCards } from '#/services/publishing.js'
 import { personOrganisation } from '#/services/organisations.js'
 import { roles } from '#/plugins/user-token.js'
 
@@ -82,9 +86,16 @@ async function findCard(db, user, id) {
   return card
 }
 
-function mustBeEditable(card) {
+/**
+ * Only a draft or a returned card, or change, can be written; an editor may also correct one sent
+ * for review, before approving it (FR-018).
+ */
+function mustBeEditable(card, user) {
   const { status } = draftOf(card)
-  if (editable.includes(status)) {
+  if (
+    editable.includes(status) ||
+    (status === 'submitted' && user && isEditor(user))
+  ) {
     return
   }
   throw new PlaycardRefused(
@@ -245,7 +256,7 @@ export async function saveFields(
   { now = new Date(), logger } = {}
 ) {
   const card = await findCard(db, user, id)
-  mustBeEditable(card)
+  mustBeEditable(card, user)
   mustBeCurrent(card, revision)
 
   const draft = draftOf(card)
@@ -364,6 +375,372 @@ export async function deletePlaycard(
     throw stale()
   }
   await record(db, card, 'deleted', user, { now, logger })
+}
+
+// Review (research R10, R11): an editor returns a sent card with comments, or places it, chooses
+// its drawing and approves it, which publishes it.
+
+const cardWritingOff = () =>
+  new PlaycardRefused(
+    'Card writing is not switched on yet. An admin switches it on from the content page of the admin service',
+    409
+  )
+
+function mustBeSent(card, doing) {
+  if (draftOf(card).status !== 'submitted') {
+    throw new PlaycardRefused(
+      `Only a card sent for review can be ${doing}`,
+      409
+    )
+  }
+}
+
+/** The active version's items, as an import gives them. */
+async function activeItems(db) {
+  const active = await findActiveContentVersion(db)
+  if (!active) {
+    throw new PlaycardRefused('No content version is active', 409)
+  }
+  return db
+    .collection('contentItems')
+    .find({ versionId: active.id }, { projection: { _id: 0, versionId: 0 } })
+    .toArray()
+}
+
+/** Returns a sent card, or change, to its author with the editor's comments. */
+export async function returnPlaycard(
+  db,
+  user,
+  id,
+  { revision, comments },
+  { now = new Date(), logger } = {}
+) {
+  const card = await findCard(db, user, id)
+  mustBeSent(card, 'returned')
+  mustBeCurrent(card, revision)
+
+  const draft = draftOf(card)
+  const returned = await write(db, card, {
+    $set: { [`${draft.at}status`]: 'returned', updatedAt: now }
+  })
+  await record(db, returned, 'returned', user, { now, logger, comments })
+  return answer(db, returned)
+}
+
+/**
+ * The pack's drawings, each used as an illustration by an experiment or an original experiment,
+ * with the experiments that use it: path to `[{ number, title }]`.
+ */
+export function drawingsIn(items) {
+  const drawings = new Map()
+  const walk = (value, item) => {
+    if (Array.isArray(value)) {
+      value.forEach((each) => walk(each, item))
+    } else if (value && typeof value === 'object') {
+      for (const [key, each] of Object.entries(value)) {
+        if (key === 'illustration' && typeof each === 'string') {
+          const users = drawings.get(each) ?? []
+          if (item.kind === 'experiment' && key === 'illustration') {
+            const used = { number: item.data.id, title: item.data.title }
+            if (!users.some(({ number }) => number === used.number)) {
+              users.push(used)
+            }
+          }
+          drawings.set(each, users)
+        } else {
+          walk(each, item)
+        }
+      }
+    }
+  }
+  for (const item of items) {
+    if (['experiment', 'originalExperiment'].includes(item.kind)) {
+      walk(item.data, item)
+    }
+  }
+  return drawings
+}
+
+/** The drawings an editor chooses a card's illustration from, each with its address. */
+export async function listDrawings(db) {
+  const items = await activeItems(db)
+  const active = await findActiveContentVersion(db)
+  const drawings = drawingsIn(items)
+  const files = await db
+    .collection('mediaFiles')
+    .find({ versionId: active.id, path: { $in: [...drawings.keys()] } })
+    .toArray()
+  const addressOf = new Map(files.map(({ path, key }) => [path, `/${key}`]))
+  return [...drawings]
+    .filter(([path]) => addressOf.has(path))
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, usedBy]) => ({
+      path,
+      address: addressOf.get(path),
+      usedBy: usedBy.sort((a, b) => a.number - b.number)
+    }))
+}
+
+/** Where each area of the pack takes a new card, in the pack's order of areas. */
+export async function listPlaces(db) {
+  const items = await activeItems(db)
+  return items
+    .filter(({ kind }) => kind === 'area')
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    .map((area) => placesIn(area, items))
+}
+
+/**
+ * Places a sent card, or a published one, and chooses its drawing. The role follows from the
+ * area's layout, or stays as it is for a card already there. Placing a published card publishes
+ * it at once; a sent card's place is used when it is approved.
+ */
+export async function placePlaycard(
+  db,
+  user,
+  id,
+  { revision, area, group, position, illustration },
+  { now = new Date(), logger, locker, mediaStore } = {}
+) {
+  const card = await findCard(db, user, id)
+  const published = card.status === 'published'
+  if (!published) {
+    mustBeSent(card, 'placed')
+  }
+  mustBeCurrent(card, revision)
+
+  const items = await activeItems(db)
+  const areaItem = items.find(
+    (item) => item.kind === 'area' && item.key === area
+  )
+  const already = items.find(
+    (item) =>
+      item.kind === 'experiment' &&
+      item.data.id === card.number &&
+      item.data.area === area
+  )
+  const role = already
+    ? already.data.role
+    : areaItem && placesIn(areaItem, items).role
+  const placement = {
+    area,
+    ...(role && { role }),
+    ...(group !== undefined && { group }),
+    ...(position !== undefined && { position })
+  }
+
+  const problems = []
+  const where = placementProblem(placement, items, card)
+  if (where) {
+    problems.push({ field: 'area', message: where })
+  }
+  if (!drawingsIn(items).has(illustration)) {
+    problems.push({
+      field: 'illustration',
+      message: 'Choose one of the pack’s drawings'
+    })
+  }
+  if (problems.length > 0) {
+    throw new PlaycardRefused('The card cannot be placed there', 400, {
+      problems
+    })
+  }
+
+  const update = { $set: { placement, illustration, updatedAt: now } }
+  if (!published) {
+    const placed = await write(db, card, update)
+    await record(db, placed, 'placed', user, { now, logger })
+    return answer(db, placed)
+  }
+
+  let placed
+  const versionId = await publishing(() =>
+    publishCards(db, {
+      locker,
+      logger,
+      mediaStore,
+      oid: user.oid,
+      cardId: card._id,
+      now,
+      cardsAs: (stored) =>
+        stored.map((each) =>
+          each._id === card._id ? { ...each, placement, illustration } : each
+        ),
+      then: async () => {
+        placed = await write(db, card, update)
+      }
+    })
+  )
+  await record(db, placed, 'placed', user, { now, logger, versionId })
+  return answer(db, placed)
+}
+
+/** Every idea number the items use: experiments, original experiments and areas' entries. */
+function numbersIn(items) {
+  return items.flatMap(({ kind, data }) => {
+    if (['experiment', 'originalExperiment'].includes(kind)) return [data.id]
+    if (kind !== 'area') return []
+    return [
+      ...(data.groups ?? []).flatMap(({ entries }) =>
+        entries.map(({ idea }) => idea)
+      ),
+      ...(data.alsoShows ?? []),
+      ...(data.loop ?? []).map(({ idea }) => idea)
+    ]
+  })
+}
+
+const mostIdeas = 999
+
+/** One more than the highest idea number the items or the service's cards use (R10). */
+export function nextNumber(items, stored) {
+  const used = [...numbersIn(items), ...stored.map(({ number }) => number)]
+  const next = Math.max(0, ...used.filter(Number.isInteger)) + 1
+  if (next > mostIdeas) {
+    throw new PlaycardRefused('The pack has no idea numbers left', 409)
+  }
+  return next
+}
+
+/**
+ * A new card's address: its number, two digits at least, then the words of its title, as
+ * today's cards have (R10). Unique by its number; should another page have it, a suffix is added.
+ */
+export function addressFor(number, title, taken = new Set()) {
+  const words = title
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  const slug = [String(number).padStart(2, '0'), words]
+    .filter(Boolean)
+    .join('-')
+    .slice(0, 80)
+    .replace(/-+$/, '')
+  let path = `/experiment/${slug}`
+  for (let suffix = 2; taken.has(path); suffix += 1) {
+    path = `/experiment/${slug}-${suffix}`
+  }
+  return path
+}
+
+/** Paths no new card may take: the items' pages and old addresses, and the cards'. */
+function takenPaths(items, stored) {
+  return new Set([
+    ...items.map(({ path }) => path).filter(Boolean),
+    ...items
+      .filter(({ kind }) => kind === 'oldAddress')
+      .map(({ data }) => data.from),
+    ...stored.map(({ path }) => path).filter(Boolean)
+  ])
+}
+
+/** A publish's refusal as the card's, with its problems in the card's shape. */
+async function publishing(work) {
+  try {
+    return await work()
+  } catch (error) {
+    if (!(error instanceof PublishRefused)) throw error
+    throw new PlaycardRefused(error.message, error.statusCode, {
+      problems: error.problems?.map(({ where, message }) => ({
+        field: where,
+        message
+      }))
+    })
+  }
+}
+
+/**
+ * Approves a sent card, or change, and publishes it (FR-019, FR-020). Needs card writing switched
+ * on, the card placed with its drawing, and every needed field. At its first approval a card gets
+ * the next free number and its address, worked out under the publish's lock so two approvals
+ * cannot take the same one. An approved change replaces the published fields.
+ */
+export async function approvePlaycard(
+  db,
+  user,
+  id,
+  { revision },
+  { now = new Date(), logger, locker, mediaStore } = {}
+) {
+  if (!(await isAuthoringOn(db))) {
+    throw cardWritingOff()
+  }
+  const card = await findCard(db, user, id)
+  mustBeSent(card, 'approved')
+  mustBeCurrent(card, revision)
+
+  const draft = draftOf(card)
+  const problems = asProblems(
+    checkFields(draft.fields, card.kept, { sending: true })
+  )
+  if (!card.placement) {
+    problems.push({
+      field: 'placement',
+      message: 'Choose where the card goes in the pack'
+    })
+  }
+  if (!card.illustration) {
+    problems.push({
+      field: 'illustration',
+      message: 'Choose the card’s illustration'
+    })
+  }
+  if (problems.length > 0) {
+    throw new PlaycardRefused(
+      'The card cannot be approved until these are put right',
+      400,
+      { problems }
+    )
+  }
+
+  let number = card.number
+  let path = card.path
+  let approved
+  const versionId = await publishing(() =>
+    publishCards(db, {
+      locker,
+      logger,
+      mediaStore,
+      oid: user.oid,
+      cardId: card._id,
+      now,
+      cardsAs: (stored, items) => {
+        const where = placementProblem(card.placement, items, card)
+        if (where) {
+          throw new PlaycardRefused(where, 400, {
+            problems: [{ field: 'area', message: where }]
+          })
+        }
+        number ??= nextNumber(items, stored)
+        path ??= addressFor(
+          number,
+          draft.fields.title,
+          takenPaths(items, stored)
+        )
+        const others = stored.filter(({ _id }) => _id !== card._id)
+        const published = { ...card, status: 'published', fields: draft.fields }
+        delete published.change
+        return [...others, { ...published, number, path }]
+      },
+      then: async () => {
+        approved = await write(db, card, {
+          $set: {
+            status: 'published',
+            fields: draft.fields,
+            number,
+            path,
+            publishedAt: card.publishedAt ?? now,
+            updatedAt: now
+          },
+          ...(card.change && { $unset: { change: '' } })
+        })
+      }
+    })
+  )
+  await record(db, approved, 'approved', user, { now, logger, versionId })
+  return answer(db, approved)
 }
 
 /**
