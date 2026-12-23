@@ -19,15 +19,18 @@ export class CardPlacementError extends Error {}
 const isExperiment = (item) => item.kind === 'experiment'
 const keyOf = (path) => path.split('/').pop()
 
+const isNumbered = (card) =>
+  card.status === 'published' &&
+  card.number !== undefined &&
+  card.path !== undefined
+
 /** The cards a version shows: published, not hidden, with their number and address. */
 const shownCards = (cards) =>
-  cards.filter(
-    (card) =>
-      card.status === 'published' &&
-      !card.hidden &&
-      card.number !== undefined &&
-      card.path !== undefined
-  )
+  cards.filter((card) => isNumbered(card) && !card.hidden)
+
+/** The published cards an editor has hidden (research R13). */
+const hiddenCards = (cards) =>
+  cards.filter((card) => isNumbered(card) && card.hidden)
 
 /**
  * A published card as the experiment item it becomes: its kept parts with its published fields
@@ -82,13 +85,15 @@ function withNumber(list, number, isIn) {
 
 /**
  * The inspiration lanes, each listing the cards whose people it names (research R12): a card is
- * in the lanes its placement chooses, and in no other. A card whose choice was never made is left
- * where it is.
+ * in the lanes its placement chooses, and in no other; a hidden card is in none, and comes back
+ * to those it chose when shown again (R13). A card whose choice was never made is left where it
+ * is.
  */
-function withLanes(items, cards) {
+function withLanes(items, cards, hidden) {
   const lanes = items.filter((item) => item.kind === 'inspirationLane')
   const keys = new Set(lanes.map((lane) => lane.key))
   const choosing = cards.filter((card) => card.placement.people)
+  const leaving = hidden.filter((card) => card.placement.people)
   for (const card of choosing) {
     const unknown = card.placement.people.find((key) => !keys.has(key))
     if (unknown) {
@@ -99,14 +104,17 @@ function withLanes(items, cards) {
   }
   return new Map(
     lanes.map((lane) => {
-      const ideas = choosing.reduce(
-        (list, card) =>
-          withNumber(
-            list,
-            card.number,
-            card.placement.people.includes(lane.key)
-          ),
-        lane.data.ideas
+      const ideas = leaving.reduce(
+        (list, card) => withNumber(list, card.number, false),
+        choosing.reduce(
+          (list, card) =>
+            withNumber(
+              list,
+              card.number,
+              card.placement.people.includes(lane.key)
+            ),
+          lane.data.ideas
+        )
       )
       return [
         lane.key,
@@ -120,6 +128,24 @@ function withLanes(items, cards) {
 
 /** Every entry in a themes area's groups, in the order the page shows them. */
 const entriesOf = (area) => (area.data.groups ?? []).flatMap((g) => g.entries)
+
+/**
+ * A themes area without the entries of hidden cards (research R13): showing a card again gives
+ * it an entry as for a new one.
+ */
+function withoutEntries(area, numbers) {
+  if (!entriesOf(area).some((entry) => numbers.has(entry.idea))) return area
+  return {
+    ...area,
+    data: {
+      ...area.data,
+      groups: area.data.groups.map((group) => ({
+        ...group,
+        entries: group.entries.filter((entry) => !numbers.has(entry.idea))
+      }))
+    }
+  }
+}
 
 /**
  * A themes area with an entry for each card placed in it that has none: in the card's group, at
@@ -177,8 +203,10 @@ function ordersIn(area, cards) {
 /**
  * The items with the service's cards in place of the experiments: every `experiment` item goes,
  * and each published, shown card comes in as one, ordered in its area, with a themes area's entry
- * added where it has none. Returns `{ items, leftOut }`: leftOut names the keys of the experiments
- * the items had whose number no card of the service has, so nothing replaced them.
+ * added where it has none. A hidden card leaves its themes entry and its lanes (research R13);
+ * other references to its number stay, and the reader's site names it there without a link.
+ * Returns `{ items, leftOut }`: leftOut names the keys of the experiments the items had whose
+ * number no card of the service has, so nothing replaced them.
  */
 export function composeCards(items, cards) {
   const numbers = new Set(cards.map((card) => card.number))
@@ -187,8 +215,17 @@ export function composeCards(items, cards) {
     .map((item) => item.key)
 
   const shown = shownCards(cards)
+  const hidden = hiddenCards(cards)
+  const hiddenNumbers = new Set(hidden.map((card) => card.number))
   const areas = new Map(
-    items.filter((item) => item.kind === 'area').map((item) => [item.key, item])
+    items
+      .filter((item) => item.kind === 'area')
+      .map((item) => [
+        item.key,
+        item.data.template === 'themes'
+          ? withoutEntries(item, hiddenNumbers)
+          : item
+      ])
   )
   const inArea = new Map()
   for (const card of shown) {
@@ -220,14 +257,16 @@ export function composeCards(items, cards) {
       ...cardItem(card, (number) => titles.get(number)),
       order: orders.get(card.number)
     }))
-  const lanes = withLanes(items, shown)
+  const lanes = withLanes(items, shown, hidden)
 
   return {
     items: [
       ...items
         .filter((item) => !isExperiment(item))
         .map((item) => {
-          if (item.kind === 'area') return composedAreas.get(item.key) ?? item
+          if (item.kind === 'area') {
+            return composedAreas.get(item.key) ?? areas.get(item.key)
+          }
           if (item.kind === 'inspirationLane') return lanes.get(item.key)
           return item
         }),

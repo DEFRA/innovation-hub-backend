@@ -154,6 +154,27 @@ describe('playcard routes', () => {
     }
   })
 
+  test.each(['hide', 'show'])(
+    'POST /playcards/{id}/%s is for editors and admins',
+    async (action) => {
+      for (const [role, statusCode] of [
+        [roles.reader, 403],
+        [roles.author, 403],
+        [roles.editor, 404],
+        [roles.admin, 404]
+      ]) {
+        const response = await server.inject({
+          method: 'POST',
+          url: `/playcards/${id}/${action}`,
+          headers: as(role),
+          payload: { revision: 1 }
+        })
+
+        expect(response.statusCode).toBe(statusCode)
+      }
+    }
+  )
+
   test('a return needs comments', async () => {
     const response = await server.inject({
       method: 'POST',

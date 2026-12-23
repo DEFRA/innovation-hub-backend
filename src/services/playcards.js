@@ -864,6 +864,62 @@ export async function approvePlaycard(
 }
 
 /**
+ * Hides a published card, or shows a hidden one again (FR-032, research R13), publishing a
+ * version without it or with it back. It keeps its number, address and place, so showing it
+ * puts it back where it was. For an editor or an admin, so either can take a card down at once.
+ */
+export async function setHidden(
+  db,
+  user,
+  id,
+  { revision, hidden },
+  { now = new Date(), logger, locker, mediaStore } = {}
+) {
+  const card = await cards(db).findOne({ _id: id })
+  if (!card) {
+    throw noSuchCard()
+  }
+  if (card.status !== 'published') {
+    throw new PlaycardRefused(
+      'Only a published card can be hidden or shown',
+      409
+    )
+  }
+  if ((card.hidden ?? false) === hidden) {
+    throw new PlaycardRefused(
+      hidden ? 'This card is already hidden' : 'This card is already shown',
+      409
+    )
+  }
+  mustBeCurrent(card, revision)
+
+  let written
+  const versionId = await publishing(() =>
+    publishCards(db, {
+      locker,
+      logger,
+      mediaStore,
+      oid: user.oid,
+      cardId: card._id,
+      now,
+      cardsAs: (stored) =>
+        stored.map((each) =>
+          each._id === card._id ? { ...each, hidden } : each
+        ),
+      then: async () => {
+        written = await write(db, card, { $set: { hidden, updatedAt: now } })
+      }
+    })
+  )
+  await record(db, written, hidden ? 'hidden' : 'shown', user, {
+    now,
+    logger,
+    versionId
+  })
+  return answer(db, written)
+}
+
+/**
  * What the reader's site needs to show the card as its page will look (research R7): the active
  * version's view, as GET /content/view gives it for the named items and kinds, with the card as
  * the page and listed among the experiments. The card is its draft, or the change being written,

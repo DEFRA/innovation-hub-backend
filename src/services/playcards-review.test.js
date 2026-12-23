@@ -18,6 +18,7 @@ import {
   returnPlaycard,
   saveFields,
   sendPlaycard,
+  setHidden,
   startChange,
   startPlaycard
 } from './playcards.js'
@@ -534,6 +535,68 @@ describe('reviewing cards', () => {
         'people',
         'connected'
       ])
+    })
+  })
+
+  describe('hiding', () => {
+    const activeItems = async () => {
+      const active = await findActiveContentVersion(db)
+      return db
+        .collection('contentItems')
+        .find({ versionId: active.id })
+        .toArray()
+    }
+    const hide = (card, hidden = true, who = editor) =>
+      setHidden(
+        db,
+        who,
+        card._id ?? card.id,
+        { revision: card.revision, hidden },
+        publishing()
+      )
+
+    test('publishes a version without the card and its entry; showing it puts both back, at the same address', async () => {
+      await switchOn()
+      const card = await db.collection('playcards').findOne({ number: 12 })
+      const area = (items) =>
+        items
+          .find(({ kind, key }) => kind === 'area' && key === 'made-up-area')
+          .data.groups[0].entries.map(({ idea }) => idea)
+
+      const hidden = await hide(card)
+      const without = await activeItems()
+
+      expect(hidden).toMatchObject({ hidden: true, number: 12 })
+      expect(without.some(({ data }) => data.id === 12)).toBe(false)
+      expect(area(without)).toEqual([1, 15, undefined])
+
+      const shown = await hide(hidden, false, admin)
+      const back = await activeItems()
+
+      expect(shown).toMatchObject({ hidden: false, path: card.path })
+      expect(back.find(({ data }) => data.id === 12).path).toBe(card.path)
+      expect(area(back)).toEqual([1, 12, 15, undefined])
+      expect(
+        (await cardEvents(db, editor, card._id)).map(({ action }) => action)
+      ).toEqual(expect.arrayContaining(['hidden', 'shown']))
+      expect(audit).toHaveBeenCalledWith(
+        expect.objectContaining({ event: 'playcard-hidden' })
+      )
+    })
+
+    test('only a published card, once, from the current revision', async () => {
+      await switchOn()
+      const card = await db.collection('playcards').findOne({ number: 13 })
+      const sent = await sentCard()
+
+      expect((await refusal(() => hide(sent))).statusCode).toBe(409)
+      expect((await refusal(() => hide(card, false))).message).toBe(
+        'This card is already shown'
+      )
+      expect(
+        (await refusal(() => hide({ ...card, revision: card.revision + 1 })))
+          .stale
+      ).toBe(true)
     })
   })
 
