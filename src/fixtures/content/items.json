@@ -3137,7 +3137,7 @@
           },
           {
             "type": "diagram",
-            "name": "prevent-reconcile-shift"
+            "name": "living-land-shift"
           }
         ],
         "aiRole": "A made-up role.",
@@ -3285,7 +3285,7 @@
           },
           {
             "type": "diagram",
-            "name": "prevent-reconcile-shift"
+            "name": "know-before-team"
           }
         ],
         "aiRole": "A made-up role.",
@@ -4405,7 +4405,36 @@
       "kind": "page",
       "key": "diagram-proactive-funding",
       "data": {
-        "text": {}
+        "text": {
+          "ariaLabel": "Made-up aria label",
+          "columnLabels": [
+            "Made-up column labels 1",
+            "Made-up column labels 2"
+          ],
+          "columnTitles": [
+            "Made-up column titles 1",
+            "Made-up column titles 2"
+          ],
+          "currentSteps": [
+            "Made-up current steps 1",
+            "Made-up current steps 2",
+            "Made-up current steps 3",
+            "Made-up current steps 4",
+            "Made-up current steps 5",
+            "Made-up current steps 6",
+            "Made-up current steps 7",
+            "Made-up current steps 8"
+          ],
+          "proactiveSteps": [
+            "Made-up proactive steps 1",
+            "Made-up proactive steps 2",
+            "Made-up proactive steps 3",
+            "Made-up proactive steps 4",
+            "Made-up proactive steps 5"
+          ],
+          "noteLead": "Made-up note lead",
+          "noteBody": "Made-up note body"
+        }
       }
     },
     {
@@ -4461,14 +4490,64 @@
       "kind": "page",
       "key": "diagram-living-land-shift",
       "data": {
-        "text": {}
+        "text": {
+          "ariaLabel": "Made-up aria label",
+          "columnLabels": [
+            "Made-up column labels 1",
+            "Made-up column labels 2"
+          ],
+          "columnTitles": [
+            "Made-up column titles 1",
+            "Made-up column titles 2"
+          ],
+          "reactiveSteps": [
+            "Made-up reactive steps 1",
+            "Made-up reactive steps 2",
+            "Made-up reactive steps 3",
+            "Made-up reactive steps 4",
+            "Made-up reactive steps 5",
+            "Made-up reactive steps 6"
+          ],
+          "livingRecordSteps": [
+            "Made-up living record steps 1",
+            "Made-up living record steps 2",
+            "Made-up living record steps 3",
+            "Made-up living record steps 4",
+            "Made-up living record steps 5",
+            "Made-up living record steps 6"
+          ]
+        }
       }
     },
     {
       "kind": "page",
       "key": "diagram-know-before-team",
       "data": {
-        "text": {}
+        "text": {
+          "ariaLabel": "Made-up aria label",
+          "columnLabels": [
+            "Made-up column labels 1",
+            "Made-up column labels 2"
+          ],
+          "columnTitles": [
+            "Made-up column titles 1",
+            "Made-up column titles 2"
+          ],
+          "todaySteps": [
+            "Made-up today steps 1",
+            "Made-up today steps 2",
+            "Made-up today steps 3",
+            "Made-up today steps 4",
+            "Made-up today steps 5",
+            "Made-up today steps 6"
+          ],
+          "withGuideSteps": [
+            "Made-up with guide steps 1",
+            "Made-up with guide steps 2",
+            "Made-up with guide steps 3",
+            "Made-up with guide steps 4"
+          ]
+        }
       }
     },
     {

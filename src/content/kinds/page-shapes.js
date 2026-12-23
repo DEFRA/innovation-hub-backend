@@ -334,6 +334,31 @@ pageShapes['diagram-prevent-reconcile-shift'].text.push(
   'shiftTo'
 )
 
+// The two-column shifts the site draws (spec 003 T029)
+pageShapes['diagram-proactive-funding'].text.push(
+  'ariaLabel',
+  'columnLabels',
+  'columnTitles',
+  'currentSteps',
+  'proactiveSteps',
+  'noteLead',
+  'noteBody'
+)
+pageShapes['diagram-living-land-shift'].text.push(
+  'ariaLabel',
+  'columnLabels',
+  'columnTitles',
+  'reactiveSteps',
+  'livingRecordSteps'
+)
+pageShapes['diagram-know-before-team'].text.push(
+  'ariaLabel',
+  'columnLabels',
+  'columnTitles',
+  'todaySteps',
+  'withGuideSteps'
+)
+
 // Labels today's CSS wrote with content:, now from the copy (research R6)
 pageShapes.styleguide.text.push('dreamBigCardLabel')
 
