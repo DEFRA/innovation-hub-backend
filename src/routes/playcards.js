@@ -19,6 +19,7 @@ import {
   previewView,
   saveFields,
   sendPlaycard,
+  startChange,
   startPlaycard,
   statuses
 } from '#/services/playcards.js'
@@ -133,6 +134,26 @@ export const playcards = [
           using(request)
         )
       )
+  },
+  {
+    method: 'POST',
+    path: '/playcards/{id}/changes',
+    options: {
+      pre: [writers],
+      validate: { params, payload: Joi.object({ revision }) }
+    },
+    async handler(request, h) {
+      const card = await refusing(() =>
+        startChange(
+          request.db,
+          request.pre.user,
+          request.params.id,
+          request.payload,
+          using(request)
+        )
+      )
+      return h.response(card).code(201)
+    }
   },
   {
     // The revision is in the query, as a DELETE has no body
