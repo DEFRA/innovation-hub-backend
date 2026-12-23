@@ -64,6 +64,11 @@
                 "line": "Another made-up basic."
               },
               {
+                "idea": 15,
+                "title": "A made-up plain card",
+                "line": "Written as a new card would be."
+              },
+              {
                 "title": "An idea with no page yet",
                 "line": "Made up, and not yet written.",
                 "status": {
@@ -2445,6 +2450,248 @@
             {
               "heading": "Another aim",
               "body": "Another."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "experiment",
+      "key": "made-up-plain",
+      "path": "/experiment/made-up-plain",
+      "order": 2,
+      "data": {
+        "id": 15,
+        "area": "made-up-area",
+        "title": "A made-up plain card",
+        "role": "basic",
+        "roleNote": "Made up as a new card is written, with only the form's fields.",
+        "problem": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "text": "A made-up problem, as an author would write it."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "text": "With some "
+              },
+              {
+                "text": "strong",
+                "strong": true
+              },
+              {
+                "text": " words and "
+              },
+              {
+                "link": "/experiment/made-up-basic",
+                "content": [
+                  {
+                    "text": "a link"
+                  }
+                ]
+              },
+              {
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "theIdea": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "text": "A made-up idea."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "text": "With a second made-up paragraph."
+              }
+            ]
+          }
+        ],
+        "exampleStyle": "scene",
+        "example": {
+          "scene": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "A made-up scene, told as a short story."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Which ends well, as made-up stories do."
+                }
+              ]
+            }
+          ],
+          "illustration": "media/images/placeholder-icon.svg"
+        },
+        "smallestExperiment": {
+          "first": "Try one made-up thing for a made-up month.",
+          "detail": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Then a little more, made up."
+                }
+              ]
+            }
+          ]
+        },
+        "value": {
+          "whereNote": "Anywhere made up.",
+          "who": "Made-up people.",
+          "what": "Made-up things.",
+          "howMuch": "A made-up amount.",
+          "stats": [
+            {
+              "figure": "12",
+              "label": "made-up weeks"
+            },
+            {
+              "figure": "3",
+              "label": "made-up teams"
+            }
+          ],
+          "points": [
+            "A made-up point",
+            "Another made-up point"
+          ]
+        },
+        "connectedIdeas": {
+          "inPack": [],
+          "defraWork": [
+            "Made-up work",
+            "More made-up work"
+          ]
+        },
+        "meta": {
+          "standalone": true,
+          "standaloneNote": "It can run on its own, made up."
+        },
+        "explore": {
+          "hypothesis": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "If we make it up, it will work."
+                }
+              ]
+            }
+          ],
+          "howItCouldWork": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "In a made-up way, in two parts:"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "One made-up part"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Another made-up part"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "aiRole": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "A made-up part for AI."
+                }
+              ]
+            }
+          ],
+          "stillToLearn": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Whether it is real."
+                }
+              ]
+            }
+          ],
+          "caution": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "It is made up."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "who": "Made-up people we spoke to.",
+          "quotes": [
+            {
+              "text": "This is made up.",
+              "role": "A made-up person"
+            }
+          ],
+          "narrative": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "A made-up story of the evidence."
+                }
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "title": "A made-up finding",
+              "items": [
+                {
+                  "figure": "9 in 10",
+                  "text": "made-up people agreed",
+                  "source": "A made-up survey"
+                }
+              ]
             }
           ]
         }

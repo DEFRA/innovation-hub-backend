@@ -23,7 +23,7 @@ const newFields = () => ({
   title: 'A made-up card',
   roleNote: 'A made-up line about the card.',
   problem: 'A made-up problem, with **strong** words.',
-  theIdea: 'A made-up idea.\n\n- One part\n- Another part',
+  theIdea: 'A made-up idea.\n\nWith a second paragraph.',
   example: { scene: 'A made-up scene.' },
   smallestExperiment: { first: 'Try a made-up thing.' },
   value: {
@@ -110,9 +110,27 @@ describe('the form’s fields', () => {
     }
 
     expect(experiment.data.validate(placed).error).toBeUndefined()
-    expect(data.theIdea[1]).toEqual(expect.objectContaining({ type: 'list' }))
+    expect(data.theIdea[1]).toEqual(
+      expect.objectContaining({ type: 'paragraph' })
+    )
     expect(data.evidence.quotes).toEqual([])
     expect(data.connectedIdeas.inPack).toEqual([])
+  })
+
+  test('the made-up plain card is what the form makes of a new card, once placed', () => {
+    const plain = madeUpCards.find(({ key }) => key === 'made-up-plain')
+    const { fields, kept, keptParts } = fieldsFromItem(plain.data)
+    const { id, area, role, example, ...rest } = kept
+
+    expect(keptParts).toEqual([])
+    expect({
+      ...rest,
+      example: { ...example, illustration: undefined }
+    }).toEqual({
+      ...newCardKept(),
+      example: { illustration: undefined }
+    })
+    expect(checkFields(fields, kept, { sending: true })).toEqual([])
   })
 
   test('leaves blank fields out of the item', () => {
@@ -171,6 +189,20 @@ describe('#checkFields', () => {
       { path: 'title', text: 'Title must be 80 characters or fewer' },
       { path: 'problem', text: 'Web page code (HTML) cannot be used here' },
       { path: 'value.points', text: 'Points of value can have up to 10' }
+    ])
+  })
+
+  test('the problem, idea and hypothesis take paragraphs only, as print shows them', () => {
+    const fields = {
+      ...newFields(),
+      theIdea: 'A made-up idea.\n\n- One part\n- Another part'
+    }
+
+    expect(checkFields(fields, newCardKept())).toEqual([
+      {
+        path: 'theIdea',
+        text: 'The idea can hold only paragraphs, as the printed pack shows it that way. Remove any heading, list, quote or marker'
+      }
     ])
   })
 
