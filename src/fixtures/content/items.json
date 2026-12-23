@@ -4331,7 +4331,159 @@
       "kind": "page",
       "key": "diagram-delivery-passport",
       "data": {
-        "text": {}
+        "text": {
+          "carouselAriaLabel": "Made-up carousel aria label",
+          "carouselRoleDescription": "Made-up carousel role description",
+          "eyebrow": "Made-up eyebrow",
+          "disclaimer": "Made-up disclaimer",
+          "slideRoleDescription": "Made-up slide role description",
+          "slideAriaLabel": "Made-up {{slideNumber}} of {{slideCount}}: {{slideTitle}}",
+          "slideTitles": [
+            "Made-up slide titles 1",
+            "Made-up slide titles 2",
+            "Made-up slide titles 3",
+            "Made-up slide titles 4",
+            "Made-up slide titles 5",
+            "Made-up slide titles 6",
+            "Made-up slide titles 7"
+          ],
+          "slideLeads": [
+            "Made-up slide leads 1",
+            "Made-up slide leads 2",
+            "Made-up slide leads 3",
+            "Made-up slide leads 4",
+            "Made-up slide leads 5",
+            "Made-up slide leads 6",
+            "Made-up slide leads 7"
+          ],
+          "slideNotes": [
+            "Made-up slide notes 1",
+            "Made-up slide notes 2",
+            "Made-up slide notes 3",
+            "Made-up slide notes 4",
+            "Made-up slide notes 5",
+            "Made-up slide notes 6",
+            "Made-up slide notes 7"
+          ],
+          "previousLabel": "Made-up previous label",
+          "nextLabel": "Made-up next label",
+          "dotLabel": "Made-up screen {{slideNumber}}: {{slideTitle}}",
+          "status": "Made-up screen {{slideNumber}} of {{slideCount}}",
+          "screenLogotypeLines": [
+            "Made-up screen logotype lines 1",
+            "Made-up screen logotype lines 2",
+            "Made-up screen logotype lines 3"
+          ],
+          "screenServiceName": "Made-up screen service name",
+          "screenNavItems": [
+            "Made-up screen nav items 1",
+            "Made-up screen nav items 2",
+            "Made-up screen nav items 3"
+          ],
+          "routeStageNames": [
+            "Made-up route stage names 1",
+            "Made-up route stage names 2",
+            "Made-up route stage names 3",
+            "Made-up route stage names 4",
+            "Made-up route stage names 5",
+            "Made-up route stage names 6",
+            "Made-up route stage names 7",
+            "Made-up route stage names 8"
+          ],
+          "routeStageStatuses": [
+            "Made-up route stage statuses 1",
+            "Made-up route stage statuses 2",
+            "Made-up route stage statuses 3",
+            "Made-up route stage statuses 4",
+            "Made-up route stage statuses 5",
+            "Made-up route stage statuses 6",
+            "Made-up route stage statuses 7",
+            "Made-up route stage statuses 8"
+          ],
+          "serviceCaption": "Made-up service caption",
+          "backToPassportLink": "Made-up back to passport link",
+          "describeCaption": "Made-up describe caption",
+          "describeHeading": "Made-up describe heading",
+          "describeLabels": [
+            "Made-up describe labels 1",
+            "Made-up describe labels 2",
+            "Made-up describe labels 3"
+          ],
+          "describeValues": [
+            "Made-up describe values 1",
+            "Made-up describe values 2",
+            "Made-up describe values 3"
+          ],
+          "describeButton": "Made-up describe button",
+          "checkBackLink": "Made-up check back link",
+          "checkHeading": "Made-up check heading",
+          "checkKeys": [
+            "Made-up check keys 1",
+            "Made-up check keys 2",
+            "Made-up check keys 3",
+            "Made-up check keys 4",
+            "Made-up check keys 5"
+          ],
+          "checkValues": [
+            "Made-up check values 1",
+            "Made-up check values 2",
+            "Made-up check values 3",
+            "Made-up check values 4",
+            "Made-up check values 5"
+          ],
+          "checkSuggestedNote": "Made-up check suggested note",
+          "checkChangeLink": "Made-up check change link",
+          "checkButton": "Made-up check button",
+          "routeHeading": "Made-up route heading",
+          "routeHint": "Made-up route hint",
+          "routeWarning": "Made-up route warning",
+          "routeDoneTag": "Made-up route done tag",
+          "routeButton": "Made-up route button",
+          "passportHeading": "Made-up passport heading",
+          "passportInset": "Made-up passport inset",
+          "passportPlatformNote": "Made-up passport platform note",
+          "askCaption": "Made-up ask caption",
+          "askHeading": "Made-up ask heading",
+          "askSubheading": "Made-up ask subheading",
+          "askQuestion": "Made-up ask question",
+          "askAnswerIntro": "Made-up ask answer intro",
+          "askAnswerItems": [
+            "Made-up ask answer items 1",
+            "Made-up ask answer items 2",
+            "Made-up ask answer items 3"
+          ],
+          "askAnswerSource": "Made-up ask answer source",
+          "askInputPlaceholder": "Made-up ask input placeholder",
+          "askButton": "Made-up ask button",
+          "bookCaption": "Made-up book caption",
+          "bookHeading": "Made-up book heading",
+          "bookSummaryKeys": [
+            "Made-up book summary keys 1",
+            "Made-up book summary keys 2"
+          ],
+          "bookStatus": "Made-up book status",
+          "bookOwner": "Made-up book owner",
+          "bookSubheading": "Made-up book subheading",
+          "bookChecks": [
+            "Made-up book checks 1",
+            "Made-up book checks 2",
+            "Made-up book checks 3",
+            "Made-up book checks 4",
+            "Made-up book checks 5"
+          ],
+          "bookCheckResults": [
+            "Made-up book check results 1",
+            "Made-up book check results 2",
+            "Made-up book check results 3",
+            "Made-up book check results 4",
+            "Made-up book check results 5"
+          ],
+          "bookButton": "Made-up book button",
+          "readyPanelTitle": "Made-up ready panel title",
+          "readyPanelDetail": "Made-up ready panel detail",
+          "readyStatusTag": "Made-up ready status tag",
+          "readyButton": "Made-up ready button"
+        }
       }
     },
     {
