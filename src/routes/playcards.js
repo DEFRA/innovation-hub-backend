@@ -20,6 +20,7 @@ import {
   previewView,
   saveFields,
   sendPlaycard,
+  setHidden,
   startChange,
   startPlaycard,
   statuses
@@ -28,6 +29,7 @@ import { requireRole, roles } from '#/plugins/user-token.js'
 
 const writers = requireRole(roles.author, roles.editor)
 const editors = requireRole(roles.editor)
+const editorsAndAdmins = requireRole(roles.editor, roles.admin)
 const params = Joi.object({ id: Joi.string().guid().required() })
 const revision = Joi.number().integer().min(1).required()
 
@@ -327,5 +329,26 @@ export const playcards = [
           publishing(request)
         )
       )
-  }
+  },
+  ...[
+    ['hide', true],
+    ['show', false]
+  ].map(([action, hidden]) => ({
+    method: 'POST',
+    path: `/playcards/{id}/${action}`,
+    options: {
+      pre: [editorsAndAdmins],
+      validate: { params, payload: Joi.object({ revision }) }
+    },
+    handler: (request) =>
+      refusing(() =>
+        setHidden(
+          request.db,
+          request.pre.user,
+          request.params.id,
+          { ...request.payload, hidden },
+          publishing(request)
+        )
+      )
+  }))
 ]

@@ -189,6 +189,52 @@ describe('composing the cards into a version', () => {
     expect(leftOut).toEqual([])
   })
 
+  test('a hidden card leaves its themes entry; shown again, it comes back at its place in its own words', () => {
+    const hiding = carried.map((card) =>
+      card.number === 12 ? { ...card, hidden: true } : card
+    )
+    const entries = (from) =>
+      areaOf('made-up-area', from).data.groups[0].entries.map(
+        ({ idea, title }) => [idea, title]
+      )
+
+    const { items: hidden } = composeCards(items, hiding)
+    const { items: shown } = composeCards(hidden, carried)
+
+    expect(entries(hidden).map(([idea]) => idea)).toEqual([1, 15, undefined])
+    expect(hidden.some((item) => item.data.id === 12)).toBe(false)
+    expect(entries(shown)[1]).toEqual([
+      12,
+      carried.find(({ number }) => number === 12).fields.title
+    ])
+    expect(shown.some((item) => item.data.id === 12)).toBe(true)
+  })
+
+  test('a hidden card leaves every lane, and comes back to those it chose when shown', () => {
+    const lane = (from, key) =>
+      from.find((item) => item.kind === 'inspirationLane' && item.key === key)
+        .data.ideas
+    const choosing = carried.map((card) =>
+      card.number === 13
+        ? {
+            ...card,
+            placement: { ...card.placement, people: ['made-up-wild'] }
+          }
+        : card
+    )
+    const hiding = choosing.map((card) =>
+      card.number === 13 || card.number === 6 ? { ...card, hidden: true } : card
+    )
+
+    const { items: hidden } = composeCards(items, hiding)
+    const { items: shown } = composeCards(hidden, choosing)
+
+    expect(lane(hidden, 'made-up-wild')).toEqual([])
+    // A card whose people were never chosen is left where it is
+    expect(lane(hidden, 'made-up-hub')).toEqual([6])
+    expect(lane(shown, 'made-up-wild')).toEqual([13])
+  })
+
   test('refuses a card placed in an area the version lacks', () => {
     expect(() =>
       composeCards(items, [newCard({ area: 'no-such-area', role: 'basic' })])
