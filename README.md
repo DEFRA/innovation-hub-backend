@@ -20,6 +20,8 @@ Core delivery platform Node.js Backend Template.
   - [Formatting](#formatting)
     - [Windows prettier issue](#windows-prettier-issue)
 - [API endpoints](#api-endpoints)
+  - [Reading a page's content](#reading-a-pages-content)
+  - [The content model](#the-content-model)
 - [Development helpers](#development-helpers)
   - [MongoDB Locks](#mongodb-locks)
   - [Proxy](#proxy)
@@ -269,6 +271,56 @@ git config --global core.autocrlf false
 | `POST: /people/sign-ins`                  | Service token, user token and role    | Records a person's sign-in to a service                                        |
 | `POST: /sessions/revocations`             | Service token, user token, admin role | Ends a person's sessions in every service, and audits it                       |
 | `GET: /sessions/revocations/{oid}`        | Service token                         | When a person's sessions were last ended, or 404                               |
+
+### Reading a page's content
+
+The frontend reads each page in one call, `GET /content/view`, so every part of the page comes
+from the same content version. The query can hold:
+
+- `path`: the page's address, such as `/experiment/some-key`. The home page is `/`.
+- `item`: an item the page names, as `kind/key`. Repeat it for each item, up to 20.
+- `kind`: a kind the page lists whole. Repeat it for each kind, up to 20.
+
+It needs at least one of them, and answers:
+
+```json
+{
+  "version": { "id": "…", "contentDate": "2026-01-01T00:00:00.000Z" },
+  "page": { "kind": "…", "key": "…", "data": {}, "media": {} },
+  "items": { "kind/key": { "…": "…" } },
+  "kinds": { "kind": [{ "…": "…" }] }
+}
+```
+
+- `page` is there only when `path` was asked for. Every item comes with its `media` map, so a
+  page needs no call per file, and each kind's items are in their order.
+- `version.contentDate` is the date of the content itself, from its package (or, for a version
+  imported before versions kept it, when it was imported). Pages use it for dates in their copy,
+  such as the current year, so a page does not change with the clock.
+- An old address of today's site answers `{ "version": …, "redirectTo": "/new-address" }`
+  instead.
+- An address that is neither current nor old answers 404, and so does a request when no version
+  is active.
+
+### The content model
+
+Each kind of item has its schema in [src/content/kinds/](./src/content/kinds/). The import and
+the seed check every item against it before loading, and refuse the whole package if any item
+fails.
+
+Pages are items of kind `page`, whose `data` holds their copy as `text`, `prose` and `media`.
+[page-shapes.js](./src/content/kinds/page-shapes.js) lists, for each page key, the names its copy
+must hold: the contract between the frontend's templates and the content. A page item must have
+every name its page lists, and may have more; a page key not listed there is refused. When a
+template comes to need a new piece of copy, add its name here and to the made-up fixture, so a
+package without it is refused at import rather than failing in front of a reader.
+
+Some fields an experiment can hold for the pages:
+
+- `printHeadings`: headings that the printed pack uses in place of the page's, for some sections.
+- `smallestExperiment.steps`: the smallest experiment as phases. Its `condition`, what to do once
+  the phases are done, is a list of paragraphs: the page runs them together; the printed pack
+  keeps them apart.
 
 ## Development helpers
 
