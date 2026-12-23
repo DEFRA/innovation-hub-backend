@@ -105,6 +105,24 @@ pageShapes['area-page'].text.push(
   'footerStartLabel',
   'footerStartLink'
 )
+// An experiment's card, on the sequencing and hub areas
+pageShapes['area-page'].text.push('openExperimentText', 'sharedCardHome')
+// The sequencing area's tiers and connectors, worded for one card or more in the last tier
+pageShapes['area-page'].text.push(
+  'sequenceFirstTier',
+  'sequenceFirstConnector',
+  'sequenceSecondTier',
+  'sequenceSecondConnectorOne',
+  'sequenceSecondConnectorMany',
+  'sequenceThirdTierOne',
+  'sequenceThirdTierMany'
+)
+// The hub area's labels
+pageShapes['area-page'].text.push(
+  'hubCoreLabel',
+  'hubConnectorLabel',
+  'hubFlavoursLabel'
+)
 
 // Labels today's CSS wrote with content:, now from the copy (research R6)
 pageShapes.styleguide.text.push('dreamBigCardLabel')
