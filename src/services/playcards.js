@@ -546,6 +546,64 @@ export async function listPlaces(db) {
 }
 
 /**
+ * The pack's other views a card can be added to (research R12), for the editor's place page: the
+ * inspiration lanes, each with the people it names, and the ideas a card can connect to, by
+ * number and title.
+ */
+export async function listViews(db) {
+  const items = await activeItems(db)
+  const named = (kind) =>
+    new Map(
+      items.filter((item) => item.kind === kind).map((item) => [item.key, item])
+    )
+  const areas = named('area')
+  const people = named('inspirationPerson')
+  return {
+    people: items
+      .filter(({ kind }) => kind === 'inspirationLane')
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+      .map((lane) => ({
+        key: lane.key,
+        name:
+          lane.data.title ?? areas.get(lane.data.area)?.data.name ?? lane.key,
+        people: lane.data.people
+          .map(({ person }) => people.get(person)?.data.name)
+          .filter(Boolean)
+      })),
+    ideas: items
+      .filter(({ kind }) => kind === 'experiment')
+      .map(({ data }) => ({ number: data.id, title: data.title }))
+      .sort((a, b) => a.number - b.number)
+  }
+}
+
+/** What is wrong with a card's choice of the other views, if anything. */
+function viewProblems({ people, connected }, items, card) {
+  const lanes = new Set(
+    items.filter(({ kind }) => kind === 'inspirationLane').map(({ key }) => key)
+  )
+  const ideas = new Set(
+    items
+      .filter(({ kind }) => kind === 'experiment')
+      .map(({ data }) => data.id)
+      .filter((number) => number !== card.number)
+  )
+  return [
+    ...(people?.some((key) => !lanes.has(key))
+      ? [{ field: 'people', message: 'Choose people from the pack’s list' }]
+      : []),
+    ...(connected?.some((number) => !ideas.has(number))
+      ? [
+          {
+            field: 'connected',
+            message: 'Choose connected ideas from the pack’s other cards'
+          }
+        ]
+      : [])
+  ]
+}
+
+/**
  * Places a sent card, or a published one, and chooses its drawing. The role follows from the
  * area's layout, or stays as it is for a card already there. Placing a published card publishes
  * it at once; a sent card's place is used when it is approved.
@@ -554,11 +612,16 @@ export async function placePlaycard(
   db,
   user,
   id,
-  { revision, area, group, position, illustration },
+  { revision, area, group, position, illustration, people, connected },
   { now = new Date(), logger, locker, mediaStore } = {}
 ) {
   const card = await findCard(db, user, id)
   const published = card.status === 'published'
+  // The other views stay as they were unless chosen again
+  const views = {
+    people: people ?? card.placement?.people,
+    connected: connected ?? card.placement?.connected
+  }
   if (!published) {
     mustBeSent(card, 'placed')
   }
@@ -581,10 +644,12 @@ export async function placePlaycard(
     area,
     ...(role && { role }),
     ...(group !== undefined && { group }),
-    ...(position !== undefined && { position })
+    ...(position !== undefined && { position }),
+    ...(views.people && { people: views.people }),
+    ...(views.connected && { connected: views.connected })
   }
 
-  const problems = []
+  const problems = viewProblems({ people, connected }, items, card)
   const where = placementProblem(placement, items, card)
   if (where) {
     problems.push({ field: 'area', message: where })

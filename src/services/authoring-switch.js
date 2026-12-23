@@ -55,8 +55,18 @@ export async function isAuthoringOn(db) {
  * Where an experiment item sits in its area, as a placement: in a themes area, its entry's group
  * and place there; elsewhere its order.
  */
-export function placementOf(item, area) {
-  const placement = { area: item.data.area, role: item.data.role }
+export function placementOf(item, area, lanes = []) {
+  const placement = {
+    area: item.data.area,
+    role: item.data.role,
+    // The pack's other views that name it (research R12), as they are
+    people: lanes
+      .filter((lane) => lane.data.ideas.includes(item.data.id))
+      .map((lane) => lane.key),
+    connected: (item.data.connectedIdeas?.inPack ?? [])
+      .map(({ idea }) => idea)
+      .filter((idea) => idea !== undefined)
+  }
   if (area?.data.template === 'themes') {
     for (const [group, { entries }] of area.data.groups.entries()) {
       const position = entries.findIndex(({ idea }) => idea === item.data.id)
@@ -71,7 +81,7 @@ export function placementOf(item, area) {
 }
 
 /** An experiment item as a published card with no author: only editors change it. */
-export function carriedInCard(item, area, now) {
+export function carriedInCard(item, area, now, lanes = []) {
   const { fields, kept, keptParts } = fieldsFromItem(item.data)
   return {
     _id: randomUUID(),
@@ -79,7 +89,7 @@ export function carriedInCard(item, area, now) {
     hidden: false,
     number: item.data.id,
     path: item.path,
-    placement: placementOf(item, area),
+    placement: placementOf(item, area, lanes),
     illustration: item.data.example.illustration,
     fields,
     kept,
@@ -121,14 +131,18 @@ export async function switchAuthoringOn(
 
     const items = await db
       .collection('contentItems')
-      .find({ versionId: active.id, kind: { $in: ['experiment', 'area'] } })
+      .find({
+        versionId: active.id,
+        kind: { $in: ['experiment', 'area', 'inspirationLane'] }
+      })
       .toArray()
     const areas = new Map(
       items.filter(({ kind }) => kind === 'area').map((a) => [a.key, a])
     )
+    const lanes = items.filter(({ kind }) => kind === 'inspirationLane')
 
     for (const item of items.filter(({ kind }) => kind === 'experiment')) {
-      const card = carriedInCard(item, areas.get(item.data.area), now)
+      const card = carriedInCard(item, areas.get(item.data.area), now, lanes)
       const { upsertedCount } = await cards(db).updateOne(
         { number: card.number },
         { $setOnInsert: card },
