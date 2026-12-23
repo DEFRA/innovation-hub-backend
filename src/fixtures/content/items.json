@@ -7131,6 +7131,16 @@
           "makeOrBreakHeading": "Made-up make-or-break question",
           "whyFirstLabel": "Made-up why first.",
           "stopIfLabel": "Made-up stop if",
+          "ordinalWords": [
+            "made-up one",
+            "made-up two",
+            "made-up three",
+            "made-up four",
+            "made-up five"
+          ],
+          "phaseLine": "Made-up phase {{ordinal}}: {{heading}}. {{body}}",
+          "missionLine": "Made-up mission {{ordinal}}: {{heading}}. {{body}}",
+          "partLine": "{{heading}}, made up. {{body}}",
           "stillToLearnHeading": "What the made-up idea still needs",
           "cautionHeading": "Made-up care",
           "connectionsHeading": "Made-up connections",
