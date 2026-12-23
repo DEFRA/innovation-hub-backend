@@ -10,6 +10,7 @@ import {
   cardEvents,
   deletePlaycard,
   getPlaycard,
+  findDrawing,
   listDrawings,
   listPlaces,
   listPlaycards,
@@ -194,6 +195,31 @@ export const playcards = [
     path: '/playcards/illustrations',
     options: { pre: [editors] },
     handler: (request) => refusing(() => listDrawings(request.db))
+  },
+  {
+    // One drawing, for the admin service to show an editor choosing among them
+    method: 'GET',
+    path: '/playcards/illustrations/{name}',
+    options: {
+      pre: [editors],
+      validate: {
+        params: Joi.object({
+          name: Joi.string()
+            .pattern(/^[0-9a-f]{64}\.svg$/)
+            .required()
+        })
+      }
+    },
+    async handler(request, h) {
+      const drawing = await refusing(() =>
+        findDrawing(request.db, request.params.name)
+      )
+      if (!drawing) {
+        throw Boom.notFound('No such drawing in the active version')
+      }
+      const body = await getMediaStore().readMediaFile(drawing.key)
+      return h.response(body).type('image/svg+xml')
+    }
   },
   {
     // Where each area takes a new card

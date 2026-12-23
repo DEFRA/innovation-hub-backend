@@ -171,6 +171,28 @@ describe('#createMediaStore', () => {
     })
   })
 
+  describe('readMediaFile', () => {
+    test('returns the media file as a stream', async () => {
+      const body = Readable.from(['<svg/>'])
+      const client = fakeClient(() => ({ Body: body }))
+      const store = createMediaStore({ client, bucket })
+
+      expect(await store.readMediaFile('media/abc.svg')).toBe(body)
+      expect(client.sent[0].input).toEqual({
+        Bucket: bucket,
+        Key: 'media/abc.svg'
+      })
+    })
+
+    test('refuses a key outside media/', async () => {
+      const store = createMediaStore({ client: fakeClient(), bucket })
+
+      await expect(
+        store.readMediaFile('imports/upload-1/file-1')
+      ).rejects.toThrow(/kept under media\//)
+    })
+  })
+
   describe('deleteKeys', () => {
     test('deletes keys in batches of 1000', async () => {
       const client = fakeClient()

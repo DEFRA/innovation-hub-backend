@@ -204,8 +204,16 @@ describe('where an area takes a new card', () => {
       template: 'themes',
       role: 'basic',
       groups: [
-        { name: expect.any(String), entries: 4 },
-        { name: expect.any(String), entries: 2 }
+        {
+          name: expect.any(String),
+          entries: [
+            { number: 1, title: 'A made-up curated experiment' },
+            { number: 12, title: 'A made-up basic' },
+            { number: 15, title: 'A made-up plain card' },
+            { title: 'An idea with no page yet' }
+          ]
+        },
+        { name: expect.any(String), entries: expect.any(Array) }
       ]
     })
   })
