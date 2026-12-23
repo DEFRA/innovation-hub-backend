@@ -123,7 +123,9 @@ pageShapes['area-page'].text.push(
   'hubConnectorLabel',
   'hubFlavoursLabel'
 )
-// The stages area's loop, its concept video, and the ways to answer a stage
+// The stages area's loop, its concept video, and the ways to answer a stage. The video itself, in
+// media as conceptVideo, conceptVideoPoster and conceptVideoCaptions, is optional: this public
+// repo holds no video, so the made-up package has none
 pageShapes['area-page'].text.push(
   'policyLoopHeading',
   'conceptVideoTitle',
@@ -135,11 +137,6 @@ pageShapes['area-page'].text.push(
   'nestedAlternativesLabel',
   'nestedAlternativeTitle',
   'nestedAlternativeLimit'
-)
-pageShapes['area-page'].media.push(
-  'conceptVideo',
-  'conceptVideoPoster',
-  'conceptVideoCaptions'
 )
 // The themes area's groups and entries, and the wild cards' stamp
 pageShapes['area-page'].text.push(

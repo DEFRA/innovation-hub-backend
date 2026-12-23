@@ -4065,11 +4065,6 @@
           "newIdeaLabel": "NEW",
           "comingSoonText": "Coming made-up soon",
           "wildCardStamp": "Made-up inspiration only"
-        },
-        "media": {
-          "conceptVideo": "media/video/made-up.mp4",
-          "conceptVideoPoster": "media/video/made-up-poster.jpg",
-          "conceptVideoCaptions": "media/video/made-up.vtt"
         }
       }
     },
