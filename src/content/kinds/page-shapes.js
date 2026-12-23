@@ -147,6 +147,112 @@ pageShapes['area-page'].text.push(
   'wildCardStamp'
 )
 
+// The experiment page (spec 003 T027)
+
+// The hero and the page's title
+pageShapes['experiment-page'].text.push(
+  'metaTitle',
+  'backLinkText',
+  'eyebrow',
+  'wildCardStamp',
+  'heroIllustrationTitle'
+)
+
+// The problem, the evidence and the idea
+pageShapes['experiment-page'].text.push(
+  'problemHeading',
+  'evidenceHeading',
+  'evidenceSummary',
+  'quotesHeading',
+  'evidenceGapLabel',
+  'ideaHeading',
+  'ideaNoteLabel',
+  'figureOpensInNewTab',
+  'passportCountLine',
+  'passportGroupCountOne',
+  'passportGroupCountMany'
+)
+
+// The potential benefits
+pageShapes['experiment-page'].text.push(
+  'benefitsHeading',
+  'whereLabel',
+  'whereTagFarming',
+  'whereTagWaste',
+  'whereTagTrade',
+  'whoLabel',
+  'whatLabel',
+  'whyLabel',
+  'statsContextNote',
+  'pointsHeading'
+)
+
+// The example, with its perspective and domain tabs and its videos
+pageShapes['experiment-page'].text.push(
+  'exampleHeading',
+  'exampleSceneLabel',
+  'perspectiveTabsLabel',
+  'domainTabsLabel',
+  'domainTabFarming',
+  'domainTabWaste',
+  'domainTabTrade',
+  'domainOutcomeLabel',
+  'openLinkedExperiment',
+  'exampleIllustrationTitle',
+  'silentVideoLabel',
+  'videoPlayText',
+  'videoPauseText',
+  'videoPlayLabel',
+  'videoPauseLabel',
+  'videoCaptionsTrackLabel'
+)
+
+// The smallest experiment, and its make-or-break question on the back of a flip card
+pageShapes['experiment-page'].text.push(
+  'smallestHeading',
+  'flipFrontLabel',
+  'flipBackLabel',
+  'flipHint',
+  'flipTurnOverText',
+  'flipTurnOverLabel',
+  'flipTurnBackText',
+  'flipTurnBackLabel',
+  'makeOrBreakLabel',
+  'whyFirstLabel',
+  'stopIfLabel'
+)
+
+// Connected ideas, the experiment's details, and how to test it
+pageShapes['experiment-page'].text.push(
+  'connectionsHeading',
+  'inPackHeading',
+  'defraWorkHeading',
+  'newIdeaLabel',
+  'comingSoonText',
+  'metadataLabel',
+  'runAloneLabel',
+  'standaloneText',
+  'notStandaloneText',
+  'priorityOutcomesLabel',
+  'exploreSummary',
+  'hypothesisHeading',
+  'howItCouldWorkHeading',
+  'aiOpportunityHeading',
+  'stillToLearnHeading',
+  'cautionHeading'
+)
+
+// The pager to the experiments either side
+pageShapes['experiment-page'].text.push(
+  'pagerPreviousLabel',
+  'pagerPreviousLink',
+  'pagerNextLabel',
+  'pagerNextLink',
+  'pagerReturnLabel',
+  'pagerReturnFirstLink',
+  'pagerReturnLastLink'
+)
+
 // Labels today's CSS wrote with content:, now from the copy (research R6)
 pageShapes.styleguide.text.push('dreamBigCardLabel')
 
