@@ -436,6 +436,7 @@ describe('#kinds', () => {
           unframed: true
         },
         headings: { evidence: 'Made-up findings', caution: 'Made-up care' },
+        printHeadings: { why: 'Made-up start', smallest: 'Made-up tests' },
         ideaCards: {
           style: 'phases',
           title: 'Made-up phases',
@@ -613,6 +614,7 @@ describe('#kinds', () => {
           ...example
         },
         headings,
+        printHeadings,
         ideaCards,
         smallestExperiment: { detail, ...smallestExperiment },
         value: { where, points, ...value },

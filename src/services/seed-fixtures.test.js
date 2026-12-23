@@ -64,7 +64,7 @@ describe('#seedFixtures', () => {
     expect(active).toMatchObject({
       source: 'fixture',
       status: 'complete',
-      counts: { page: 29, oldAddress: 1, media: 3 }
+      counts: { page: 30, oldAddress: 1, media: 3 }
     })
     expect(await db.collection('contentState').findOne()).toMatchObject({
       versionId: active.id,
@@ -114,7 +114,7 @@ describe('#seedFixtures', () => {
     ).toBeNull()
     expect(await findActiveContentVersion(db)).toMatchObject({
       source: 'fixture',
-      counts: { page: 29, oldAddress: 1, media: 3 }
+      counts: { page: 30, oldAddress: 1, media: 3 }
     })
   })
 

@@ -997,6 +997,70 @@ pageShapes['styleguide'].prose.push(
   'motionNote'
 )
 
+// /publication: the printable pack. The toolbar, the cover and the introduction (with the pack's
+// landing), each area's opener, each experiment's two sheets, and the back cover. An experiment's
+// own print headings replace the headings here.
+pageShapes.publication.text.push(
+  'metaTitle',
+  'metaDescription',
+  'toolbarLabel',
+  'backToPackLink',
+  'scopeLabel',
+  'scopeHeading',
+  'scopeWholePack',
+  'scopeAreaButton',
+  'pageCount',
+  'printButton',
+  'monthNames',
+  'coverEyebrow',
+  'coverNote',
+  'introEyebrow',
+  'introHeading',
+  'areaContinuedEyebrow',
+  'newIdeaNumber',
+  'comingSoonText',
+  'experimentEyebrow',
+  'experimentContinuedEyebrow',
+  'wildCardStamp',
+  'illustrationTitle',
+  'runAloneLabel',
+  'standaloneText',
+  'notStandaloneText',
+  'priorityOutcomesLabel',
+  'ideaHeading',
+  'hypothesisHeading',
+  'problemHeading',
+  'evidenceHeading',
+  'evidenceGapLabel',
+  'benefitsHeading',
+  'whereLabel',
+  'whoLabel',
+  'whatLabel',
+  'whyLabel',
+  'statsContextNote',
+  'howItCouldWorkHeading',
+  'aiOpportunityHeading',
+  'exampleHeading',
+  'exampleDomainFarming',
+  'exampleDomainWaste',
+  'exampleDomainTrade',
+  'exampleOutcomeLabel',
+  'smallestHeading',
+  'makeOrBreakHeading',
+  'whyFirstLabel',
+  'stopIfLabel',
+  'stillToLearnHeading',
+  'cautionHeading',
+  'connectionsHeading',
+  'connectionNewLabel',
+  'whereItFitsHeading',
+  'whereItFitsStandalone',
+  'whereItFitsNotStandalone',
+  'backCoverEyebrow',
+  'backCoverHeading',
+  'backCoverBody'
+)
+
 /** What a page item lacks of its page's shape, as problems for validateItem. */
 export function shapeProblems({ key, data }, shapes = pageShapes) {
   const shape = shapes[key]
