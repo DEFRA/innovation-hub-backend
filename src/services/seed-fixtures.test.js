@@ -64,7 +64,7 @@ describe('#seedFixtures', () => {
     expect(active).toMatchObject({
       source: 'fixture',
       status: 'complete',
-      counts: { page: 16, oldAddress: 1, media: 3 }
+      counts: { page: 16, oldAddress: 1, media: 6 }
     })
     expect(await db.collection('contentState').findOne()).toMatchObject({
       versionId: active.id,
@@ -75,7 +75,7 @@ describe('#seedFixtures', () => {
     expect(Object.keys(about.media)).toEqual([
       'media/images/placeholder-hero.svg'
     ])
-    expect(mediaStore.stored.size).toBe(3)
+    expect(mediaStore.stored.size).toBe(6)
   })
 
   test('adds nothing the second time', async () => {
@@ -113,7 +113,7 @@ describe('#seedFixtures', () => {
     ).toBeNull()
     expect(await findActiveContentVersion(db)).toMatchObject({
       source: 'fixture',
-      counts: { page: 16, oldAddress: 1, media: 3 }
+      counts: { page: 16, oldAddress: 1, media: 6 }
     })
   })
 

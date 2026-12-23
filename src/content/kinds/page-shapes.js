@@ -123,6 +123,32 @@ pageShapes['area-page'].text.push(
   'hubConnectorLabel',
   'hubFlavoursLabel'
 )
+// The stages area's loop, its concept video, and the ways to answer a stage
+pageShapes['area-page'].text.push(
+  'policyLoopHeading',
+  'conceptVideoTitle',
+  'conceptVideoLabel',
+  'conceptVideoCaption',
+  'conceptVideoLinkText',
+  'conceptVideoBackText',
+  'conceptVideoCaptionsTrackLabel',
+  'nestedAlternativesLabel',
+  'nestedAlternativeTitle',
+  'nestedAlternativeLimit'
+)
+pageShapes['area-page'].media.push(
+  'conceptVideo',
+  'conceptVideoPoster',
+  'conceptVideoCaptions'
+)
+// The themes area's groups and entries, and the wild cards' stamp
+pageShapes['area-page'].text.push(
+  'themeGroupsLabel',
+  'themeGroupCount',
+  'newIdeaLabel',
+  'comingSoonText',
+  'wildCardStamp'
+)
 
 // Labels today's CSS wrote with content:, now from the copy (research R6)
 pageShapes.styleguide.text.push('dreamBigCardLabel')
