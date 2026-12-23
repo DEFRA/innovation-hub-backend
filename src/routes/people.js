@@ -41,7 +41,8 @@ export const people = [
     method: 'POST',
     path: '/people/sign-ins',
     options: {
-      pre: [requireRole(roles.reader, roles.admin)],
+      // Anyone the Hub or the admin service lets in: authors and editors may hold no other role
+      pre: [requireRole(roles.reader, roles.admin, roles.author, roles.editor)],
       validate: {
         payload: Joi.object({
           service: Joi.string()

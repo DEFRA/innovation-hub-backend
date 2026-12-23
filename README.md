@@ -98,11 +98,14 @@ Nothing else may be listening on these ports.
 The stub's sign-in page asks for a user name. Its issuer is `http://localhost:8180/entra`, and its
 users are set in [compose/oidc/config.json](./compose/oidc/config.json):
 
-| User name      | Roles                                   | Can reach                          |
-| :------------- | :-------------------------------------- | :--------------------------------- |
-| `reader`       | `Innovation.Reader`                     | The frontend                       |
-| `admin`        | `Innovation.Reader`, `Innovation.Admin` | The frontend and the admin service |
-| any other name | none                                    | Only the access-refused page       |
+| User name      | Roles                                    | Can reach                                                               |
+| :------------- | :--------------------------------------- | :---------------------------------------------------------------------- |
+| `reader`       | `Innovation.Reader`                      | The frontend                                                            |
+| `admin`        | `Innovation.Reader`, `Innovation.Admin`  | The frontend and the admin service                                      |
+| `author`       | `Innovation.Reader`, `Innovation.Author` | The frontend, and writing playcards in the admin service                |
+| `author2`      | `Innovation.Reader`, `Innovation.Author` | The same, as a second author, to check authors see only their own cards |
+| `editor`       | `Innovation.Reader`, `Innovation.Editor` | The frontend, and reviewing playcards in the admin service              |
+| any other name | none                                     | Only the access-refused page                                            |
 
 Each has a fixed made-up object ID and an `@example.com` email address. There are no passwords.
 

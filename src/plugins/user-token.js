@@ -5,7 +5,11 @@ export const userTokenStrategy = 'user-token'
 
 export const roles = {
   reader: 'Innovation.Reader',
-  admin: 'Innovation.Admin'
+  admin: 'Innovation.Admin',
+  // Writes playcards in the admin service, and changes their own
+  author: 'Innovation.Author',
+  // Reviews, places and publishes playcards
+  editor: 'Innovation.Editor'
 }
 
 /**

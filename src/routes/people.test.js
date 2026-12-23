@@ -87,6 +87,22 @@ describe('people routes', () => {
       expect(await person()).toMatchObject({ lastService: 'admin' })
     })
 
+    test.each([
+      ['an author', roles.author],
+      ['an editor', roles.editor]
+    ])(
+      'records %s signing in to the admin service with no other role',
+      async (_who, role) => {
+        const response = await signIn(
+          userTokenHeader(makeToken({ roles: [role] })),
+          { service: 'admin' }
+        )
+
+        expect(response.statusCode).toBe(204)
+        expect(await person()).toMatchObject({ lastService: 'admin' })
+      }
+    )
+
     test('uses preferred_username when the token has no email', async () => {
       await signIn(
         userTokenHeader(
