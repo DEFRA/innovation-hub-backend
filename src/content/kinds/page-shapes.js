@@ -90,6 +90,22 @@ pageShapes.home.text.push(
   'areaCardCountEntries'
 )
 
+// The parts every area page shares: the hero, the contents label and the footer
+pageShapes['area-page'].text.push(
+  'metaTitle',
+  'backLinkText',
+  'exportLinkText',
+  'contentsLabel',
+  'footerPreviousLabel',
+  'footerPreviousLink',
+  'footerAllAreasLabel',
+  'footerAllAreasLink',
+  'footerNextLabel',
+  'footerNextLink',
+  'footerStartLabel',
+  'footerStartLink'
+)
+
 // Labels today's CSS wrote with content:, now from the copy (research R6)
 pageShapes.styleguide.text.push('dreamBigCardLabel')
 
