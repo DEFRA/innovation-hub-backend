@@ -999,7 +999,8 @@ pageShapes['styleguide'].prose.push(
 
 // /publication: the printable pack. The toolbar, the cover and the introduction (with the pack's
 // landing), each area's opener, each experiment's two sheets, and the back cover. An experiment's
-// own print headings replace the headings here.
+// own print headings replace the headings here. Its idea's cards and its smallest experiment's
+// steps print as paragraphs, each card a line: a phase's or a mission's numbered by its ordinal word.
 pageShapes.publication.text.push(
   'metaTitle',
   'metaDescription',
@@ -1049,6 +1050,10 @@ pageShapes.publication.text.push(
   'makeOrBreakHeading',
   'whyFirstLabel',
   'stopIfLabel',
+  'ordinalWords',
+  'phaseLine',
+  'missionLine',
+  'partLine',
   'stillToLearnHeading',
   'cautionHeading',
   'connectionsHeading',
