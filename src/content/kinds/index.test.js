@@ -959,8 +959,7 @@ describe('#kinds', () => {
     const framed = {
       ...image,
       width: 400,
-      height: 300,
-      crop: { x: 0, y: -10, w: 400, h: 320 }
+      height: 300
     }
 
     // A made-up poster of each layout, with every optional part
@@ -1006,10 +1005,7 @@ describe('#kinds', () => {
         wishlist: [{ title: 'A made-up wish', detail: 'Made up.' }]
       },
       notes: {
-        portrait: {
-          ...framed,
-          crop: { ...framed.crop, imageTop: -5, imageHeight: 330 }
-        },
+        portrait: framed,
         blocks: [
           {
             paragraphs: [{ text: 'Made up.', strong: true }, { text: 'More.' }],

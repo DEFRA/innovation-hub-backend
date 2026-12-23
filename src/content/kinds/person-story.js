@@ -8,19 +8,14 @@ const image = {
   media: mediaPath.required(),
   alt: Joi.string().allow('').required()
 }
-const box = {
-  x: Joi.number().required(),
-  y: Joi.number().required(),
-  w: Joi.number().positive().required(),
-  h: Joi.number().positive().required()
-}
-// An image drawn in a box, with the image's own offset and size inside it
-const framedImage = Joi.object({
+// An image with its own size, for the page to reserve its space. Where the poster crops it, and
+// how, is the stylesheet's (tokens/_posters.scss in the frontend), as for every poster's layout.
+const sizedImage = {
   ...image,
   width: Joi.number().positive().required(),
-  height: Joi.number().positive().required(),
-  crop: Joi.object(box).required()
-})
+  height: Joi.number().positive().required()
+}
+const framedImage = Joi.object(sizedImage)
 const stats = Joi.array()
   .items(Joi.object({ figure: text.required(), detail: text }))
   .min(1)
@@ -89,16 +84,7 @@ const layouts = {
   },
   // A portrait and a quote, with blocks of notes around them
   notes: {
-    portrait: Joi.object({
-      ...image,
-      width: Joi.number().positive().required(),
-      height: Joi.number().positive().required(),
-      crop: Joi.object({
-        ...box,
-        imageTop: Joi.number().required(),
-        imageHeight: Joi.number().positive().required()
-      }).required()
-    }).required(),
+    portrait: Joi.object(sizedImage).required(),
     blocks: Joi.array()
       .items(
         Joi.object({
