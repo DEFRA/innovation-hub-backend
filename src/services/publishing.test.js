@@ -138,8 +138,14 @@ describe('the switch and publishing', () => {
       expect(cards.find(({ number }) => number === 7).placement).toEqual({
         area: 'made-up-hub',
         role: 'flavour',
-        position: 1
+        position: 1,
+        people: [],
+        connected: [1]
       })
+      // The lanes of the inspiration page that name it, as they are
+      expect(
+        cards.find(({ number }) => number === 13).placement.people
+      ).toEqual(['made-up-wild'])
       expect(
         await db
           .collection('playcardEvents')

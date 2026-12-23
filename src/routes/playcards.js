@@ -1,7 +1,7 @@
 import Boom from '@hapi/boom'
 import Joi from 'joi'
 
-import { mediaPath, token } from '#/content/kinds/fields.js'
+import { ideaNumber, mediaPath, token } from '#/content/kinds/fields.js'
 import { viewParts } from '#/routes/content.js'
 import { getMediaStore } from '#/common/helpers/media-store.js'
 import {
@@ -13,6 +13,7 @@ import {
   findDrawing,
   listDrawings,
   listPlaces,
+  listViews,
   listPlaycards,
   placePlaycard,
   returnPlaycard,
@@ -243,6 +244,13 @@ export const playcards = [
     }
   },
   {
+    // The pack's other views a card can be added to
+    method: 'GET',
+    path: '/playcards/views',
+    options: { pre: [editors] },
+    handler: (request) => refusing(() => listViews(request.db))
+  },
+  {
     // Where each area takes a new card
     method: 'GET',
     path: '/playcards/areas',
@@ -285,7 +293,9 @@ export const playcards = [
           area: token.required(),
           group: Joi.number().integer().min(0),
           position: Joi.number().integer().min(0),
-          illustration: mediaPath.required()
+          illustration: mediaPath.required(),
+          people: Joi.array().items(token).unique().max(50),
+          connected: Joi.array().items(ideaNumber).unique().max(50)
         })
       }
     },

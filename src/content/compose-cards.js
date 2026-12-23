@@ -33,9 +33,9 @@ const shownCards = (cards) =>
  * A published card as the experiment item it becomes: its kept parts with its published fields
  * over them, numbered, placed and drawn as the editor chose. Its order is set with its area's.
  */
-export function cardItem(card) {
+export function cardItem(card, titleOf = () => undefined) {
   const data = itemData(card.fields, card.kept)
-  const { area, role } = card.placement
+  const { area, role, connected } = card.placement
 
   return {
     kind: 'experiment',
@@ -46,9 +46,76 @@ export function cardItem(card) {
       id: card.number,
       area,
       role,
-      example: { ...data.example, illustration: card.illustration }
+      example: { ...data.example, illustration: card.illustration },
+      connectedIdeas: {
+        ...data.connectedIdeas,
+        inPack: connectedIn(data.connectedIdeas.inPack, connected, titleOf)
+      }
     }
   }
+}
+
+/**
+ * The ideas in the pack a card connects to (research R12): those the editor chose, by number. An
+ * entry already there keeps its own words and place; one no longer chosen goes; a new one comes
+ * last, with the other card's title. An entry with no number names an idea with no page, and
+ * stays. A card whose choice was never made keeps its entries as they are.
+ */
+function connectedIn(inPack, connected, titleOf) {
+  if (!connected) return inPack
+  const chosen = new Set(connected)
+  const kept = inPack.filter(
+    ({ idea }) => idea === undefined || chosen.has(idea)
+  )
+  const listed = new Set(kept.map(({ idea }) => idea))
+  const added = connected
+    .filter((idea) => !listed.has(idea) && titleOf(idea))
+    .map((idea) => ({ idea, title: titleOf(idea) }))
+  return [...kept, ...added]
+}
+
+/** A list of numbers with one in it or not: kept in place, taken out, or added last. */
+function withNumber(list, number, isIn) {
+  if (list.includes(number) === isIn) return list
+  return isIn ? [...list, number] : list.filter((each) => each !== number)
+}
+
+/**
+ * The inspiration lanes, each listing the cards whose people it names (research R12): a card is
+ * in the lanes its placement chooses, and in no other. A card whose choice was never made is left
+ * where it is.
+ */
+function withLanes(items, cards) {
+  const lanes = items.filter((item) => item.kind === 'inspirationLane')
+  const keys = new Set(lanes.map((lane) => lane.key))
+  const choosing = cards.filter((card) => card.placement.people)
+  for (const card of choosing) {
+    const unknown = card.placement.people.find((key) => !keys.has(key))
+    if (unknown) {
+      throw new CardPlacementError(
+        `Card ${card.number} names people the version lacks: ${unknown}`
+      )
+    }
+  }
+  return new Map(
+    lanes.map((lane) => {
+      const ideas = choosing.reduce(
+        (list, card) =>
+          withNumber(
+            list,
+            card.number,
+            card.placement.people.includes(lane.key)
+          ),
+        lane.data.ideas
+      )
+      return [
+        lane.key,
+        ideas === lane.data.ideas
+          ? lane
+          : { ...lane, data: { ...lane.data, ideas } }
+      ]
+    })
+  )
 }
 
 /** Every entry in a themes area's groups, in the order the page shows them. */
@@ -146,17 +213,24 @@ export function composeCards(items, cards) {
     }
   }
 
+  const titles = new Map(shown.map((card) => [card.number, card.fields.title]))
   const cardItems = [...shown]
     .sort((a, b) => a.number - b.number)
-    .map((card) => ({ ...cardItem(card), order: orders.get(card.number) }))
+    .map((card) => ({
+      ...cardItem(card, (number) => titles.get(number)),
+      order: orders.get(card.number)
+    }))
+  const lanes = withLanes(items, shown)
 
   return {
     items: [
       ...items
         .filter((item) => !isExperiment(item))
-        .map((item) =>
-          item.kind === 'area' ? (composedAreas.get(item.key) ?? item) : item
-        ),
+        .map((item) => {
+          if (item.kind === 'area') return composedAreas.get(item.key) ?? item
+          if (item.kind === 'inspirationLane') return lanes.get(item.key)
+          return item
+        }),
       ...cardItems
     ],
     leftOut

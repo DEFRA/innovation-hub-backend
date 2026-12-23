@@ -12,6 +12,7 @@ import {
   findDrawing,
   listDrawings,
   listPlaces,
+  listViews,
   nextNumber,
   placePlaycard,
   returnPlaycard,
@@ -454,6 +455,85 @@ describe('reviewing cards', () => {
 
       expect(refused.statusCode).toBe(404)
       expect(started.change.status).toBe('draft')
+    })
+  })
+
+  describe('the pack’s other views', () => {
+    const activeItem = async (kind, key) => {
+      const active = await findActiveContentVersion(db)
+      return db
+        .collection('contentItems')
+        .findOne({ versionId: active.id, kind, key })
+    }
+
+    test('lists the inspiration lanes with their people, and the ideas a card can connect to', async () => {
+      const views = await listViews(db)
+
+      expect(views.people[0]).toEqual({
+        key: 'made-up-area',
+        name: expect.any(String),
+        people: [expect.any(String), expect.any(String)]
+      })
+      expect(views.ideas.map(({ number }) => number)).toEqual([
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
+      ])
+    })
+
+    test('a new card joins the lanes and connects to the ideas chosen, once approved', async () => {
+      await switchOn()
+      const placed = await place(await sentCard(), {
+        people: ['made-up-wild'],
+        connected: [12, 1]
+      })
+      expect(placed.placement).toMatchObject({
+        people: ['made-up-wild'],
+        connected: [12, 1]
+      })
+
+      const approved = await approve(placed)
+
+      expect(
+        (await activeItem('inspirationLane', 'made-up-wild')).data.ideas
+      ).toEqual([13, approved.number])
+      const item = await activeItem(
+        'experiment',
+        approved.path.split('/').pop()
+      )
+      expect(item.data.connectedIdeas.inPack).toEqual([
+        { idea: 12, title: 'A made-up made up basic' },
+        { idea: 1, title: 'A made-up curated experiment' }
+      ])
+    })
+
+    test('a published card placed again leaves the lanes not chosen, keeping its own words for ideas still connected', async () => {
+      await switchOn()
+      const card = await db.collection('playcards').findOne({ number: 13 })
+
+      await place(
+        { id: card._id, revision: card.revision },
+        { area: 'made-up-wild', people: [], connected: [1, 2] }
+      )
+
+      expect(
+        (await activeItem('inspirationLane', 'made-up-wild')).data.ideas
+      ).toEqual([])
+      const item = await activeItem('experiment', 'made-up-wild-card')
+      expect(item.data.connectedIdeas.inPack.map(({ idea }) => idea)).toEqual([
+        1, 2
+      ])
+    })
+
+    test('refuses people or ideas the pack does not have', async () => {
+      const sent = await sentCard()
+
+      const error = await refusal(() =>
+        place(sent, { people: ['no-such-lane'], connected: [998] })
+      )
+
+      expect(error.problems.map(({ field }) => field)).toEqual([
+        'people',
+        'connected'
+      ])
     })
   })
 
