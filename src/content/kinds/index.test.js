@@ -718,7 +718,7 @@ describe('#kinds', () => {
       const steps = {
         intro: ['Made up.'],
         cards: [{ heading: 'First', body: 'Made up.' }],
-        condition: 'Go on if it works.'
+        condition: ['Go on if it works.', 'Then decide.']
       }
       const { smallestExperiment } = experiment().data
       const { detail, ...first } = smallestExperiment
@@ -733,6 +733,18 @@ describe('#kinds', () => {
           )
         )
       ).toEqual(['data.smallestExperiment'])
+      expect(
+        fieldsOf(
+          validateItem(
+            experiment({
+              smallestExperiment: {
+                ...first,
+                steps: { ...steps, condition: 'Go on if it works.' }
+              }
+            })
+          )
+        )
+      ).toEqual(['data.smallestExperiment.steps.condition'])
     })
 
     test('refuses an unknown, repeated or empty list of where tags', () => {
