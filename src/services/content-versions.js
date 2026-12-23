@@ -21,7 +21,7 @@ const duplicateKey = 11000
 const namespaceNotFound = 26
 const indexNotFound = 27
 
-export const contentVersionSources = ['fixture', 'import']
+export const contentVersionSources = ['fixture', 'import', 'publish']
 export const contentLock = 'content-import'
 
 export class SwitchRefused extends Error {
@@ -84,6 +84,8 @@ export async function createContentVersion(
     now = new Date(),
     importId,
     importedBy,
+    publishedBy,
+    cardId,
     contentHash,
     snapshotCommit,
     deltaCommit,
@@ -98,6 +100,8 @@ export async function createContentVersion(
     Object.entries({
       importId,
       importedBy,
+      publishedBy,
+      cardId,
       contentHash,
       snapshotCommit,
       deltaCommit,
@@ -289,7 +293,8 @@ export async function findActiveContentVersion(db) {
 /**
  * The kept versions, newest first, with the active one marked. Only complete versions: one
  * being built or one that failed was never content anyone could see. A version made by an import
- * says who imported it, with their name from the people who have signed in.
+ * says who imported it, and one made by a publish who published it and which card, with their
+ * name from the people who have signed in.
  */
 export async function listContentVersions(db) {
   const [found, active] = await Promise.all([
@@ -298,7 +303,11 @@ export async function listContentVersions(db) {
   ])
 
   const oids = [
-    ...new Set(found.map(({ importedBy }) => importedBy).filter(Boolean))
+    ...new Set(
+      found
+        .flatMap(({ importedBy, publishedBy }) => [importedBy, publishedBy])
+        .filter(Boolean)
+    )
   ]
   const people =
     oids.length === 0
@@ -317,6 +326,13 @@ export async function listContentVersions(db) {
         oid: version.importedBy,
         name: nameOf.get(version.importedBy) ?? null
       }
+    }),
+    ...(version.publishedBy && {
+      publishedBy: {
+        oid: version.publishedBy,
+        name: nameOf.get(version.publishedBy) ?? null
+      },
+      cardId: version.cardId
     })
   }))
 }

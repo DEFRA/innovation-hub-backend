@@ -3,6 +3,7 @@ import path from 'node:path'
 
 import { fixturePackageFolder } from '#/services/seed-fixtures.js'
 import { fieldsFromItem, newCardKept } from './card-fields.js'
+import { validateItem } from './kinds/index.js'
 import {
   cardItem,
   composeCards,
@@ -63,12 +64,14 @@ const newCard = (placement, changes = {}) => ({
     connectedIdeas: { defraWork: ['Made-up work'] },
     meta: { standaloneNote: 'It stands alone.' },
     value: {
-      where: 'Made-up places',
-      who: 'Made-up people',
-      what: 'Made-up changes',
-      why: 'A made-up reason'
+      whereNote: 'Made-up places.',
+      who: 'Made-up people.',
+      what: 'Made-up things.',
+      howMuch: 'A made-up amount.',
+      stats: [{ figure: '42', label: 'made-up figures' }]
     },
-    evidence: { source: 'Made-up sources' }
+    explore: { hypothesis: 'A made-up hypothesis.' },
+    evidence: { who: 'Made-up people said so.' }
   },
   kept: newCardKept(),
   ...changes
@@ -147,6 +150,7 @@ describe('composing the cards into a version', () => {
       { type: 'paragraph', content: [{ text: 'A made-up problem.' }] }
     ])
     expect(item.data.exampleStyle).toBe('scene')
+    expect(validateItem(item)).toEqual([])
   })
 
   test.each([

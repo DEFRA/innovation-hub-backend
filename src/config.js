@@ -171,9 +171,9 @@ export const config = convict({
     }
   },
   contentVersionsKept: {
-    doc: 'How many complete content versions are kept after an import, besides the active one, so an admin can switch back to them',
+    doc: 'How many complete content versions are kept after an import or a publish, besides the active one, so an admin can switch back to them',
     format: 'nat',
-    default: 3,
+    default: 10,
     env: 'CONTENT_VERSIONS_KEPT'
   },
   seedFixtures: {

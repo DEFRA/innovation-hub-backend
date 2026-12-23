@@ -439,6 +439,31 @@ function checkOldAddresses(items, problems) {
   })
 }
 
+/**
+ * The checks an import runs on its items, for a version built from another one, such as a
+ * publish, whose media are already stored: every media path the items use must be one of
+ * `mediaPaths`. Returns `{ errorCount, errors }`.
+ */
+export function checkVersionItems(items, mediaPaths) {
+  const problems = problemList()
+
+  checkItems(items, problems)
+  items.forEach((item, index) => {
+    for (const path of mediaPathsIn(item.data)) {
+      if (!mediaPaths.has(path)) {
+        problems.add(
+          'MEDIA_MISSING',
+          whereIs(item, index),
+          `${path} is not in the content version`
+        )
+      }
+    }
+  })
+  checkOldAddresses(items, problems)
+
+  return problems.result()
+}
+
 /** Media paths used anywhere in an item's data. */
 export function mediaPathsIn(value) {
   if (typeof value === 'string') {
