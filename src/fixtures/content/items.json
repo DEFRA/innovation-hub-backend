@@ -6799,14 +6799,14 @@
             "Made-up leverage points  8"
           ],
           "leverageImpacts": [
-            "Made-up leverage impacts  1",
-            "Made-up leverage impacts  2",
-            "Made-up leverage impacts  3",
-            "Made-up leverage impacts  4",
-            "Made-up leverage impacts  5",
-            "Made-up leverage impacts  6",
-            "Made-up leverage impacts  7",
-            "Made-up leverage impacts  8"
+            "Transformational",
+            "Very high",
+            "High",
+            "Transformational",
+            "Very high",
+            "High",
+            "Transformational",
+            "Very high"
           ],
           "leverageWhys": [
             "Made-up leverage whys  1",
@@ -6995,7 +6995,7 @@
           "mapBranchCaption": "Made-up map branch caption",
           "mapAreaLabel": "Made-up map area label {{areaNumber}}",
           "mapWildCardLabel": "Made-up map wild card label",
-          "mapAreaLinkLabel": "Made-up map area link label {{areaName}}",
+          "mapAreaLinkLabel": "{{areaLabel}} {{areaName}}: made-up map area link",
           "mapPersonLinkLabel": "Made-up map person link label {{personName}} {{personRole}}",
           "legendLabel": "Made-up legend label",
           "legendInspired": "Made-up legend inspired",
@@ -7087,10 +7087,10 @@
           ],
           "coreColoursHeading": "Made-up core colours heading",
           "coreColourTokens": [
-            "Made-up core colour tokens  1",
-            "Made-up core colour tokens  2",
-            "Made-up core colour tokens  3",
-            "Made-up core colour tokens  4"
+            "--background",
+            "--foreground",
+            "--muted",
+            "--line"
           ],
           "coreColourValues": [
             "Made-up core colour values  1",
@@ -7106,16 +7106,16 @@
           ],
           "paletteHeading": "Made-up palette heading",
           "paletteTokens": [
-            "Made-up palette tokens  1",
-            "Made-up palette tokens  2",
-            "Made-up palette tokens  3",
-            "Made-up palette tokens  4",
-            "Made-up palette tokens  5",
-            "Made-up palette tokens  6",
-            "Made-up palette tokens  7",
-            "Made-up palette tokens  8",
-            "Made-up palette tokens  9",
-            "Made-up palette tokens  10"
+            "cream",
+            "offwhite",
+            "coral",
+            "orange",
+            "yellow",
+            "cyan",
+            "blue",
+            "green",
+            "pink",
+            "lavender"
           ],
           "paletteValues": [
             "Made-up palette values  1",
@@ -7161,12 +7161,12 @@
           ],
           "spacingHeading": "Made-up spacing heading",
           "spacingTokens": [
-            "Made-up spacing tokens  1",
-            "Made-up spacing tokens  2",
-            "Made-up spacing tokens  3",
-            "Made-up spacing tokens  4",
-            "Made-up spacing tokens  5",
-            "Made-up spacing tokens  6"
+            "--space-xs",
+            "--space-sm",
+            "--space-md",
+            "--space-lg",
+            "--space-xl",
+            "--space-2xl"
           ],
           "spacingValues": [
             "Made-up spacing values  1",
@@ -7177,12 +7177,12 @@
             "Made-up spacing values  6"
           ],
           "spacingLabels": [
-            "Made-up spacing labels  1",
-            "Made-up spacing labels  2",
-            "Made-up spacing labels  3",
-            "Made-up spacing labels  4",
-            "Made-up spacing labels  5",
-            "Made-up spacing labels  6"
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl"
           ],
           "spacingTooltip": "Made-up spacing tooltip {{token}} {{value}}",
           "radiusHeading": "Made-up radius heading",
@@ -7321,7 +7321,6 @@
           ],
           "dreamBigTag": "MADE-UP BIG",
           "cardKicker": "Made-up experiment {{number}}",
-          "cardLinkLabel": "Open made-up experiment {{number}}: {{title}}",
           "cardExploreText": "Made-up explore",
           "capabilityStripLabel": "Made-up capabilities: {{capabilities}}",
           "capabilityJoin": ", ",
