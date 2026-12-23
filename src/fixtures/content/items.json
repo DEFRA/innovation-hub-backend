@@ -3137,7 +3137,7 @@
           },
           {
             "type": "diagram",
-            "name": "made-up-diagram"
+            "name": "prevent-reconcile-shift"
           }
         ],
         "aiRole": "A made-up role.",
@@ -3285,7 +3285,7 @@
           },
           {
             "type": "diagram",
-            "name": "made-up-diagram"
+            "name": "prevent-reconcile-shift"
           }
         ],
         "aiRole": "A made-up role.",
@@ -3386,7 +3386,7 @@
           },
           {
             "type": "diagram",
-            "name": "made-up-diagram"
+            "name": "prevent-reconcile-shift"
           }
         ],
         "aiRole": "A made-up role.",
@@ -3534,7 +3534,7 @@
           },
           {
             "type": "diagram",
-            "name": "made-up-diagram"
+            "name": "prevent-reconcile-shift"
           }
         ],
         "aiRole": "A made-up role.",
@@ -3682,7 +3682,7 @@
           },
           {
             "type": "diagram",
-            "name": "made-up-diagram"
+            "name": "prevent-reconcile-shift"
           }
         ],
         "aiRole": "A made-up role.",
@@ -3783,7 +3783,7 @@
           },
           {
             "type": "diagram",
-            "name": "made-up-diagram"
+            "name": "prevent-reconcile-shift"
           }
         ],
         "aiRole": "A made-up role.",
@@ -4160,21 +4160,171 @@
       "kind": "page",
       "key": "diagram-evidence-stack",
       "data": {
-        "text": {}
+        "text": {
+          "eyebrow": "Made-up eyebrow",
+          "foundationAriaLabel": "Made-up foundation aria label",
+          "foundationTitle": "Made-up foundation title",
+          "foundationSources": [
+            "Made-up foundation sources 1",
+            "Made-up foundation sources 2",
+            "Made-up foundation sources 3",
+            "Made-up foundation sources 4"
+          ],
+          "graphAriaLabel": "Made-up graph aria label",
+          "graphTitle": "Made-up graph title",
+          "graphSubtitle": "Made-up graph subtitle",
+          "graphImageTitle": "Made-up graph image title",
+          "graphEntityLabels": [
+            "Made-up graph entity labels 1",
+            "Made-up graph entity labels 2",
+            "Made-up graph entity labels 3",
+            "Made-up graph entity labels 4",
+            "Made-up graph entity labels 5",
+            "Made-up graph entity labels 6",
+            "Made-up graph entity labels 7"
+          ],
+          "graphMeta": [
+            "Made-up graph meta 1",
+            "Made-up graph meta 2",
+            "Made-up graph meta 3",
+            "Made-up graph meta 4"
+          ],
+          "capabilityAriaLabel": "Made-up capability aria label",
+          "capabilityKicker": "Made-up capability kicker",
+          "capabilityTitle": "Made-up capability title",
+          "capabilityPrompt": "Made-up capability prompt",
+          "branchesAriaLabel": "Made-up branches aria label",
+          "branchQuestions": [
+            "Made-up branch questions 1",
+            "Made-up branch questions 2",
+            "Made-up branch questions 3"
+          ],
+          "branchAnswers": [
+            "Made-up branch answers 1",
+            "Made-up branch answers 2",
+            "Made-up branch answers 3"
+          ]
+        }
       }
     },
     {
       "kind": "page",
       "key": "diagram-inquiry-stack",
       "data": {
-        "text": {}
+        "text": {
+          "eyebrow": "Made-up eyebrow",
+          "foundationAriaLabel": "Made-up foundation aria label",
+          "foundationTitle": "Made-up foundation title",
+          "foundationSources": [
+            "Made-up foundation sources 1",
+            "Made-up foundation sources 2",
+            "Made-up foundation sources 3",
+            "Made-up foundation sources 4",
+            "Made-up foundation sources 5"
+          ],
+          "engineAriaLabel": "Made-up engine aria label",
+          "engineTitle": "Made-up engine title",
+          "engineDimensions": [
+            "Made-up engine dimensions 1",
+            "Made-up engine dimensions 2",
+            "Made-up engine dimensions 3",
+            "Made-up engine dimensions 4",
+            "Made-up engine dimensions 5",
+            "Made-up engine dimensions 6"
+          ],
+          "branchesAriaLabel": "Made-up branches aria label",
+          "branchQuestions": [
+            "Made-up branch questions 1",
+            "Made-up branch questions 2",
+            "Made-up branch questions 3",
+            "Made-up branch questions 4"
+          ],
+          "branchHorizons": [
+            "Made-up branch horizons 1",
+            "Made-up branch horizons 2",
+            "Made-up branch horizons 3",
+            "Made-up branch horizons 4"
+          ],
+          "branchAnswers": [
+            "Made-up branch answers 1",
+            "Made-up branch answers 2",
+            "Made-up branch answers 3",
+            "Made-up branch answers 4"
+          ]
+        }
       }
     },
     {
       "kind": "page",
       "key": "diagram-assembly-line",
       "data": {
-        "text": {}
+        "text": {
+          "stepKickers": [
+            "Made-up step kickers 1",
+            "Made-up step kickers 2",
+            "Made-up step kickers 3",
+            "Made-up step kickers 4"
+          ],
+          "stepTitles": [
+            "Made-up step titles 1",
+            "Made-up step titles 2",
+            "Made-up step titles 3",
+            "Made-up step titles 4"
+          ],
+          "passportSources": [
+            "Made-up passport sources 1",
+            "Made-up passport sources 2",
+            "Made-up passport sources 3",
+            "Made-up passport sources 4"
+          ],
+          "contextFileDetail": "Made-up context file detail",
+          "decideKicker": "Made-up decide kicker",
+          "branchQuestions": [
+            "Made-up branch questions 1",
+            "Made-up branch questions 2",
+            "Made-up branch questions 3"
+          ],
+          "apiEyebrow": "Made-up api eyebrow",
+          "apiStepAriaLabels": [
+            "Made-up api step aria labels 1",
+            "Made-up api step aria labels 2",
+            "Made-up api step aria labels 3",
+            "Made-up api step aria labels 4",
+            "Made-up api step aria labels 5"
+          ],
+          "apiChecks": [
+            "Made-up api checks 1",
+            "Made-up api checks 2"
+          ],
+          "apiOutputs": [
+            "Made-up api outputs 1",
+            "Made-up api outputs 2"
+          ],
+          "apiBranchAnswers": [
+            "Made-up api branch answers 1",
+            "Made-up api branch answers 2",
+            "Made-up api branch answers 3"
+          ],
+          "uiEyebrow": "Made-up ui eyebrow",
+          "uiStepAriaLabels": [
+            "Made-up ui step aria labels 1",
+            "Made-up ui step aria labels 2",
+            "Made-up ui step aria labels 3",
+            "Made-up ui step aria labels 4",
+            "Made-up ui step aria labels 5"
+          ],
+          "uiChecks": [
+            "Made-up ui checks 1"
+          ],
+          "uiOutputs": [
+            "Made-up ui outputs 1"
+          ],
+          "uiBranchAnswers": [
+            "Made-up ui branch answers 1",
+            "Made-up ui branch answers 2",
+            "Made-up ui branch answers 3"
+          ]
+        }
       }
     },
     {
@@ -4188,7 +4338,67 @@
       "kind": "page",
       "key": "diagram-prevent-reconcile",
       "data": {
-        "text": {}
+        "text": {
+          "caption": "Made-up caption",
+          "todayTitle": "Made-up today title",
+          "todaySteps": [
+            "Made-up today steps 1",
+            "Made-up today steps 2",
+            "Made-up today steps 3",
+            "Made-up today steps 4",
+            "Made-up today steps 5",
+            "Made-up today steps 6",
+            "Made-up today steps 7",
+            "Made-up today steps 8",
+            "Made-up today steps 9"
+          ],
+          "tomorrowTitle": "Made-up tomorrow title",
+          "tomorrowSteps": [
+            "Made-up tomorrow steps 1",
+            "Made-up tomorrow steps 2"
+          ],
+          "tomorrowQuote": "Made-up tomorrow quote",
+          "checkInformation": "Made-up check information"
+        },
+        "prose": {
+          "inconsistencyPanel": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "A made-up panel. Here are made-up things to examine."
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "A made-up signal"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "A strong made-up signal",
+                        "strong": true
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -4202,14 +4412,49 @@
       "kind": "page",
       "key": "diagram-prevent-reconcile-shift",
       "data": {
-        "text": {}
+        "text": {
+          "intro": "Made-up intro",
+          "join": "Made-up join",
+          "shiftFrom": [
+            "Made-up shift from 1",
+            "Made-up shift from 2"
+          ],
+          "shiftTo": [
+            "Made-up shift to 1",
+            "Made-up shift to 2"
+          ]
+        }
       }
     },
     {
       "kind": "page",
       "key": "diagram-know-before-you-build",
       "data": {
-        "text": {}
+        "text": {
+          "eyebrow": "Made-up eyebrow",
+          "imageTitle": "Made-up image title",
+          "imageDescription": "Made-up image description",
+          "sourceLabels": [
+            "Made-up source labels 1",
+            "Made-up source labels 2"
+          ],
+          "guideLabels": [
+            "Made-up guide labels 1",
+            "Made-up guide labels 2",
+            "Made-up guide labels 3",
+            "Made-up guide labels 4"
+          ],
+          "guideNotes": [
+            "Made-up guide notes 1",
+            "Made-up guide notes 2",
+            "Made-up guide notes 3",
+            "Made-up guide notes 4"
+          ],
+          "reachLabel": "Made-up reach label",
+          "reachNote": "Made-up reach note",
+          "audienceLabel": "Made-up audience label",
+          "caption": "Made-up caption"
+        }
       }
     },
     {
