@@ -71,8 +71,8 @@ describe('#seedFixtures', () => {
       switchedBy: 'seed'
     })
 
-    const home = await findActiveItem(db, 'page', 'home')
-    expect(Object.keys(home.media)).toEqual([
+    const about = await findActiveItem(db, 'page', 'about')
+    expect(Object.keys(about.media)).toEqual([
       'media/images/placeholder-hero.svg'
     ])
     expect(mediaStore.stored.size).toBe(3)

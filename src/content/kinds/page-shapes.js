@@ -60,6 +60,36 @@ pageShapes.layout.text.push(
 )
 pageShapes.layout.media.push('favicon')
 
+// The home page: the hero, the briefing, the two signposts and the area cards. Its title, standfirst
+// and briefing are the pack's landing.
+pageShapes.home.text.push(
+  'heroUpdatedText',
+  'heroJumpLinkText',
+  'briefingLabel',
+  'briefingHeading',
+  'storiesEyebrow',
+  'storiesHeadingStart',
+  'storiesHeadingMark',
+  'storiesHeadingEnd',
+  'storiesText',
+  'storiesActionText',
+  'storiesVoiceQuote',
+  'storiesMoreText',
+  'investmentEyebrow',
+  'investmentHeadingStart',
+  'investmentHeadingMark',
+  'investmentHeadingEnd',
+  'investmentText',
+  'investmentActionText',
+  'areaIndexEyebrow',
+  'areaIndexHeading',
+  'areaIndexIntro',
+  'areaCardCountCard',
+  'areaCardCountCards',
+  'areaCardCountEntry',
+  'areaCardCountEntries'
+)
+
 // Labels today's CSS wrote with content:, now from the copy (research R6)
 pageShapes.styleguide.text.push('dreamBigCardLabel')
 

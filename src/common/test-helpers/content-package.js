@@ -1,12 +1,19 @@
 import { createHash } from 'node:crypto'
 import yazl from 'yazl'
 
+import { pageShapes } from '#/content/kinds/page-shapes.js'
+
 /**
  * Builds made-up content packages for tests. Nothing here is real content.
  */
 
 export const madeUpSvg =
   '<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1"/></svg>'
+
+// Made-up copy for every name the home page's shape asks for
+const homeText = Object.fromEntries(
+  pageShapes.home.text.map((name) => [name, `Made-up ${name}`])
+)
 
 export function madeUpItems(heading = 'A made-up home page') {
   return [
@@ -15,7 +22,7 @@ export function madeUpItems(heading = 'A made-up home page') {
       key: 'home',
       path: '/',
       data: {
-        text: { heading },
+        text: { ...homeText, heading },
         media: { hero: 'media/images/hero.png', logo: 'media/images/logo.svg' }
       }
     },

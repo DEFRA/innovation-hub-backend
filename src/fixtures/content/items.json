@@ -2834,6 +2834,26 @@
       }
     },
     {
+      "kind": "inspirationPerson",
+      "key": "another-made-up-person",
+      "order": 1,
+      "data": {
+        "name": "Another made-up person",
+        "role": "Someone else made up",
+        "portrait": "media/images/placeholder-icon.svg"
+      }
+    },
+    {
+      "kind": "inspirationPerson",
+      "key": "a-third-made-up-person",
+      "order": 2,
+      "data": {
+        "name": "A third made-up person",
+        "role": "Someone else made up",
+        "portrait": "media/images/placeholder-icon.svg"
+      }
+    },
+    {
       "kind": "investment",
       "key": "investment",
       "data": {
@@ -3838,7 +3858,10 @@
               "closing": "Then see what else is made up."
             }
           ],
-          "note": "Nothing here is real."
+          "note": "Nothing here is real.",
+          "voices": [
+            "made-up-person"
+          ]
         }
       }
     },
@@ -3849,55 +3872,31 @@
       "order": 0,
       "data": {
         "text": {
-          "title": "A made-up hub",
-          "intro": "Made-up content for trying the service locally."
-        },
-        "prose": {
-          "body": [
-            {
-              "type": "heading",
-              "level": 2,
-              "content": [
-                {
-                  "text": "What this is"
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "text": "This page and everything on it is invented. Read "
-                },
-                {
-                  "link": "/about",
-                  "content": [
-                    {
-                      "text": "about the made-up hub"
-                    }
-                  ]
-                },
-                {
-                  "text": ", or see the "
-                },
-                {
-                  "link": "/workshop",
-                  "content": [
-                    {
-                      "text": "sample guide",
-                      "strong": true
-                    }
-                  ]
-                },
-                {
-                  "text": "."
-                }
-              ]
-            }
-          ]
-        },
-        "media": {
-          "hero": "media/images/placeholder-hero.svg"
+          "heroUpdatedText": "Made up on {{lastUpdatedDate}}",
+          "heroJumpLinkText": "See the made-up areas",
+          "briefingLabel": "Read this made-up part first",
+          "briefingHeading": "How to read the made-up pack",
+          "storiesEyebrow": "Where the made-up ideas came from",
+          "storiesHeadingStart": "The made-up ideas started with",
+          "storiesHeadingMark": "a made-up conversation",
+          "storiesHeadingEnd": ".",
+          "storiesText": "Made-up people asked made-up questions.",
+          "storiesActionText": "Meet the made-up people",
+          "storiesVoiceQuote": "“{{question}}”",
+          "storiesMoreText": "And more made-up people",
+          "investmentEyebrow": "How it was made up",
+          "investmentHeadingStart": "From {{ideaCount}} made-up ideas to",
+          "investmentHeadingMark": "a first made-up few",
+          "investmentHeadingEnd": ".",
+          "investmentText": "How the made-up ideas were scored.",
+          "investmentActionText": "See how it was made up",
+          "areaIndexEyebrow": "Pick a made-up area",
+          "areaIndexHeading": "Five made-up areas.",
+          "areaIndexIntro": "Each one is laid out a different way.",
+          "areaCardCountCard": "{{itemCount}} made-up card",
+          "areaCardCountCards": "{{itemCount}} made-up cards",
+          "areaCardCountEntry": "{{itemCount}} made-up entry",
+          "areaCardCountEntries": "{{itemCount}} made-up entries"
         }
       }
     },
@@ -3967,6 +3966,9 @@
               ]
             }
           ]
+        },
+        "media": {
+          "picture": "media/images/placeholder-hero.svg"
         }
       }
     },
