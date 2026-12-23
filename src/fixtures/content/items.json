@@ -2189,7 +2189,10 @@
                 "body": "Made-up step two."
               }
             ],
-            "condition": "Stop if the made-up steps fail."
+            "condition": [
+              "Stop if the made-up steps fail.",
+              "Then go on to the made-up next stage."
+            ]
           }
         },
         "value": {

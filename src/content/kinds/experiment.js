@@ -163,11 +163,12 @@ export const experiment = {
     smallestExperiment: Joi.object({
       first: text.required(),
       detail: blocks,
-      // The experiment as phases in order: what comes before them, and when to go on
+      // The experiment as phases in order: what comes before them, and when to go on, in
+      // paragraphs (the page runs them together; the printed pack keeps them apart)
       steps: Joi.object({
         intro: texts.min(1),
         cards: cards.required(),
-        condition: text
+        condition: texts.min(1)
       })
     })
       .oxor('detail', 'steps')
