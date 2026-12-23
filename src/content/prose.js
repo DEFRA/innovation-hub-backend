@@ -31,11 +31,16 @@ const markerPattern = /^\[\[([a-z]+)(?::\s*(.+?))?\]\]$/
  *
  * Videos and diagrams are placed by editors, so the form may keep them but not add or change
  * them: `keep` is the field's blocks as they were, and a video or diagram must be one of those.
+ * Prose the backend has already accepted, such as a card's saved fields, is `trusted`: its videos
+ * and diagrams were checked when it was saved.
  */
-export function markdownToBlocks(markdown, { keep = [] } = {}) {
+export function markdownToBlocks(
+  markdown,
+  { keep = [], trusted = false } = {}
+) {
   const problems = []
   const tokens = new Lexer({ gfm: false }).lex(markdown ?? '')
-  const blocks = toBlocks(tokens, problems, { top: true, keep })
+  const blocks = toBlocks(tokens, problems, { top: true, keep, trusted })
 
   if (problems.length === 0 && blocks.length > 0) {
     const { error } = blocksSchema.validate(blocks)
@@ -47,7 +52,11 @@ export function markdownToBlocks(markdown, { keep = [] } = {}) {
   return { blocks, problems: [...new Set(problems)] }
 }
 
-function toBlocks(tokens, problems, { top = false, keep = [] } = {}) {
+function toBlocks(
+  tokens,
+  problems,
+  { top = false, keep = [], trusted = false } = {}
+) {
   const blocks = []
   let flowNext = false
 
@@ -78,7 +87,7 @@ function toBlocks(tokens, problems, { top = false, keep = [] } = {}) {
       case 'text': {
         const marker = token.text.trim().match(markerPattern)
         if (marker && top) {
-          const block = markerBlock(marker, problems, keep)
+          const block = markerBlock(marker, problems, { keep, trusted })
           if (block === 'flow') {
             flowNext = true
             continue
@@ -134,7 +143,7 @@ function toBlocks(tokens, problems, { top = false, keep = [] } = {}) {
   return blocks
 }
 
-function markerBlock([line, name, argument], problems, keep) {
+function markerBlock([line, name, argument], problems, { keep, trusted }) {
   switch (name) {
     case 'break':
       if (argument) {
@@ -152,7 +161,7 @@ function markerBlock([line, name, argument], problems, keep) {
         name === 'video'
           ? videoBlock(argument ?? '')
           : { type: 'diagram', name: argument }
-      if (!keep.some((kept) => isDeepStrictEqual(kept, block))) {
+      if (!trusted && !keep.some((kept) => isDeepStrictEqual(kept, block))) {
         problems.push(
           `${line} cannot be added or changed here: an editor places videos and diagrams. Remove it, or put back the one that was there`
         )

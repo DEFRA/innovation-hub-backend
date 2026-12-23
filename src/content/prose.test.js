@@ -152,6 +152,15 @@ describe('#markdownToBlocks', () => {
       expect(blocks).toEqual([video, diagram])
     })
 
+    test('keeps any in prose the backend has already accepted', () => {
+      const { blocks, problems } = markdownToBlocks(videoLine, {
+        trusted: true
+      })
+
+      expect(problems).toEqual([])
+      expect(blocks).toEqual([video])
+    })
+
     test.each([
       ['a new video', '[[video: media/videos/other.mp4]]'],
       ['a changed video', '[[video: media/videos/made-up.mp4]]'],
