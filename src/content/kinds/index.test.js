@@ -438,7 +438,8 @@ describe('#kinds', () => {
           detail: prose('Made-up detail.')
         },
         value: {
-          where: 'Made up',
+          where: 'Made-up farming and trade',
+          whereTags: ['farming', 'trade'],
           whereNote: 'A made-up note.',
           who: 'Made-up people.',
           what: 'Made-up things.',
@@ -720,6 +721,21 @@ describe('#kinds', () => {
           )
         )
       ).toEqual(['data.smallestExperiment'])
+    })
+
+    test('refuses an unknown, repeated or empty list of where tags', () => {
+      const tagged = (whereTags) =>
+        experiment({ value: { ...experiment().data.value, whereTags } })
+
+      expect(fieldsOf(validateItem(tagged(['made-up'])))).toEqual([
+        'data.value.whereTags.0'
+      ])
+      expect(fieldsOf(validateItem(tagged(['trade', 'trade'])))).toEqual([
+        'data.value.whereTags.1'
+      ])
+      expect(fieldsOf(validateItem(tagged([])))).toEqual([
+        'data.value.whereTags'
+      ])
     })
 
     test('refuses idea cards of an unknown style, or with none', () => {

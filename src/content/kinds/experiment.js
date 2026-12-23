@@ -28,6 +28,9 @@ export const exampleStyles = [
   'scene'
 ]
 
+// The domains an experiment's benefits can be tagged with
+export const whereTags = ['farming', 'waste', 'trade']
+
 // A flow of steps drawn from text: a caption, a description for assistive technology, and each
 // step, with an optional line under each
 const flowDiagram = Joi.object({
@@ -162,6 +165,12 @@ export const experiment = {
       .required(),
     value: Joi.object({
       where: text,
+      // The domains `where` names, in its order, each shown as a tag; without them the page shows
+      // `where` as it is
+      whereTags: Joi.array()
+        .items(Joi.string().valid(...whereTags))
+        .min(1)
+        .unique(),
       whereNote: text.required(),
       who: text.required(),
       what: text.required(),
