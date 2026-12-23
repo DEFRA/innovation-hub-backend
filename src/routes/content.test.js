@@ -13,7 +13,10 @@ import {
   createContentVersion,
   prepareContentVersions
 } from '#/services/content-versions.js'
-import { madeUpItems } from '#/common/test-helpers/content-package.js'
+import {
+  madeUpItems,
+  madeUpPage
+} from '#/common/test-helpers/content-package.js'
 
 describe('GET /content/active', () => {
   let client
@@ -271,7 +274,7 @@ describe('reading the active version', () => {
       kind: 'page',
       key: 'about',
       path: '/about',
-      data: { text: { heading: 'About' } },
+      data: madeUpPage('about').data,
       media: {}
     }
     const oldAddress = {

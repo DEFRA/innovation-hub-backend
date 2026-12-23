@@ -2754,25 +2754,6 @@
       }
     },
     {
-      "kind": "inspirationLane",
-      "key": "made-up-area",
-      "order": 0,
-      "data": {
-        "area": "made-up-area",
-        "theme": "Made-up things",
-        "spark": "A made-up person asked a made-up question.",
-        "people": [
-          {
-            "person": "made-up-person",
-            "link": "inspired"
-          }
-        ],
-        "ideas": [
-          1
-        ]
-      }
-    },
-    {
       "kind": "inspirationPerson",
       "key": "made-up-person",
       "order": 0,
@@ -2818,9 +2799,48 @@
           {
             "id": "why",
             "number": "01",
-            "title": "Why invest in made-up ideas",
-            "short": "Why",
-            "takeaway": "Because they are made up."
+            "title": "Made-up chapter 1",
+            "short": "Made up 1",
+            "takeaway": "A made-up takeaway 1."
+          },
+          {
+            "id": "criteria",
+            "number": "02",
+            "title": "Made-up chapter 2",
+            "short": "Made up 2"
+          },
+          {
+            "id": "screening",
+            "number": "03",
+            "title": "Made-up chapter 3",
+            "short": "Made up 3",
+            "takeaway": "A made-up takeaway 3."
+          },
+          {
+            "id": "set-aside",
+            "number": "04",
+            "title": "Made-up chapter 4",
+            "short": "Made up 4"
+          },
+          {
+            "id": "scoring",
+            "number": "05",
+            "title": "Made-up chapter 5",
+            "short": "Made up 5",
+            "takeaway": "A made-up takeaway 5."
+          },
+          {
+            "id": "canvases",
+            "number": "06",
+            "title": "Made-up chapter 6",
+            "short": "Made up 6"
+          },
+          {
+            "id": "recommendations",
+            "number": "07",
+            "title": "Made-up chapter 7",
+            "short": "Made up 7",
+            "takeaway": "A made-up takeaway 7."
           }
         ],
         "whatIsAnIip": [
@@ -2836,42 +2856,159 @@
             "letter": "S",
             "name": "Made-up value",
             "axis": "Impact",
-            "question": "How made up is it?",
+            "question": "How made up is its value?",
             "scale": [
               {
                 "score": 3,
-                "text": "Entirely"
+                "text": "Very"
+              },
+              {
+                "score": 2,
+                "text": "Somewhat"
               },
               {
                 "score": 1,
                 "text": "Slightly"
               }
             ],
-            "lookFor": "Made-up signs."
+            "lookFor": "Made-up signs of value."
+          },
+          {
+            "key": "e",
+            "letter": "E",
+            "name": "Made-up evidence",
+            "axis": "Impact",
+            "question": "How made up is its evidence?",
+            "scale": [
+              {
+                "score": 3,
+                "text": "Very"
+              },
+              {
+                "score": 2,
+                "text": "Somewhat"
+              },
+              {
+                "score": 1,
+                "text": "Slightly"
+              }
+            ],
+            "lookFor": "Made-up signs of evidence."
+          },
+          {
+            "key": "r",
+            "letter": "R",
+            "name": "Made-up reach",
+            "axis": "Impact",
+            "question": "How made up is its reach?",
+            "scale": [
+              {
+                "score": 3,
+                "text": "Very"
+              },
+              {
+                "score": 2,
+                "text": "Somewhat"
+              },
+              {
+                "score": 1,
+                "text": "Slightly"
+              }
+            ],
+            "lookFor": "Made-up signs of reach."
+          },
+          {
+            "key": "d",
+            "letter": "D",
+            "name": "Made-up deliverability",
+            "axis": "Deliverability",
+            "question": "How made up is its deliverability?",
+            "scale": [
+              {
+                "score": 3,
+                "text": "Very"
+              },
+              {
+                "score": 2,
+                "text": "Somewhat"
+              },
+              {
+                "score": 1,
+                "text": "Slightly"
+              }
+            ],
+            "lookFor": "Made-up signs of deliverability."
           }
         ],
         "criteriaAgreement": "Agreed in a made-up meeting.",
         "screeningChecks": [
           {
-            "question": "Is it real?",
+            "question": "Made-up check 1?",
             "detail": "Made up.",
-            "setAsideIf": "Yes",
+            "setAsideIf": "Made-up answer 1",
+            "then": "Set it aside."
+          },
+          {
+            "question": "Made-up check 2?",
+            "detail": "Made up.",
+            "setAsideIf": "Made-up answer 2",
+            "then": "Set it aside."
+          },
+          {
+            "question": "Made-up check 3?",
+            "detail": "Made up.",
+            "setAsideIf": "Made-up answer 3",
             "then": "Set it aside."
           }
         ],
         "consolidateStep": "Made-up ideas were combined.",
         "setAsideReasons": [
           {
+            "key": "in-flight",
+            "name": "Made-up in-flight",
+            "explainer": "Made up: in-flight."
+          },
+          {
+            "key": "good-practice",
+            "name": "Made-up good-practice",
+            "explainer": "Made up: good-practice."
+          },
+          {
+            "key": "other-defra-work",
+            "name": "Made-up other-defra-work",
+            "explainer": "Made up: other-defra-work."
+          },
+          {
+            "key": "social-value-fund",
+            "name": "Made-up social-value-fund",
+            "explainer": "Made up: social-value-fund."
+          },
+          {
             "key": "not-now",
-            "name": "Not now",
-            "explainer": "Made up for later."
+            "name": "Made-up not-now",
+            "explainer": "Made up: not-now."
           }
         ],
         "quadrants": {
+          "strategic-bet": {
+            "name": "Made-up strategic-bet",
+            "position": "Made-up position of strategic-bet",
+            "action": "Made-up action for strategic-bet."
+          },
           "quick-win": {
-            "name": "Quick win",
-            "position": "High impact, easy",
-            "action": "Start it."
+            "name": "Made-up quick-win",
+            "position": "Made-up position of quick-win",
+            "action": "Made-up action for quick-win."
+          },
+          "not-now": {
+            "name": "Made-up not-now",
+            "position": "Made-up position of not-now",
+            "action": "Made-up action for not-now."
+          },
+          "fill-in": {
+            "name": "Made-up fill-in",
+            "position": "Made-up position of fill-in",
+            "action": "Made-up action for fill-in."
           }
         },
         "scoringNotes": [
@@ -2880,12 +3017,49 @@
         "recommendations": [
           {
             "key": "start",
-            "name": "Start",
-            "summary": "Start with the made-up canvas.",
+            "name": "Made-up start",
+            "summary": "Start the made-up ones.",
             "items": [
               {
                 "scored": "made-up-canvas",
-                "why": "It is the only one."
+                "why": "It is made up."
+              },
+              {
+                "scored": "made-up-easy",
+                "why": "It is easy."
+              }
+            ]
+          },
+          {
+            "key": "join-up",
+            "name": "Made-up join up",
+            "summary": "Join made-up ones.",
+            "items": [
+              {
+                "scored": "made-up-hard",
+                "why": "It is hard."
+              }
+            ]
+          },
+          {
+            "key": "learn-first",
+            "name": "Made-up learn first",
+            "summary": "Learn first.",
+            "items": [
+              {
+                "scored": "made-up-moved",
+                "why": "It moved."
+              }
+            ]
+          },
+          {
+            "key": "hand-over",
+            "name": "Made-up hand over",
+            "summary": "Hand it over.",
+            "items": [
+              {
+                "scored": "made-up-low",
+                "why": "It is low."
               }
             ]
           }
@@ -3854,78 +4028,6 @@
     },
     {
       "kind": "page",
-      "key": "about",
-      "path": "/about",
-      "order": 1,
-      "data": {
-        "text": {
-          "title": "About the made-up hub"
-        },
-        "prose": {
-          "body": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "text": "Nothing here is real. Things it has:"
-                }
-              ]
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "text": "pages with headings, lists and links"
-                      }
-                    ]
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "text": "a placeholder picture and a download"
-                      }
-                    ]
-                  }
-                ]
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "text": "Write to "
-                },
-                {
-                  "link": "mailto:hub@example.com",
-                  "content": [
-                    {
-                      "text": "hub@example.com"
-                    }
-                  ]
-                },
-                {
-                  "text": ", which goes nowhere.",
-                  "emphasis": true
-                }
-              ]
-            }
-          ]
-        },
-        "media": {
-          "picture": "media/images/placeholder-hero.svg"
-        }
-      }
-    },
-    {
-      "kind": "page",
       "key": "layout",
       "data": {
         "text": {
@@ -4631,47 +4733,27 @@
       }
     },
     {
-      "kind": "personStory",
-      "key": "made-up-person",
-      "path": "/inspired-by/made-up-person",
-      "data": {
-        "person": "made-up-person",
-        "team": "Made-up team",
-        "need": "I need to know whether any of this is real.",
-        "layout": "steps",
-        "steps": [
-          {
-            "text": "Open a made-up system",
-            "icon": "monitor"
-          },
-          {
-            "text": "Copy made-up figures",
-            "icon": "table",
-            "tag": "manual"
-          }
-        ],
-        "quote": "It is all made up.",
-        "illustration": {
-          "media": "media/images/placeholder-hero.svg",
-          "alt": "A made-up illustration"
-        },
-        "artwork": {
-          "portraitGlow": "media/images/placeholder-hero.svg"
-        }
-      }
-    },
-    {
       "kind": "pipelineCheck",
       "key": "pipeline-check",
       "data": {
         "ratings": {
+          "coordinate": {
+            "label": "Made-up coordinate",
+            "hint": "Made-up hint for coordinate."
+          },
+          "check": {
+            "label": "Made-up check",
+            "hint": "Made-up hint for check."
+          },
           "clear": {
-            "label": "Clear",
-            "hint": "Nothing made up overlaps."
+            "label": "Made-up clear",
+            "hint": "Made-up hint for clear."
           }
         },
         "relations": {
-          "related": "Related to"
+          "related": "Made-up related",
+          "depends": "Made-up depends",
+          "route": "Made-up route"
         },
         "sources": {
           "checkedOn": "2026-01-04",
@@ -5507,6 +5589,1807 @@
         },
         "media": {
           "wordNotes": "media/downloads/sample-notes.md"
+        }
+      }
+    },
+    {
+      "kind": "pipelineInitiative",
+      "key": "made-up-flight",
+      "data": {
+        "title": "Made-up made-up-flight",
+        "stage": "In flight",
+        "detail": "Made-up made-up-flight detail."
+      }
+    },
+    {
+      "kind": "pipelineInitiative",
+      "key": "made-up-ice",
+      "data": {
+        "title": "Made-up made-up-ice",
+        "stage": "Ice box",
+        "detail": "Made-up made-up-ice detail."
+      }
+    },
+    {
+      "kind": "pipelineInitiative",
+      "key": "made-up-next",
+      "data": {
+        "title": "Made-up made-up-next",
+        "stage": "Next",
+        "detail": "Made-up made-up-next detail."
+      }
+    },
+    {
+      "kind": "pipelineInitiative",
+      "key": "made-up-unassigned",
+      "data": {
+        "title": "Made-up made-up-unassigned",
+        "stage": "Unassigned",
+        "detail": "Made-up made-up-unassigned detail."
+      }
+    },
+    {
+      "kind": "pipelineNote",
+      "key": "3",
+      "data": {
+        "rating": "coordinate",
+        "summary": "Made-up summary for idea 3.",
+        "work": [
+          {
+            "initiative": "made-up-flight",
+            "relation": "depends"
+          },
+          {
+            "initiative": "made-up-next",
+            "relation": "related"
+          },
+          {
+            "initiative": "made-up-ice",
+            "relation": "route"
+          },
+          {
+            "initiative": "made-up-unassigned",
+            "relation": "related"
+          }
+        ],
+        "next": "Made-up next step for idea 3."
+      }
+    },
+    {
+      "kind": "pipelineNote",
+      "key": "4",
+      "data": {
+        "rating": "check",
+        "summary": "Made-up summary for idea 4.",
+        "work": [
+          {
+            "initiative": "made-up-ice",
+            "relation": "related"
+          }
+        ],
+        "next": "Made-up next step for idea 4."
+      }
+    },
+    {
+      "kind": "pipelineNote",
+      "key": "9",
+      "data": {
+        "rating": "clear",
+        "summary": "Made-up summary for idea 9.",
+        "work": [],
+        "next": "Made-up next step for idea 9."
+      }
+    },
+    {
+      "kind": "personStory",
+      "key": "made-up-person",
+      "path": "/inspired-by/made-up-person",
+      "data": {
+        "person": "made-up-person",
+        "layout": "steps",
+        "team": "Made-up team",
+        "need": "I need to know whether any of this is real.",
+        "steps": [
+          {
+            "text": "Open a made-up system",
+            "icon": "monitor",
+            "tag": "csv"
+          },
+          {
+            "text": "Type made-up figures",
+            "icon": "keyboard",
+            "tag": "manual"
+          },
+          {
+            "text": "Look for made-up gaps",
+            "icon": "magnifier",
+            "tag": "manual"
+          },
+          {
+            "text": "Tick off made-up checks",
+            "icon": "checklist",
+            "tag": "manual"
+          },
+          {
+            "text": "Copy made-up rows",
+            "icon": "table",
+            "tag": "manual"
+          },
+          {
+            "text": "Draw a made-up chart",
+            "icon": "chart"
+          }
+        ],
+        "quote": "It is all made up.",
+        "illustration": {
+          "media": "media/images/placeholder-hero.svg",
+          "alt": "A made-up illustration"
+        },
+        "artwork": {
+          "chartGroup9": "media/images/placeholder-icon.svg",
+          "chartGroup10": "media/images/placeholder-icon.svg",
+          "chartGroup11": "media/images/placeholder-icon.svg",
+          "chartGroup12": "media/images/placeholder-icon.svg",
+          "chartGroup13": "media/images/placeholder-icon.svg",
+          "chartGroup14": "media/images/placeholder-icon.svg",
+          "chartGroup15": "media/images/placeholder-icon.svg",
+          "chartGroup16": "media/images/placeholder-icon.svg",
+          "chartGroup17": "media/images/placeholder-icon.svg",
+          "chartGroup18": "media/images/placeholder-icon.svg",
+          "chartGroup19": "media/images/placeholder-icon.svg",
+          "chartGroup20": "media/images/placeholder-icon.svg",
+          "chartGroup21": "media/images/placeholder-icon.svg",
+          "chartGroup22": "media/images/placeholder-icon.svg",
+          "chartGroup23": "media/images/placeholder-icon.svg",
+          "chartGroup24": "media/images/placeholder-icon.svg",
+          "excelGroup": "media/images/placeholder-icon.svg",
+          "excelRectangle1": "media/images/placeholder-icon.svg",
+          "excelRectangle2": "media/images/placeholder-icon.svg",
+          "excelRectangle3": "media/images/placeholder-icon.svg",
+          "excelRectangle4": "media/images/placeholder-icon.svg",
+          "excelVector1": "media/images/placeholder-icon.svg",
+          "excelVector2": "media/images/placeholder-icon.svg",
+          "excelVector3": "media/images/placeholder-icon.svg",
+          "excelVector4": "media/images/placeholder-icon.svg",
+          "excelVector5": "media/images/placeholder-icon.svg",
+          "excelVector6": "media/images/placeholder-icon.svg",
+          "excelVector7": "media/images/placeholder-icon.svg",
+          "excelVector8": "media/images/placeholder-icon.svg",
+          "excelVector9": "media/images/placeholder-icon.svg",
+          "excelVector10": "media/images/placeholder-icon.svg",
+          "excelVector11": "media/images/placeholder-icon.svg",
+          "excelVector12": "media/images/placeholder-icon.svg",
+          "excelVector13": "media/images/placeholder-icon.svg",
+          "excelVector14": "media/images/placeholder-icon.svg",
+          "iconManualWork": "media/images/placeholder-icon.svg",
+          "iconStep1": "media/images/placeholder-icon.svg",
+          "iconStep2": "media/images/placeholder-icon.svg",
+          "iconStep3": "media/images/placeholder-icon.svg",
+          "iconStep4": "media/images/placeholder-icon.svg",
+          "stepArrow": "media/images/placeholder-icon.svg",
+          "stepGlow": "media/images/placeholder-icon.svg",
+          "tableGroup1": "media/images/placeholder-icon.svg",
+          "tableGroup2": "media/images/placeholder-icon.svg",
+          "tableGroup3": "media/images/placeholder-icon.svg",
+          "tableGroup4": "media/images/placeholder-icon.svg",
+          "tableGroup5": "media/images/placeholder-icon.svg",
+          "tableGroup6": "media/images/placeholder-icon.svg",
+          "tableGroup7": "media/images/placeholder-icon.svg",
+          "tableGroup8": "media/images/placeholder-icon.svg"
+        }
+      }
+    },
+    {
+      "kind": "personStory",
+      "key": "made-up-systems-person",
+      "path": "/inspired-by/made-up-systems-person",
+      "data": {
+        "person": "made-up-systems-person",
+        "layout": "systems",
+        "team": "Made-up systems team",
+        "need": "I need one made-up place to look.",
+        "portrait": {
+          "media": "media/images/placeholder-icon.svg",
+          "alt": "A made-up portrait"
+        },
+        "quotes": [
+          {
+            "text": "Every made-up system says something different."
+          }
+        ],
+        "howTheyWork": {
+          "title": "How the made-up work happens",
+          "stats": [
+            {
+              "figure": "4",
+              "detail": "made-up systems"
+            },
+            {
+              "figure": "2 days",
+              "detail": "a made-up month"
+            },
+            {
+              "figure": "Every week"
+            }
+          ]
+        },
+        "tools": [
+          {
+            "id": "made-up-sheet",
+            "name": "Made-up sheet",
+            "icon": "media/images/placeholder-icon.svg"
+          },
+          {
+            "id": "made-up-portal",
+            "name": "Made-up portal",
+            "detail": "Where made-up claims arrive",
+            "icon": "media/images/placeholder-icon.svg"
+          }
+        ],
+        "cost": {
+          "title": "What the made-up work costs",
+          "burden": "A made-up burden",
+          "stats": [
+            {
+              "figure": "10%",
+              "detail": "of made-up time"
+            },
+            {
+              "figure": "£0",
+              "detail": "made-up savings"
+            }
+          ]
+        },
+        "artwork": {
+          "arrowMadeUpSheet": "media/images/placeholder-icon.svg",
+          "arrowMadeUpPortal": "media/images/placeholder-icon.svg",
+          "arrowStep1": "media/images/placeholder-icon.svg",
+          "arrowStep2": "media/images/placeholder-icon.svg",
+          "costCircle": "media/images/placeholder-icon.svg",
+          "monitorStep2": "media/images/placeholder-icon.svg",
+          "monitorStep3": "media/images/placeholder-icon.svg",
+          "mouseStep2": "media/images/placeholder-icon.svg",
+          "portraitGlow": "media/images/placeholder-icon.svg",
+          "portraitMask": "media/images/placeholder-icon.svg"
+        }
+      }
+    },
+    {
+      "kind": "personStory",
+      "key": "made-up-profile-person",
+      "path": "/inspired-by/made-up-profile-person",
+      "data": {
+        "person": "made-up-profile-person",
+        "layout": "profile",
+        "team": "Made-up policy team",
+        "need": "I need made-up evidence before I commit.",
+        "portrait": {
+          "media": "media/images/placeholder-icon.svg",
+          "alt": "A made-up portrait",
+          "caption": "A made-up caption"
+        },
+        "context": [
+          "Made-up context, first.",
+          "Made-up context, second."
+        ],
+        "gap": {
+          "finding": "A made-up finding",
+          "quote": "A made-up gap quote.",
+          "notes": [
+            "A made-up note.",
+            "Another made-up note."
+          ]
+        },
+        "quote": "A made-up quote about evidence.",
+        "wishlist": [
+          {
+            "title": "A made-up wish",
+            "detail": "Made-up detail."
+          },
+          {
+            "title": "Another made-up wish",
+            "detail": "More made-up detail."
+          }
+        ],
+        "artwork": {
+          "portraitCircle": "media/images/placeholder-icon.svg",
+          "portraitMask": "media/images/placeholder-icon.svg",
+          "wishlistRule": "media/images/placeholder-icon.svg"
+        }
+      }
+    },
+    {
+      "kind": "personStory",
+      "key": "made-up-notes-person",
+      "path": "/inspired-by/made-up-notes-person",
+      "data": {
+        "person": "made-up-notes-person",
+        "layout": "notes",
+        "team": "Made-up analysts",
+        "need": "I need a made-up model of everything.",
+        "portrait": {
+          "media": "media/images/placeholder-icon.svg",
+          "alt": "A made-up portrait",
+          "width": 400,
+          "height": 300,
+          "crop": {
+            "x": -10,
+            "y": 0,
+            "w": 200,
+            "h": 150,
+            "imageTop": 0,
+            "imageHeight": 150
+          }
+        },
+        "blocks": [
+          {
+            "paragraphs": [
+              {
+                "text": "A made-up block",
+                "strong": true
+              },
+              {
+                "text": "with made-up words after it."
+              }
+            ],
+            "note": {
+              "paragraphs": [
+                "A made-up note."
+              ],
+              "list": [
+                "A made-up point",
+                "Another made-up point"
+              ]
+            }
+          },
+          {
+            "paragraphs": [
+              {
+                "text": "A second made-up block."
+              }
+            ]
+          }
+        ],
+        "quote": "A made-up quote with notes around it.",
+        "quoteNote": {
+          "paragraphs": [
+            "A made-up note on the quote."
+          ]
+        },
+        "artwork": {
+          "portraitCircle": "media/images/placeholder-icon.svg",
+          "portraitMask": "media/images/placeholder-icon.svg"
+        }
+      }
+    },
+    {
+      "kind": "personStory",
+      "key": "made-up-landscape-person",
+      "path": "/inspired-by/made-up-landscape-person",
+      "data": {
+        "person": "made-up-landscape-person",
+        "layout": "scene",
+        "team": "Made-up growers",
+        "landscape": {
+          "media": "media/images/placeholder-hero.svg",
+          "alt": "",
+          "width": 400,
+          "height": 300,
+          "crop": {
+            "x": 0,
+            "y": -10,
+            "w": 200,
+            "h": 150
+          },
+          "fade": true
+        },
+        "portrait": {
+          "media": "media/images/placeholder-hero.svg",
+          "alt": "A made-up portrait",
+          "width": 400,
+          "height": 300,
+          "crop": {
+            "x": 0,
+            "y": -10,
+            "w": 200,
+            "h": 150
+          }
+        },
+        "quote": [
+          "A made-up quote,",
+          "over a made-up field."
+        ],
+        "notes": [
+          "A made-up note.",
+          "Another made-up note."
+        ]
+      }
+    },
+    {
+      "kind": "personStory",
+      "key": "made-up-three-part-person",
+      "path": "/inspired-by/made-up-three-part-person",
+      "data": {
+        "person": "made-up-three-part-person",
+        "layout": "scene",
+        "team": "Made-up farmers",
+        "landscape": {
+          "media": "media/images/placeholder-hero.svg",
+          "alt": "A made-up room of made-up papers",
+          "width": 400,
+          "height": 300,
+          "crop": {
+            "x": 0,
+            "y": -10,
+            "w": 200,
+            "h": 150
+          }
+        },
+        "quote": [
+          "A made-up quote across a made-up scene."
+        ],
+        "lead": "A made-up lead:",
+        "list": [
+          "A made-up item",
+          "Another made-up item"
+        ],
+        "card": true
+      }
+    },
+    {
+      "kind": "personStory",
+      "key": "made-up-three-part-person-part-2",
+      "path": "/inspired-by/made-up-three-part-person/2",
+      "data": {
+        "person": "made-up-three-part-person",
+        "layout": "icons",
+        "part": 2,
+        "title": "Made-up themes from a made-up conversation",
+        "themes": [
+          {
+            "title": "A made-up theme",
+            "detail": [
+              "Made-up detail."
+            ],
+            "icon": "media/images/placeholder-icon.svg"
+          },
+          {
+            "title": "Another made-up theme",
+            "detail": [
+              "Made-up detail.",
+              "More made-up detail."
+            ],
+            "icon": "media/images/placeholder-icon.svg"
+          },
+          {
+            "title": "A third made-up theme",
+            "detail": [
+              "Made-up detail."
+            ],
+            "icon": "media/images/placeholder-icon.svg"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "personStory",
+      "key": "made-up-three-part-person-part-3",
+      "path": "/inspired-by/made-up-three-part-person/3",
+      "data": {
+        "person": "made-up-three-part-person",
+        "layout": "examples",
+        "part": 3,
+        "voice": {
+          "media": "media/images/placeholder-icon.svg",
+          "alt": "A made-up leader: “A made-up hope.”",
+          "role": "A made-up leader"
+        },
+        "quote": "A made-up pull quote.",
+        "title": "Made-up examples",
+        "examples": {
+          "integration": {
+            "media": "media/images/placeholder-hero.svg",
+            "alt": "A made-up screen"
+          },
+          "naturalCapital": {
+            "media": "media/images/placeholder-hero.svg",
+            "alt": "Another made-up screen",
+            "heading": "A made-up heading",
+            "tags": [
+              "Made-up tag",
+              "Another made-up tag"
+            ]
+          },
+          "scenario": {
+            "media": "media/images/placeholder-hero.svg",
+            "alt": "A third made-up screen",
+            "heading": "A made-up scenario",
+            "list": [
+              {
+                "strong": "Made up:",
+                "text": "first",
+                "strongFirst": true
+              },
+              {
+                "strong": "made up",
+                "text": "Second,"
+              },
+              {
+                "text": "Third, with nothing strong"
+              }
+            ]
+          }
+        },
+        "artwork": {
+          "scenarioV1": "media/images/placeholder-icon.svg",
+          "scenarioV2": "media/images/placeholder-icon.svg",
+          "scenarioV3": "media/images/placeholder-icon.svg",
+          "scenarioV4": "media/images/placeholder-icon.svg",
+          "scenarioV5": "media/images/placeholder-icon.svg",
+          "scenarioV6": "media/images/placeholder-icon.svg",
+          "scenarioV7": "media/images/placeholder-icon.svg",
+          "scenarioV8": "media/images/placeholder-icon.svg",
+          "scenarioV9": "media/images/placeholder-icon.svg",
+          "scenarioV10": "media/images/placeholder-icon.svg",
+          "scenarioV11": "media/images/placeholder-icon.svg",
+          "scenarioV12": "media/images/placeholder-icon.svg",
+          "scenarioV13": "media/images/placeholder-icon.svg",
+          "scenarioV14": "media/images/placeholder-icon.svg",
+          "scenarioV15": "media/images/placeholder-icon.svg",
+          "scenarioV16": "media/images/placeholder-icon.svg",
+          "scenarioV17": "media/images/placeholder-icon.svg",
+          "scenarioV18": "media/images/placeholder-icon.svg",
+          "scenarioV19": "media/images/placeholder-icon.svg",
+          "scenarioV20": "media/images/placeholder-icon.svg",
+          "scenarioV21": "media/images/placeholder-icon.svg",
+          "scenarioV22": "media/images/placeholder-icon.svg",
+          "scenarioV23": "media/images/placeholder-icon.svg",
+          "scenarioV24": "media/images/placeholder-icon.svg",
+          "scenarioV25": "media/images/placeholder-icon.svg",
+          "scenarioV26": "media/images/placeholder-icon.svg",
+          "scenarioV27": "media/images/placeholder-icon.svg",
+          "scenarioV28": "media/images/placeholder-icon.svg",
+          "scenarioV29": "media/images/placeholder-icon.svg",
+          "scenarioV30": "media/images/placeholder-icon.svg",
+          "scenarioV31": "media/images/placeholder-icon.svg",
+          "scenarioV32": "media/images/placeholder-icon.svg",
+          "scenarioV33": "media/images/placeholder-icon.svg",
+          "scenarioV34": "media/images/placeholder-icon.svg",
+          "scenarioV35": "media/images/placeholder-icon.svg",
+          "scenarioV36": "media/images/placeholder-icon.svg"
+        }
+      }
+    },
+    {
+      "kind": "inspirationPerson",
+      "key": "made-up-systems-person",
+      "order": 3,
+      "data": {
+        "name": "Made-up checker",
+        "role": "Someone who checks",
+        "portrait": "media/images/placeholder-icon.svg",
+        "question": "What would made-up checker ask?",
+        "link": "/inspired-by/made-up-systems-person"
+      }
+    },
+    {
+      "kind": "inspirationPerson",
+      "key": "made-up-profile-person",
+      "order": 4,
+      "data": {
+        "name": "Made-up shaper",
+        "role": "Someone who shapes",
+        "portrait": "media/images/placeholder-icon.svg",
+        "question": "What would made-up shaper ask?",
+        "link": "/inspired-by/made-up-profile-person"
+      }
+    },
+    {
+      "kind": "inspirationPerson",
+      "key": "made-up-notes-person",
+      "order": 5,
+      "data": {
+        "name": "Made-up analyst",
+        "role": "Someone who analyses",
+        "portrait": "media/images/placeholder-icon.svg",
+        "question": "What would made-up analyst ask?",
+        "link": "/inspired-by/made-up-notes-person"
+      }
+    },
+    {
+      "kind": "inspirationPerson",
+      "key": "made-up-landscape-person",
+      "order": 6,
+      "data": {
+        "name": "Grower",
+        "role": "Someone who grows",
+        "portrait": "media/images/placeholder-icon.svg",
+        "question": "What would grower ask?",
+        "link": "/inspired-by/made-up-landscape-person"
+      }
+    },
+    {
+      "kind": "inspirationPerson",
+      "key": "made-up-three-part-person",
+      "order": 7,
+      "data": {
+        "name": "Farmer",
+        "role": "Someone who farms",
+        "portrait": "media/images/placeholder-icon.svg",
+        "question": "What would farmer ask?",
+        "link": "/inspired-by/made-up-three-part-person"
+      }
+    },
+    {
+      "kind": "inspirationLane",
+      "key": "made-up-area",
+      "order": 0,
+      "data": {
+        "area": "made-up-area",
+        "theme": "Made-up theme of made-up-area",
+        "spark": "A made-up spark for made-up-area.",
+        "people": [
+          {
+            "person": "made-up-systems-person",
+            "link": "inspired"
+          },
+          {
+            "person": "a-third-made-up-person",
+            "link": "tied",
+            "below": true
+          }
+        ],
+        "ideas": [
+          1,
+          2
+        ],
+        "map": {
+          "x": 30,
+          "width": 220,
+          "lines": [
+            "A made-up",
+            "area"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "inspirationLane",
+      "key": "made-up-sequence",
+      "order": 1,
+      "data": {
+        "area": "made-up-sequence",
+        "theme": "Made-up theme of made-up-sequence",
+        "spark": "A made-up spark for made-up-sequence.",
+        "people": [
+          {
+            "person": "made-up-person",
+            "link": "inspired"
+          }
+        ],
+        "ideas": [
+          9,
+          10
+        ],
+        "map": {
+          "x": 265,
+          "width": 145,
+          "lines": [
+            "Made-up",
+            "sequence"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "inspirationLane",
+      "key": "made-up-hub",
+      "order": 2,
+      "data": {
+        "area": "made-up-hub",
+        "theme": "Made-up theme of made-up-hub",
+        "spark": "A made-up spark for made-up-hub.",
+        "people": [
+          {
+            "person": "made-up-profile-person",
+            "link": "inspired"
+          },
+          {
+            "person": "made-up-notes-person",
+            "link": "inspired"
+          }
+        ],
+        "ideas": [
+          6
+        ],
+        "map": {
+          "x": 425,
+          "width": 210,
+          "lines": [
+            "A made-up",
+            "hub"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "inspirationLane",
+      "key": "made-up-wild",
+      "order": 3,
+      "data": {
+        "area": "made-up-wild",
+        "theme": "Made-up theme of made-up-wild",
+        "spark": "A made-up spark for made-up-wild.",
+        "people": [
+          {
+            "person": "another-made-up-person",
+            "link": "inspired"
+          }
+        ],
+        "ideas": [
+          13
+        ],
+        "map": {
+          "x": 655,
+          "width": 155,
+          "lines": [
+            "A made-up",
+            "twin"
+          ]
+        },
+        "title": "A made-up twin",
+        "branchFrom": "made-up-hub"
+      }
+    },
+    {
+      "kind": "inspirationLane",
+      "key": "made-up-stages",
+      "order": 4,
+      "data": {
+        "area": "made-up-stages",
+        "theme": "Made-up theme of made-up-stages",
+        "spark": "A made-up spark for made-up-stages.",
+        "people": [
+          {
+            "person": "made-up-landscape-person",
+            "link": "inspired"
+          },
+          {
+            "person": "made-up-three-part-person",
+            "link": "inspired"
+          }
+        ],
+        "ideas": [
+          3,
+          4,
+          5
+        ],
+        "map": {
+          "x": 835,
+          "width": 335,
+          "lines": [
+            "Made-up stages",
+            "for growing"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "canvas",
+      "key": "made-up-easy",
+      "order": 1,
+      "data": {
+        "name": "A made-up made-up-easy",
+        "ideas": [
+          1,
+          2
+        ],
+        "value": "Made-up value.",
+        "idea": "A made-up idea.",
+        "scope": "A made-up scope.",
+        "constraints": "Made-up constraints.",
+        "colour": "blue",
+        "combinedBecause": "They are both made up.",
+        "sessionNotes": [
+          "A made-up note from the session."
+        ]
+      }
+    },
+    {
+      "kind": "canvas",
+      "key": "made-up-hard",
+      "order": 2,
+      "data": {
+        "name": "A made-up made-up-hard",
+        "ideas": [
+          1,
+          2
+        ],
+        "value": "Made-up value.",
+        "idea": "A made-up idea.",
+        "scope": "A made-up scope.",
+        "constraints": "Made-up constraints.",
+        "colour": "pink",
+        "draft": true
+      }
+    },
+    {
+      "kind": "canvas",
+      "key": "made-up-low",
+      "order": 3,
+      "data": {
+        "name": "A made-up made-up-low",
+        "ideas": [
+          1,
+          2
+        ],
+        "value": "Made-up value.",
+        "idea": "A made-up idea.",
+        "scope": "A made-up scope.",
+        "constraints": "Made-up constraints.",
+        "colour": "offwhite"
+      }
+    },
+    {
+      "kind": "scoredItem",
+      "key": "made-up-easy",
+      "order": 1,
+      "data": {
+        "canvas": "made-up-easy",
+        "label": "Made-up made-up-easy",
+        "scores": {
+          "s": 3,
+          "e": 3,
+          "r": 3,
+          "d": 3
+        },
+        "team": {
+          "people": "2 to 3",
+          "roles": [
+            "A made-up role"
+          ],
+          "defra": "A made-up sponsor"
+        },
+        "rowNote": "A made-up row note."
+      }
+    },
+    {
+      "kind": "scoredItem",
+      "key": "made-up-hard",
+      "order": 2,
+      "data": {
+        "canvas": "made-up-hard",
+        "label": "Made-up made-up-hard",
+        "scores": {
+          "s": 3,
+          "e": 3,
+          "r": 2,
+          "d": 1
+        },
+        "team": {
+          "people": "2 to 3",
+          "roles": [
+            "A made-up role"
+          ],
+          "defra": "A made-up sponsor"
+        },
+        "version": "A made-up version"
+      }
+    },
+    {
+      "kind": "scoredItem",
+      "key": "made-up-moved",
+      "order": 3,
+      "data": {
+        "canvas": "made-up-easy",
+        "label": "Made-up made-up-moved",
+        "scores": {
+          "s": 2.5,
+          "e": 2,
+          "r": 2,
+          "d": 3
+        },
+        "team": {
+          "people": "2 to 3",
+          "roles": [
+            "A made-up role"
+          ],
+          "defra": "A made-up sponsor"
+        },
+        "ideas": [
+          2
+        ],
+        "marker": "2",
+        "placedBy": {
+          "quadrant": "fill-in",
+          "reason": "The group moved it."
+        }
+      }
+    },
+    {
+      "kind": "scoredItem",
+      "key": "made-up-low",
+      "order": 4,
+      "data": {
+        "canvas": "made-up-low",
+        "label": "Made-up made-up-low",
+        "scores": {
+          "s": 1,
+          "e": 1,
+          "r": 2,
+          "d": 1
+        },
+        "team": {
+          "people": "2 to 3",
+          "roles": [
+            "A made-up role"
+          ],
+          "defra": "A made-up sponsor"
+        }
+      }
+    },
+    {
+      "kind": "setAside",
+      "key": "5",
+      "data": {
+        "reason": "in-flight",
+        "note": "Made up: set aside as in-flight."
+      }
+    },
+    {
+      "kind": "setAside",
+      "key": "6",
+      "data": {
+        "reason": "good-practice",
+        "note": "Made up: set aside as good-practice."
+      }
+    },
+    {
+      "kind": "setAside",
+      "key": "7",
+      "data": {
+        "reason": "other-defra-work",
+        "note": "Made up: set aside as other-defra-work."
+      }
+    },
+    {
+      "kind": "setAside",
+      "key": "8",
+      "data": {
+        "reason": "social-value-fund",
+        "note": "Made up: set aside as social-value-fund."
+      }
+    },
+    {
+      "kind": "page",
+      "key": "about",
+      "path": "/about",
+      "data": {
+        "text": {
+          "metaTitle": "Made-up meta title",
+          "metaDescription": "Made-up meta description",
+          "headerWordmark": "Made-up header wordmark",
+          "headerHomeLabel": "Made-up header wordmark home",
+          "navLabel": "Made-up nav label",
+          "navLinkTexts": [
+            "Made-up nav link texts  1",
+            "Made-up nav link texts  2",
+            "Made-up nav link texts  3",
+            "Made-up nav link texts  4"
+          ],
+          "heroTitle": "Made-up hero title",
+          "offerEyebrow": "Made-up offer eyebrow",
+          "offerHeading": "Made-up offer heading",
+          "offerMissions": [
+            "Made-up offer missions  1",
+            "Made-up offer missions  2",
+            "Made-up offer missions  3",
+            "Made-up offer missions  4",
+            "Made-up offer missions  5",
+            "Made-up offer missions  6"
+          ],
+          "offerTitles": [
+            "Made-up offer titles  1",
+            "Made-up offer titles  2",
+            "Made-up offer titles  3",
+            "Made-up offer titles  4",
+            "Made-up offer titles  5",
+            "Made-up offer titles  6"
+          ],
+          "offerBodies": [
+            "Made-up offer bodies  1",
+            "Made-up offer bodies  2",
+            "Made-up offer bodies  3",
+            "Made-up offer bodies  4",
+            "Made-up offer bodies  5",
+            "Made-up offer bodies  6"
+          ],
+          "closingEyebrow": "Made-up closing eyebrow",
+          "closingText": "Made-up closing text"
+        },
+        "prose": {
+          "heroIntro": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up hero intro"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "accessibility",
+      "path": "/accessibility",
+      "data": {
+        "text": {
+          "metaTitle": "Made-up meta title",
+          "metaDescription": "Made-up meta description {{siteName}}",
+          "eyebrow": "Made-up eyebrow",
+          "title": "Made-up title {{siteName}}",
+          "howAccessibleHeading": "Made-up how accessible heading",
+          "howAccessibleNoKnownIssues": "Made-up how accessible no known issues",
+          "howAccessibleKnownIssues": "Made-up how accessible known issues",
+          "notYetTestedIntro": "Made-up not yet tested intro",
+          "feedbackHeading": "Made-up feedback heading",
+          "feedbackText": "Made-up feedback text {{contactEmail}} {{responseDays}}",
+          "reportingHeading": "Made-up reporting heading",
+          "reportingText": "Made-up reporting text {{contactEmail}}",
+          "enforcementHeading": "Made-up enforcement heading",
+          "technicalHeading": "Made-up technical heading",
+          "technicalText": "Made-up technical text {{organisation}}",
+          "complianceHeading": "Made-up compliance heading",
+          "complianceFull": "Made-up compliance full",
+          "compliancePartial": "Made-up compliance partial",
+          "nonAccessibleHeading": "Made-up non accessible heading",
+          "nonAccessibleIntro": "Made-up non accessible intro",
+          "nonComplianceHeading": "Made-up non compliance heading",
+          "nonComplianceItem": "Made-up non compliance item {{issue}} {{criterion}} {{fixBy}}",
+          "improvingHeading": "Made-up improving heading",
+          "improvingText": "Made-up improving text {{notYetTested}}",
+          "notYetTestedJoin": ", and ",
+          "preparationHeading": "Made-up preparation heading",
+          "preparedText": "Made-up prepared text {{preparedOn}} {{lastReviewedOn}}",
+          "testedText": "Made-up tested text {{lastTestedOn}} {{testedBy}}",
+          "testingMethodText": "Made-up testing method text {{pagesTested}} {{tools}}",
+          "toolsJoin": " and "
+        },
+        "prose": {
+          "intro": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up intro {{siteUrl}} {{organisation}}"
+                }
+              ]
+            }
+          ],
+          "enforcement": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up enforcement"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "challenges",
+      "path": "/challenges",
+      "data": {
+        "text": {
+          "metaTitle": "Made-up meta title",
+          "metaDescription": "Made-up meta description",
+          "headerWordmark": "Made-up header wordmark",
+          "headerHomeLabel": "Made-up header wordmark home",
+          "navLabel": "Made-up nav label",
+          "navLinkTexts": [
+            "Made-up nav link texts  1",
+            "Made-up nav link texts  2",
+            "Made-up nav link texts  3",
+            "Made-up nav link texts  4"
+          ],
+          "heroEyebrow": "Made-up hero eyebrow",
+          "heroTitle": "Made-up hero title",
+          "threadLabel": "Made-up thread label",
+          "threadIntro": "Made-up thread intro",
+          "threadSteps": [
+            "Made-up thread steps  1",
+            "Made-up thread steps  2",
+            "Made-up thread steps  3",
+            "Made-up thread steps  4",
+            "Made-up thread steps  5",
+            "Made-up thread steps  6"
+          ],
+          "threadOutro": "Made-up thread outro",
+          "causesEyebrow": "Made-up causes eyebrow",
+          "causesHeading": "Made-up causes heading",
+          "causeTitles": [
+            "Made-up cause titles  1",
+            "Made-up cause titles  2",
+            "Made-up cause titles  3",
+            "Made-up cause titles  4",
+            "Made-up cause titles  5",
+            "Made-up cause titles  6",
+            "Made-up cause titles  7"
+          ],
+          "cause1Paragraphs": [
+            "Made-up cause 1paragraphs  1",
+            "Made-up cause 1paragraphs  2",
+            "Made-up cause 1paragraphs  3"
+          ],
+          "cause2Paragraphs": [
+            "Made-up cause 2paragraphs  1",
+            "Made-up cause 2paragraphs  2"
+          ],
+          "cause2Bullets": [
+            "Made-up cause 2bullets  1",
+            "Made-up cause 2bullets  2",
+            "Made-up cause 2bullets  3",
+            "Made-up cause 2bullets  4"
+          ],
+          "cause3Paragraphs": [
+            "Made-up cause 3paragraphs  1"
+          ],
+          "cause3IntegrationRoles": [
+            "Made-up cause 3integration roles  1",
+            "Made-up cause 3integration roles  2",
+            "Made-up cause 3integration roles  3",
+            "Made-up cause 3integration roles  4",
+            "Made-up cause 3integration roles  5",
+            "Made-up cause 3integration roles  6"
+          ],
+          "cause3IntegrationWork": [
+            "Made-up cause 3integration work  1",
+            "Made-up cause 3integration work  2",
+            "Made-up cause 3integration work  3",
+            "Made-up cause 3integration work  4",
+            "Made-up cause 3integration work  5",
+            "Made-up cause 3integration work  6"
+          ],
+          "cause4Paragraphs": [
+            "Made-up cause 4paragraphs  1"
+          ],
+          "cause4Emphasis": "Made-up cause 4emphasis",
+          "cause5Paragraphs": [
+            "Made-up cause 5paragraphs  1",
+            "Made-up cause 5paragraphs  2"
+          ],
+          "cause6Paragraphs": [
+            "Made-up cause 6paragraphs  1",
+            "Made-up cause 6paragraphs  2"
+          ],
+          "cause6Bullets": [
+            "Made-up cause 6bullets  1",
+            "Made-up cause 6bullets  2",
+            "Made-up cause 6bullets  3",
+            "Made-up cause 6bullets  4",
+            "Made-up cause 6bullets  5",
+            "Made-up cause 6bullets  6"
+          ],
+          "cause7Paragraphs": [
+            "Made-up cause seven paragraph, with a made-up quote in it."
+          ],
+          "cause7Quote": "a made-up quote",
+          "leverageEyebrow": "Made-up leverage eyebrow",
+          "leverageHeading": "Made-up leverage heading",
+          "leverageColumnHeadings": [
+            "Made-up leverage column headings  1",
+            "Made-up leverage column headings  2",
+            "Made-up leverage column headings  3"
+          ],
+          "leveragePoints": [
+            "Made-up leverage points  1",
+            "Made-up leverage points  2",
+            "Made-up leverage points  3",
+            "Made-up leverage points  4",
+            "Made-up leverage points  5",
+            "Made-up leverage points  6",
+            "Made-up leverage points  7",
+            "Made-up leverage points  8"
+          ],
+          "leverageImpacts": [
+            "Made-up leverage impacts  1",
+            "Made-up leverage impacts  2",
+            "Made-up leverage impacts  3",
+            "Made-up leverage impacts  4",
+            "Made-up leverage impacts  5",
+            "Made-up leverage impacts  6",
+            "Made-up leverage impacts  7",
+            "Made-up leverage impacts  8"
+          ],
+          "leverageWhys": [
+            "Made-up leverage whys  1",
+            "Made-up leverage whys  2",
+            "Made-up leverage whys  3",
+            "Made-up leverage whys  4",
+            "Made-up leverage whys  5",
+            "Made-up leverage whys  6",
+            "Made-up leverage whys  7",
+            "Made-up leverage whys  8"
+          ],
+          "framingsEyebrow": "Made-up framings eyebrow",
+          "framingsHeading": "Made-up framings heading",
+          "framings": [
+            "Made-up framings  1",
+            "Made-up framings  2",
+            "Made-up framings  3",
+            "Made-up framings  4",
+            "Made-up framings  5",
+            "Made-up framings  6"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "how-we-got-here",
+      "path": "/how-we-got-here",
+      "data": {
+        "text": {
+          "metaTitle": "Made-up meta title",
+          "metaDescription": "Made-up meta description",
+          "heroTag": "Made-up hero tag",
+          "heroTitle": "Made-up hero title",
+          "heroLede": "Made-up hero lede {{ideaCount}}",
+          "funnelHeading": "Made-up funnel heading {{ideaCount}}",
+          "funnelLabels": [
+            "Made-up funnel labels  1",
+            "Made-up funnel labels  2",
+            "Made-up funnel labels  3 {{shortlistedCount}}"
+          ],
+          "railNavLabel": "Made-up rail nav label",
+          "railLabel": "Made-up rail label",
+          "railPosition": "Made-up rail position {{chapterNumber}} {{chapterCount}}",
+          "nextLinkLabel": "Made-up next link label",
+          "iipHeading": "Made-up iip heading",
+          "socialValueKicker": "Made-up social value kicker",
+          "driversHeading": "Made-up drivers heading",
+          "driversSource": "Made-up drivers source",
+          "outcomesHeading": "Made-up outcomes heading",
+          "equationLabel": "Made-up equation label",
+          "criterionLetters": [
+            "S",
+            "E",
+            "R",
+            "D"
+          ],
+          "criterionShortNames": [
+            "Made-up criterion short names  1",
+            "Made-up criterion short names  2",
+            "Made-up criterion short names  3",
+            "Made-up criterion short names  4"
+          ],
+          "equationResult": "Made-up equation result",
+          "impactScale": "Made-up impact scale",
+          "deliverabilityScale": "Made-up deliverability scale",
+          "criterionScaleLabel": "Made-up criterion scale label",
+          "criterionLookForLabel": "Made-up criterion look for label",
+          "screeningCheckLabel": "Made-up screening check label {{checkNumber}}",
+          "screeningIfLabel": "Made-up screening if label {{setAsideIf}}",
+          "screeningThenLabel": "Made-up screening then label",
+          "screeningCombineHeading": "Made-up screening combine heading",
+          "screeningScoreHeading": "Made-up screening score heading",
+          "screeningScoreText": "Made-up screening score text",
+          "screeningNote": "Made-up screening note",
+          "splitBarLabel": "Made-up split bar label {{segments}} {{ideaCount}} {{keptCount}} {{scoredCount}}",
+          "splitBarSegmentLabel": "Made-up split bar segment label {{reason}} {{count}}",
+          "splitBarKeptLabel": "Made-up split bar kept label",
+          "splitBarStepCount": "Made-up split bar step count {{keptCount}} {{scoredCount}}",
+          "splitBarStepText": "Made-up split bar step text {{scoredCount}}",
+          "setAsideHeading": "Made-up set aside heading",
+          "combinedHeading": "Made-up combined heading",
+          "mergedSummary": "Made-up merged summary",
+          "mergedItem": "Made-up merged item {{mergedIdea}} {{intoIdea}} {{why}}",
+          "ideaLinkText": "Made-up idea link text {{ideaId}} {{ideaTitle}}",
+          "ideaChipText": "Made-up idea chip text {{ideaId}}",
+          "scoringIntro": "Made-up scoring intro {{workshopLabel}}",
+          "scoringNotesSummary": "Made-up scoring notes summary",
+          "matrixLabel": "Made-up matrix label {{description}}",
+          "matrixItemDescription": "Made-up matrix item description {{marker}} {{label}} {{impact}} {{deliverability}} {{quadrant}}",
+          "matrixImpactAxis": "Made-up matrix impact axis",
+          "matrixDeliverabilityAxis": "Made-up matrix deliverability axis",
+          "matrixLegendKey": "Made-up matrix legend key",
+          "matrixLegendIdeaHeading": "Made-up matrix legend idea heading",
+          "scoresLabel": "Made-up scores label {{s}} {{e}} {{r}} {{d}}",
+          "onTheLineLabel": "Made-up on the line label",
+          "ledgerHeadings": [
+            "Made-up ledger headings  1",
+            "Made-up ledger headings  2",
+            "Made-up ledger headings  3"
+          ],
+          "canvasValueHeading": "Made-up canvas value heading",
+          "canvasScopeHeading": "Made-up canvas scope heading",
+          "canvasConstraintsHeading": "Made-up canvas constraints heading",
+          "canvasSessionNotesHeading": "Made-up canvas session notes heading",
+          "canvasIdeasLabel": "Made-up canvas ideas label"
+        },
+        "prose": {
+          "scoringNotes": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up scoring notes"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "how-we-got-here-pipeline-check",
+      "path": "/how-we-got-here/pipeline-check",
+      "data": {
+        "text": {
+          "metaTitle": "Made-up meta title",
+          "metaDescription": "Made-up meta description",
+          "heroTitle": "Made-up hero title",
+          "summaryLabel": "Made-up summary label",
+          "sourcesText": "Made-up sources text {{sources}} {{caveat}}",
+          "sourcesJoin": " and ",
+          "notPlacedReason": "Made-up not placed reason",
+          "filterLegend": "Made-up filter legend",
+          "filterAllLabel": "Made-up filter all label",
+          "countStatus": "Made-up count status {{shownCount}} {{totalCount}}",
+          "tableCaption": "Made-up table caption {{areaName}} {{ideaCount}}",
+          "tableHeadings": [
+            "Made-up table headings  1",
+            "Made-up table headings  2",
+            "Made-up table headings  3",
+            "Made-up table headings  4"
+          ],
+          "ideaNumber": "Made-up idea number {{ideaId}}",
+          "setAsidePlace": "Made-up set aside place {{reason}}",
+          "groupedPlace": "Made-up grouped place {{canvasName}}",
+          "showFindingButton": "Made-up show finding button",
+          "hideFindingButton": "Made-up hide finding button",
+          "noClosestDash": "–",
+          "noClosestHidden": "Made-up no closest hidden",
+          "moreCount": "Made-up more count {{moreCount}}",
+          "findingHeading": "Made-up finding heading",
+          "noRelatedHeading": "Made-up no related heading",
+          "noRelatedText": "Made-up no related text"
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "inspired-by",
+      "path": "/inspired-by",
+      "data": {
+        "text": {
+          "metaTitle": "Made-up meta title",
+          "metaDescription": "Made-up meta description",
+          "backLinkText": "Made-up back link text",
+          "backToTopLabel": "Made-up back to top label",
+          "heroEyebrow": "Made-up hero eyebrow",
+          "heroTitle": "Made-up hero title with a made-up highlight",
+          "heroTitleHighlight": "a made-up highlight",
+          "heroStandfirst": "Made-up hero standfirst",
+          "whyEyebrow": "Made-up why eyebrow",
+          "whyHeading": "Made-up why heading",
+          "whyBody": "Made-up why body with the first made-up highlight and the second made-up highlight.",
+          "whyBodyHighlights": [
+            "the first made-up highlight",
+            "the second made-up highlight"
+          ],
+          "visionPeopleLabel": "Made-up vision people label",
+          "mapEyebrow": "Made-up map eyebrow",
+          "mapHeading": "Made-up map heading",
+          "mapHint": "Made-up map hint",
+          "mapTitle": "Made-up map title",
+          "mapBranchCaption": "Made-up map branch caption",
+          "mapAreaLabel": "Made-up map area label {{areaNumber}}",
+          "mapWildCardLabel": "Made-up map wild card label",
+          "mapAreaLinkLabel": "Made-up map area link label {{areaName}}",
+          "mapPersonLinkLabel": "Made-up map person link label {{personName}} {{personRole}}",
+          "legendLabel": "Made-up legend label",
+          "legendInspired": "Made-up legend inspired",
+          "legendTied": "Made-up legend tied",
+          "legendBranch": "Made-up legend branch",
+          "lanesEyebrow": "Made-up lanes eyebrow",
+          "lanesHeading": "Made-up lanes heading",
+          "laneBranchNote": "Made-up lane branch note",
+          "lanePeopleLabel": "Made-up lane people label {{areaName}}",
+          "personInspiredLabel": "Made-up person inspired label",
+          "personTiedLabel": "Made-up person tied label",
+          "laneConnectorInspired": "Made-up lane connector inspired",
+          "laneConnectorBranch": "Made-up lane connector branch",
+          "laneAreaEyebrow": "Made-up lane area eyebrow {{areaNumber}}",
+          "laneWildCardEyebrow": "Made-up lane wild card eyebrow",
+          "laneWildCardTheme": "Made-up lane wild card theme",
+          "laneExperimentsLabelOne": "Made-up lane experiments label one",
+          "laneExperimentsLabelMany": "Made-up lane experiments label many",
+          "backToPackLink": "Made-up back to pack link"
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "story-page",
+      "data": {
+        "text": {
+          "metaTitle": "Made-up meta title {{personName}}",
+          "metaTitleWithParts": "Made-up meta title with parts {{personName}} {{part}} {{partCount}}",
+          "metaDescriptionFallback": "Made-up meta description fallback {{personName}}",
+          "notFoundTitle": "Made-up not found title",
+          "backLinkText": "Made-up back link text",
+          "eyebrow": "Made-up eyebrow",
+          "posterLabel": "Made-up poster label {{personName}}",
+          "posterLabelWithParts": "Made-up poster label with parts {{personName}} {{part}} {{partCount}}",
+          "pagerLabel": "Made-up pager label {{part}} {{partCount}}",
+          "pagerPartLabel": "Made-up pager part label {{partNumber}} {{partCount}}",
+          "systemsFirstStepLabel": "Made-up systems first step label",
+          "systemsToolsLabel": "Made-up systems tools label",
+          "profileWishlistHeading": "Made-up profile wishlist heading",
+          "stepsLabel": "Made-up steps label",
+          "stepsTagCsv": "Made-up steps tag csv",
+          "stepsTagManualWork": "Made-up steps tag manual work"
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "styleguide",
+      "path": "/styleguide",
+      "data": {
+        "text": {
+          "metaTitle": "Made-up meta title",
+          "metaDescription": "Made-up meta description",
+          "headerWordmark": "Made-up header wordmark",
+          "headerHomeLabel": "Made-up header wordmark home",
+          "navLabel": "Made-up nav label",
+          "navLinkTexts": [
+            "Made-up nav link texts  1",
+            "Made-up nav link texts  2",
+            "Made-up nav link texts  3",
+            "Made-up nav link texts  4",
+            "Made-up nav link texts  5"
+          ],
+          "heroEyebrow": "Made-up hero eyebrow",
+          "heroTitle": "Made-up hero title",
+          "heroText": "Made-up hero text",
+          "sectionNumbers": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09"
+          ],
+          "sectionTitles": [
+            "Made-up section titles  1",
+            "Made-up section titles  2",
+            "Made-up section titles  3",
+            "Made-up section titles  4",
+            "Made-up section titles  5",
+            "Made-up section titles  6",
+            "Made-up section titles  7",
+            "Made-up section titles  8",
+            "Made-up section titles  9"
+          ],
+          "colourLede": "Made-up colour lede",
+          "coreColoursHeading": "Made-up core colours heading",
+          "coreColourTokens": [
+            "Made-up core colour tokens  1",
+            "Made-up core colour tokens  2",
+            "Made-up core colour tokens  3",
+            "Made-up core colour tokens  4"
+          ],
+          "coreColourValues": [
+            "Made-up core colour values  1",
+            "Made-up core colour values  2",
+            "Made-up core colour values  3",
+            "Made-up core colour values  4"
+          ],
+          "coreColourRoles": [
+            "Made-up core colour roles  1",
+            "Made-up core colour roles  2",
+            "Made-up core colour roles  3",
+            "Made-up core colour roles  4"
+          ],
+          "paletteHeading": "Made-up palette heading",
+          "paletteLede": "Made-up palette lede",
+          "paletteTokens": [
+            "Made-up palette tokens  1",
+            "Made-up palette tokens  2",
+            "Made-up palette tokens  3",
+            "Made-up palette tokens  4",
+            "Made-up palette tokens  5",
+            "Made-up palette tokens  6",
+            "Made-up palette tokens  7",
+            "Made-up palette tokens  8",
+            "Made-up palette tokens  9",
+            "Made-up palette tokens  10"
+          ],
+          "paletteValues": [
+            "Made-up palette values  1",
+            "Made-up palette values  2",
+            "Made-up palette values  3",
+            "Made-up palette values  4",
+            "Made-up palette values  5",
+            "Made-up palette values  6",
+            "Made-up palette values  7",
+            "Made-up palette values  8",
+            "Made-up palette values  9",
+            "Made-up palette values  10"
+          ],
+          "paletteTokenText": "Made-up palette token text {{token}}",
+          "paletteClassText": "Made-up palette class text {{token}}",
+          "swatchSample": "Made-up swatch sample",
+          "doLabel": "Made-up do label",
+          "doText": "Made-up do text",
+          "dontLabel": "Made-up dont label",
+          "dontText": "Made-up dont text",
+          "typographyLede": "Made-up typography lede",
+          "typeSpecimenLabels": [
+            "Made-up type specimen labels  1",
+            "Made-up type specimen labels  2",
+            "Made-up type specimen labels  3",
+            "Made-up type specimen labels  4",
+            "Made-up type specimen labels  5",
+            "Made-up type specimen labels  6",
+            "Made-up type specimen labels  7",
+            "Made-up type specimen labels  8",
+            "Made-up type specimen labels  9"
+          ],
+          "typeSpecimenSamples": [
+            "Made-up type specimen samples  1",
+            "Made-up type specimen samples  2",
+            "Made-up type specimen samples  3",
+            "Made-up type specimen samples  4",
+            "Made-up type specimen samples  5",
+            "Made-up type specimen samples  6",
+            "Made-up type specimen samples  7",
+            "Made-up type specimen samples  8",
+            "Made-up type specimen samples  9"
+          ],
+          "spacingHeading": "Made-up spacing heading",
+          "spacingTokens": [
+            "Made-up spacing tokens  1",
+            "Made-up spacing tokens  2",
+            "Made-up spacing tokens  3",
+            "Made-up spacing tokens  4",
+            "Made-up spacing tokens  5",
+            "Made-up spacing tokens  6"
+          ],
+          "spacingValues": [
+            "Made-up spacing values  1",
+            "Made-up spacing values  2",
+            "Made-up spacing values  3",
+            "Made-up spacing values  4",
+            "Made-up spacing values  5",
+            "Made-up spacing values  6"
+          ],
+          "spacingLabels": [
+            "Made-up spacing labels  1",
+            "Made-up spacing labels  2",
+            "Made-up spacing labels  3",
+            "Made-up spacing labels  4",
+            "Made-up spacing labels  5",
+            "Made-up spacing labels  6"
+          ],
+          "spacingTooltip": "Made-up spacing tooltip {{token}} {{value}}",
+          "spacingNote": "Made-up spacing note",
+          "radiusHeading": "Made-up radius heading",
+          "radiusCardValue": "Made-up radius card value",
+          "radiusCardToken": "Made-up radius card token",
+          "radiusPillSample": "Made-up radius pill sample",
+          "radiusNote": "Made-up radius note",
+          "borderHeading": "Made-up border heading",
+          "borderCaption": "Made-up border caption",
+          "borderColumnHeadings": [
+            "Made-up border column headings  1",
+            "Made-up border column headings  2"
+          ],
+          "borderWeights": [
+            "Made-up border weights  1",
+            "Made-up border weights  2",
+            "Made-up border weights  3",
+            "Made-up border weights  4"
+          ],
+          "borderUses": [
+            "Made-up border uses  1",
+            "Made-up border uses  2",
+            "Made-up border uses  3",
+            "Made-up border uses  4"
+          ],
+          "elevationLede": "Made-up elevation lede",
+          "elevationLabels": [
+            "Made-up elevation labels  1",
+            "Made-up elevation labels  2",
+            "Made-up elevation labels  3",
+            "Made-up elevation labels  4"
+          ],
+          "elevationDetails": [
+            "Made-up elevation details  1",
+            "Made-up elevation details  2",
+            "Made-up elevation details  3",
+            "Made-up elevation details  4"
+          ],
+          "componentsLede": "Made-up components lede",
+          "cardHeading": "Made-up card heading",
+          "cardNote": "Made-up card note",
+          "compactCardHeading": "Made-up compact card heading",
+          "chipsHeading": "Made-up chips heading",
+          "chipSamples": [
+            "Made-up chip samples  1",
+            "Made-up chip samples  2",
+            "Made-up chip samples  3",
+            "Made-up chip samples  4"
+          ],
+          "capabilityHeading": "Made-up capability heading",
+          "invertedHeading": "Made-up inverted heading",
+          "invertedSample": "Made-up inverted sample",
+          "experimentPageLede": "Made-up experiment page lede",
+          "anatomyHeading": "Made-up anatomy heading",
+          "anatomyLede": "Made-up anatomy lede",
+          "anatomyCaption": "Made-up anatomy caption",
+          "anatomyColumnHeadings": [
+            "Made-up anatomy column headings  1",
+            "Made-up anatomy column headings  2",
+            "Made-up anatomy column headings  3"
+          ],
+          "anatomyNumbers": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "—",
+            "—"
+          ],
+          "anatomyTitles": [
+            "Made-up anatomy titles  1",
+            "Made-up anatomy titles  2",
+            "Made-up anatomy titles  3",
+            "Made-up anatomy titles  4",
+            "Made-up anatomy titles  5",
+            "Made-up anatomy titles  6",
+            "Made-up anatomy titles  7",
+            "Made-up anatomy titles  8",
+            "Made-up anatomy titles  9"
+          ],
+          "anatomyFields": [
+            "Made-up anatomy fields  1",
+            "Made-up anatomy fields  2",
+            "Made-up anatomy fields  3",
+            "Made-up anatomy fields  4",
+            "Made-up anatomy fields  5",
+            "Made-up anatomy fields  6",
+            "Made-up anatomy fields  7",
+            "Made-up anatomy fields  8",
+            "Made-up anatomy fields  9"
+          ],
+          "heroSpecimenHeading": "Made-up hero specimen heading",
+          "heroSpecimenLede": "Made-up hero specimen lede",
+          "backLinkNote": "Made-up back link note",
+          "washesHeading": "Made-up washes heading",
+          "washTokenText": "Made-up wash token text {{colour}}",
+          "washSample": "Made-up wash sample",
+          "evidenceHeading": "Made-up evidence heading",
+          "evidenceNote": "Made-up evidence note",
+          "smallestHeading": "Made-up smallest heading",
+          "smallestSampleTitle": "Made-up smallest sample title",
+          "smallestSampleText": "Made-up smallest sample text",
+          "writingRulesHeading": "Made-up writing rules heading",
+          "writingRules": [
+            "Made-up writing rules  1",
+            "Made-up writing rules  2",
+            "Made-up writing rules  3",
+            "Made-up writing rules  4"
+          ],
+          "illustrationLede": "Made-up illustration lede",
+          "illustrationNote": "Made-up illustration note",
+          "motionLede": "Made-up motion lede",
+          "motionCaption": "Made-up motion caption",
+          "motionColumnHeadings": [
+            "Made-up motion column headings  1",
+            "Made-up motion column headings  2",
+            "Made-up motion column headings  3"
+          ],
+          "motionNames": [
+            "Made-up motion names  1",
+            "Made-up motion names  2",
+            "Made-up motion names  3",
+            "Made-up motion names  4",
+            "Made-up motion names  5"
+          ],
+          "motionTimings": [
+            "Made-up motion timings  1",
+            "Made-up motion timings  2",
+            "Made-up motion timings  3",
+            "Made-up motion timings  4",
+            "Made-up motion timings  5"
+          ],
+          "motionDetails": [
+            "Made-up motion details  1",
+            "Made-up motion details  2",
+            "Made-up motion details  3",
+            "Made-up motion details  4",
+            "Made-up motion details  5"
+          ],
+          "accessibilityLede": "Made-up accessibility lede",
+          "accessibilityCommitments": [
+            "Made-up accessibility commitments  1",
+            "Made-up accessibility commitments  2",
+            "Made-up accessibility commitments  3",
+            "Made-up accessibility commitments  4",
+            "Made-up accessibility commitments  5",
+            "Made-up accessibility commitments  6",
+            "Made-up accessibility commitments  7"
+          ],
+          "dreamBigCardLabel": "Made-up dream big card label"
+        },
+        "prose": {
+          "monoRuleNote": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up mono rule note"
+                }
+              ]
+            }
+          ],
+          "chipsNote": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up chips note"
+                }
+              ]
+            }
+          ],
+          "capabilityNote": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up capability note {{capabilityCount}}"
+                }
+              ]
+            }
+          ],
+          "liveExampleNote": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up live example note"
+                }
+              ]
+            }
+          ],
+          "motionNote": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up motion note"
+                }
+              ]
+            }
+          ]
         }
       }
     }

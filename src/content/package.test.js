@@ -21,6 +21,7 @@ import {
 } from './package.js'
 import {
   madeUpItems as items,
+  madeUpPage,
   madeUpSvg as svg,
   packageFiles
 } from '#/common/test-helpers/content-package.js'
@@ -207,7 +208,7 @@ describe('#checkPackage', () => {
 
     test('refuses items.json that does not match its content hash', async () => {
       const files = packageFiles()
-      files['items.json'] = files['items.json'].replace('About', 'Changed')
+      files['items.json'] = files['items.json'].replace('Made-up', 'Changed')
 
       expect(codes(await check(files))).toEqual(['CONTENT_HASH_MISMATCH'])
     })
@@ -260,13 +261,8 @@ describe('#checkPackage', () => {
     test('refuses a repeated kind and key, and a repeated path', async () => {
       const list = items()
       list.push(
-        { kind: 'page', key: 'about', data: { text: { heading: 'Twice' } } },
-        {
-          kind: 'page',
-          key: 'challenges',
-          path: '/about',
-          data: { text: { heading: 'Same path' } }
-        }
+        madeUpPage('about'),
+        madeUpPage('challenges', { path: '/about' })
       )
 
       const result = await check(packageFiles({ itemList: list }))

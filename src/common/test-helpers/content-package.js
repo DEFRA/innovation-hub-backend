@@ -15,6 +15,29 @@ const homeText = Object.fromEntries(
   pageShapes.home.text.map((name) => [name, `Made-up ${name}`])
 )
 
+/** A made-up page item with made-up copy for every name its page's shape asks for. */
+export function madeUpPage(key, item = {}) {
+  const shape = pageShapes[key]
+  const named = (names, value) =>
+    names.length > 0 &&
+    Object.fromEntries(names.map((name) => [name, value(name)]))
+  const parts = {
+    text: named(shape.text, (name) => `Made-up ${name}`),
+    prose: named(shape.prose, (name) => [
+      { type: 'paragraph', content: [{ text: `Made-up ${name}` }] }
+    ]),
+    media: named(shape.media, () => 'media/images/hero.png')
+  }
+  return {
+    kind: 'page',
+    key,
+    data: Object.fromEntries(
+      Object.entries(parts).filter(([, value]) => value)
+    ),
+    ...item
+  }
+}
+
 export function madeUpItems(heading = 'A made-up home page') {
   return [
     {
@@ -26,12 +49,7 @@ export function madeUpItems(heading = 'A made-up home page') {
         media: { hero: 'media/images/hero.png', logo: 'media/images/logo.svg' }
       }
     },
-    {
-      kind: 'page',
-      key: 'about',
-      path: '/about',
-      data: { text: { heading: 'About' } }
-    },
+    madeUpPage('about', { path: '/about' }),
     {
       kind: 'oldAddress',
       key: 'about-us',

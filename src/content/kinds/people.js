@@ -42,6 +42,10 @@ export const inspirationPerson = {
 /**
  * A lane of the inspiration page: an area (by key), the people who inspired its ideas or are tied
  * to them (by key), and the ideas, by number. Its key is its area's.
+ *
+ * `map` places the area on the page's connection map: its box's left edge and width, in the map's
+ * units, and its name in lines. A person marked `below` is drawn under the area rather than with
+ * the people across the top.
  */
 export const inspirationLane = {
   path: 'forbidden',
@@ -54,13 +58,19 @@ export const inspirationLane = {
       .items(
         Joi.object({
           person: token.required(),
-          link: Joi.string().valid('inspired', 'tied').required()
+          link: Joi.string().valid('inspired', 'tied').required(),
+          below: Joi.boolean()
         })
       )
       .min(1)
       .required(),
     ideas: Joi.array().items(ideaNumber).required(),
-    branchFrom: token
+    branchFrom: token,
+    map: Joi.object({
+      x: Joi.number().min(0).required(),
+      width: Joi.number().positive().required(),
+      lines: Joi.array().items(text).min(1).required()
+    }).required()
   })
 }
 
