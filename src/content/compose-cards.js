@@ -205,8 +205,9 @@ function ordersIn(area, cards) {
  * and each published, shown card comes in as one, ordered in its area, with a themes area's entry
  * added where it has none. A hidden card leaves its themes entry and its lanes (research R13);
  * other references to its number stay, and the reader's site names it there without a link.
- * Returns `{ items, leftOut }`: leftOut names the keys of the experiments the items had whose
- * number no card of the service has, so nothing replaced them.
+ * Returns `{ items, leftOut, hiddenPaths }`: leftOut names the keys of the experiments the items
+ * had whose number no card of the service has, so nothing replaced them; hiddenPaths are the
+ * addresses hidden cards keep, which an old address may still lead to.
  */
 export function composeCards(items, cards) {
   const numbers = new Set(cards.map((card) => card.number))
@@ -272,7 +273,8 @@ export function composeCards(items, cards) {
         }),
       ...cardItems
     ],
-    leftOut
+    leftOut,
+    hiddenPaths: new Set(hidden.map((card) => card.path))
   }
 }
 

@@ -97,10 +97,14 @@ export async function publishCards(
     ])
 
     const fromItems = activeItems.map(asPackageItem)
-    const { items } = composeCards(fromItems, cardsAs(stored, fromItems))
+    const { items, hiddenPaths } = composeCards(
+      fromItems,
+      cardsAs(stored, fromItems)
+    )
     const checked = checkVersionItems(
       items,
-      new Set(activeMedia.map(({ path }) => path))
+      new Set(activeMedia.map(({ path }) => path)),
+      { hiddenPaths }
     )
     if (checked.errorCount > 0) {
       throw new PublishRefused(

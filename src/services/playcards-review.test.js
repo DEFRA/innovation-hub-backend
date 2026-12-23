@@ -584,6 +584,28 @@ describe('reviewing cards', () => {
       )
     })
 
+    test('keeps an old address that leads to the card, for it to lead there again', async () => {
+      await switchOn()
+      const card = await db.collection('playcards').findOne({ number: 13 })
+      const active = await findActiveContentVersion(db)
+      await db.collection('contentItems').insertOne({
+        versionId: active.id,
+        kind: 'oldAddress',
+        key: 'made-up-old-address',
+        data: { from: '/made-up-old-address', to: card.path }
+      })
+
+      const hidden = await hide(card)
+
+      expect(hidden.hidden).toBe(true)
+      expect(
+        (await activeItems()).some(
+          ({ key, data }) =>
+            key === 'made-up-old-address' && data.to === card.path
+        )
+      ).toBe(true)
+    })
+
     test('only a published card, once, from the current revision', async () => {
       await switchOn()
       const card = await db.collection('playcards').findOne({ number: 13 })
