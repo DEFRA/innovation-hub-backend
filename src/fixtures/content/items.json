@@ -4037,7 +4037,19 @@
           "footerNextLabel": "Next made-up area",
           "footerNextLink": "{{areaName}} →",
           "footerStartLabel": "Back to the made-up start",
-          "footerStartLink": "The made-up areas ↗"
+          "footerStartLink": "The made-up areas ↗",
+          "openExperimentText": "Open the made-up experiment",
+          "sharedCardHome": "Made up in {{areaName}}",
+          "sequenceFirstTier": "The made-up foundation",
+          "sequenceFirstConnector": "then made-up relationships",
+          "sequenceSecondTier": "Then made-up extension",
+          "sequenceSecondConnectorOne": "and this made-up thing",
+          "sequenceSecondConnectorMany": "and these made-up things",
+          "sequenceThirdTierOne": "Then this made-up one",
+          "sequenceThirdTierMany": "Then these made-up ones",
+          "hubCoreLabel": "Build the made-up capability once",
+          "hubConnectorLabel": "Then ask made-up questions",
+          "hubFlavoursLabel": "Made-up flavours"
         }
       }
     },
