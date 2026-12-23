@@ -7085,7 +7085,6 @@
             "Made-up section titles  8",
             "Made-up section titles  9"
           ],
-          "colourLede": "Made-up colour lede",
           "coreColoursHeading": "Made-up core colours heading",
           "coreColourTokens": [
             "Made-up core colour tokens  1",
@@ -7106,7 +7105,6 @@
             "Made-up core colour roles  4"
           ],
           "paletteHeading": "Made-up palette heading",
-          "paletteLede": "Made-up palette lede",
           "paletteTokens": [
             "Made-up palette tokens  1",
             "Made-up palette tokens  2",
@@ -7187,7 +7185,6 @@
             "Made-up spacing labels  6"
           ],
           "spacingTooltip": "Made-up spacing tooltip {{token}} {{value}}",
-          "spacingNote": "Made-up spacing note",
           "radiusHeading": "Made-up radius heading",
           "radiusCardValue": "Made-up radius card value",
           "radiusCardToken": "Made-up radius card token",
@@ -7226,7 +7223,6 @@
           ],
           "componentsLede": "Made-up components lede",
           "cardHeading": "Made-up card heading",
-          "cardNote": "Made-up card note",
           "compactCardHeading": "Made-up compact card heading",
           "chipsHeading": "Made-up chips heading",
           "chipSamples": [
@@ -7238,7 +7234,6 @@
           "capabilityHeading": "Made-up capability heading",
           "invertedHeading": "Made-up inverted heading",
           "invertedSample": "Made-up inverted sample",
-          "experimentPageLede": "Made-up experiment page lede",
           "anatomyHeading": "Made-up anatomy heading",
           "anatomyLede": "Made-up anatomy lede",
           "anatomyCaption": "Made-up anatomy caption",
@@ -7281,24 +7276,14 @@
             "Made-up anatomy fields  9"
           ],
           "heroSpecimenHeading": "Made-up hero specimen heading",
-          "heroSpecimenLede": "Made-up hero specimen lede",
-          "backLinkNote": "Made-up back link note",
           "washesHeading": "Made-up washes heading",
           "washTokenText": "Made-up wash token text {{colour}}",
           "washSample": "Made-up wash sample",
           "evidenceHeading": "Made-up evidence heading",
-          "evidenceNote": "Made-up evidence note",
           "smallestHeading": "Made-up smallest heading",
           "smallestSampleTitle": "Made-up smallest sample title",
           "smallestSampleText": "Made-up smallest sample text",
           "writingRulesHeading": "Made-up writing rules heading",
-          "writingRules": [
-            "Made-up writing rules  1",
-            "Made-up writing rules  2",
-            "Made-up writing rules  3",
-            "Made-up writing rules  4"
-          ],
-          "illustrationLede": "Made-up illustration lede",
           "illustrationNote": "Made-up illustration note",
           "motionLede": "Made-up motion lede",
           "motionCaption": "Made-up motion caption",
@@ -7329,16 +7314,37 @@
             "Made-up motion details  5"
           ],
           "accessibilityLede": "Made-up accessibility lede",
-          "accessibilityCommitments": [
-            "Made-up accessibility commitments  1",
-            "Made-up accessibility commitments  2",
-            "Made-up accessibility commitments  3",
-            "Made-up accessibility commitments  4",
-            "Made-up accessibility commitments  5",
-            "Made-up accessibility commitments  6",
-            "Made-up accessibility commitments  7"
+          "dreamBigCardLabel": "Made-up dream big card label",
+          "cardSpecimenKeys": [
+            "01-a-made-up-experiment",
+            "03-a-made-up-original"
           ],
-          "dreamBigCardLabel": "Made-up dream big card label"
+          "dreamBigTag": "MADE-UP BIG",
+          "cardKicker": "Made-up experiment {{number}}",
+          "cardLinkLabel": "Open made-up experiment {{number}}: {{title}}",
+          "cardExploreText": "Made-up explore",
+          "capabilityStripLabel": "Made-up capabilities: {{capabilities}}",
+          "capabilityJoin": ", ",
+          "capabilityDemo": [
+            "CONNECT",
+            "LEARN"
+          ],
+          "heroSpecimenEyebrow": "Made-up experiment 06",
+          "heroSpecimenTitle": "A made-up hero",
+          "heroSpecimenRoleNote": "A made-up role note",
+          "evidenceSamples": [
+            "Made-up evidence 1",
+            "Made-up evidence 2",
+            "Made-up evidence 3"
+          ],
+          "washAreaNames": [
+            "Made-up area",
+            "Made-up sequencing"
+          ],
+          "washColours": [
+            "yellow",
+            "coral"
+          ]
         },
         "prose": {
           "monoRuleNote": [
@@ -7388,6 +7394,293 @@
                 {
                   "text": "Made-up motion note"
                 }
+              ]
+            }
+          ],
+          "colourLede": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up colour lede with "
+                },
+                {
+                  "text": "made-up code",
+                  "code": true
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ],
+          "paletteLede": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up palette lede with "
+                },
+                {
+                  "text": "made-up code",
+                  "code": true
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ],
+          "spacingNote": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up spacing note with "
+                },
+                {
+                  "text": "made-up code",
+                  "code": true
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ],
+          "cardNote": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up card note with "
+                },
+                {
+                  "text": "made-up code",
+                  "code": true
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ],
+          "experimentPageLede": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up experiment page lede with "
+                },
+                {
+                  "text": "made-up code",
+                  "code": true
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ],
+          "heroSpecimenLede": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up hero specimen lede with "
+                },
+                {
+                  "text": "made-up code",
+                  "code": true
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ],
+          "backLinkNote": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up back link note with "
+                },
+                {
+                  "text": "made-up code",
+                  "code": true
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ],
+          "evidenceNote": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up evidence note with "
+                },
+                {
+                  "text": "made-up code",
+                  "code": true
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ],
+          "illustrationLede": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Made-up illustration lede with "
+                },
+                {
+                  "text": "made-up code",
+                  "code": true
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ],
+          "writingRules": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Made-up writing rules  1"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Made-up writing rules  2"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Made-up writing rules  3"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Made-up writing rules  4 with "
+                      },
+                      {
+                        "text": "<made-up>",
+                        "code": true
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "accessibilityCommitments": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Made-up accessibility commitments  1"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Made-up accessibility commitments  2"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Made-up accessibility commitments  3"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Made-up accessibility commitments  4"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Made-up accessibility commitments  5"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Made-up accessibility commitments  6"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Made-up accessibility commitments  7 with "
+                      },
+                      {
+                        "text": "<made-up>",
+                        "code": true
+                      }
+                    ]
+                  }
+                ]
               ]
             }
           ]

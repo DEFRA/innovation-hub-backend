@@ -22,6 +22,17 @@ describe('#blocks', () => {
         ]
       ],
       [
+        'code, which may look like markup',
+        [
+          paragraph(
+            { text: 'Make it one ' },
+            { text: '<a>', code: true },
+            { text: ' with ' },
+            { text: 'aria-live="polite"', code: true, strong: true }
+          )
+        ]
+      ],
+      [
         'headings at levels 2 to 4',
         [2, 3, 4].map((level) => ({
           type: 'heading',
@@ -237,6 +248,16 @@ describe('#blocks', () => {
         'markup in text',
         [paragraph({ text: 'Copy <script>alert(1)</script>' })],
         'must not hold markup'
+      ],
+      [
+        'markup in text that is not code',
+        [paragraph({ text: 'Make it one <a>' }, { text: '<a>', code: false })],
+        'must not hold markup'
+      ],
+      [
+        'empty code',
+        [paragraph({ text: '', code: true })],
+        'not allowed to be empty'
       ],
       [
         'an HTML comment in text',
