@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
 import { Readable } from 'node:stream'
 import { audit } from '@defra/cdp-auditing'
 import { MongoClient } from 'mongodb'
@@ -27,6 +29,8 @@ import {
   packageFiles,
   zipOf
 } from '#/common/test-helpers/content-package.js'
+import { switchAuthoringOn } from './authoring-switch.js'
+import { seedFixtures } from './seed-fixtures.js'
 
 vi.mock('@defra/cdp-auditing', () => ({ audit: vi.fn() }))
 
@@ -399,6 +403,101 @@ describe('content imports', () => {
       )
       expect((await findImport(db, 'upload-1')).status).toBe('ready')
       await otherInstance.free()
+    })
+  })
+
+  describe('after card writing is switched on', () => {
+    const fixture = (path) =>
+      readFile(new URL(`../fixtures/content/${path}`, import.meta.url))
+
+    // The made-up fixture package, with its items changed as given
+    async function fixturePackage(change) {
+      const { items } = JSON.parse(await fixture('items.json'))
+      const itemsJson = JSON.stringify({ items: change(items) })
+      const media = [
+        'media/images/placeholder-icon.svg',
+        'media/images/placeholder-hero.svg',
+        'media/downloads/sample-notes.md'
+      ]
+      return {
+        'package.json': JSON.stringify({
+          formatVersion: 1,
+          snapshotCommit: '0000001',
+          contentHash: createHash('sha256').update(itemsJson).digest('hex'),
+          createdAt: '2026-12-23T00:00:00Z'
+        }),
+        'items.json': itemsJson,
+        ...Object.fromEntries(
+          await Promise.all(
+            media.map(async (path) => [path, await fixture(path)])
+          )
+        )
+      }
+    }
+
+    test('keeps the service’s cards, takes the rest from the package, and lists the package’s cards left out', async () => {
+      await seedFixtures({ db, locker, logger, mediaStore: fakeMediaStore() })
+      await switchAuthoringOn(db, { locker, logger, oid: admin })
+      // A card changed in the service since the switch
+      await db
+        .collection('playcards')
+        .updateOne(
+          { number: 13 },
+          { $set: { 'fields.title': 'Renamed in the service' } }
+        )
+      const files = await fixturePackage((items) => {
+        const wild = items.find(({ key }) => key === 'made-up-wild-card')
+        wild.data.title = 'Renamed in the package'
+        const home = items.find(({ key }) => key === 'home')
+        home.data.text.heroJumpLinkText = 'See the changed made-up areas'
+        const extra = structuredClone(
+          items.find(({ key }) => key === 'made-up-other-wild-card')
+        )
+        extra.key = 'made-up-new-in-package'
+        extra.path = '/experiment/made-up-new-in-package'
+        extra.data.id = 99
+        return [...items, extra]
+      })
+      const mediaStore = fakeMediaStore(await readyImport('upload-1', files))
+
+      const result = await run('upload-1', mediaStore)
+
+      expect(result).toMatchObject({
+        status: 'complete',
+        leftOut: ['made-up-new-in-package']
+      })
+      expect(
+        (await findActiveItem(db, 'experiment', 'made-up-wild-card')).data.title
+      ).toBe('Renamed in the service')
+      expect(
+        await findActiveItem(db, 'experiment', 'made-up-new-in-package')
+      ).toBeNull()
+      expect(
+        (await findActiveItem(db, 'page', 'home')).data.text.heroJumpLinkText
+      ).toBe('See the changed made-up areas')
+      expect(audit).toHaveBeenLastCalledWith(
+        expect.objectContaining({ event: 'content-import', leftOut: 1 })
+      )
+      expect(await findImport(db, 'upload-1')).toMatchObject({
+        leftOut: ['made-up-new-in-package']
+      })
+    })
+
+    test('before the switch, takes the package’s cards as they are', async () => {
+      await seedFixtures({ db, locker, logger, mediaStore: fakeMediaStore() })
+      const files = await fixturePackage((items) => {
+        items.find(({ key }) => key === 'made-up-wild-card').data.title =
+          'Renamed in the package'
+        return items
+      })
+      const mediaStore = fakeMediaStore(await readyImport('upload-1', files))
+
+      const result = await run('upload-1', mediaStore)
+
+      expect(result.leftOut).toBeUndefined()
+      expect(
+        (await findActiveItem(db, 'experiment', 'made-up-wild-card')).data.title
+      ).toBe('Renamed in the package')
     })
   })
 

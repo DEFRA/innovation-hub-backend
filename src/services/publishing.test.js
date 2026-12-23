@@ -7,6 +7,7 @@ import {
   contentLock,
   findActiveContentVersion,
   listContentVersions,
+  switchContentVersion,
   prepareContentVersions
 } from './content-versions.js'
 import { createPlaycardIndexes } from './playcards.js'
@@ -213,6 +214,19 @@ describe('the switch and publishing', () => {
       })
       // It shares the active version's media
       expect(mediaStore.putMediaFile).toHaveBeenCalledTimes(3)
+    })
+
+    test('an admin undoes a publish by switching back to the version before', async () => {
+      await switchOn()
+      const before = (await findActiveContentVersion(db)).id
+      await publish({ cardsAs: (cards) => [...cards, approved] })
+
+      await switchContentVersion(db, before, { locker, logger, oid: adminOid })
+
+      expect((await findActiveContentVersion(db)).id).toBe(before)
+      expect(
+        (await activeItems()).find(({ key }) => key === 'a-made-up-new-card')
+      ).toBeUndefined()
     })
 
     test('changes nothing for readers when the step it is for fails', async () => {
