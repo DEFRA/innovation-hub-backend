@@ -224,21 +224,6 @@
       }
     },
     {
-      "kind": "assessment",
-      "key": "1",
-      "data": {
-        "prize": 4,
-        "problem": 5,
-        "mechanism": 3,
-        "learnability": 4,
-        "leverage": 2,
-        "call": "try-first",
-        "shape": "A made-up probe",
-        "duration": "2–3 weeks",
-        "fte": 2
-      }
-    },
-    {
       "kind": "canvas",
       "key": "made-up-canvas",
       "order": 0,
@@ -268,28 +253,6 @@
       "order": 1,
       "data": {
         "name": "LEARN"
-      }
-    },
-    {
-      "kind": "deliveryTeam",
-      "key": "made-up-team",
-      "order": 0,
-      "data": {
-        "name": "MADE-UP TEAM",
-        "shortName": "Made-up team",
-        "title": "A team for made-up work",
-        "composition": "Made-up people, part time",
-        "mission": "To try made-up ideas.",
-        "bestWhen": "The idea is made up.",
-        "boundary": "Anything real."
-      }
-    },
-    {
-      "kind": "deliveryTeamFit",
-      "key": "1",
-      "data": {
-        "lead": "made-up-team",
-        "rationale": "It is made up, like the team."
       }
     },
     {
@@ -2791,22 +2754,6 @@
       }
     },
     {
-      "kind": "horizon",
-      "key": "now",
-      "order": 0,
-      "data": {
-        "name": "Now"
-      }
-    },
-    {
-      "kind": "horizon",
-      "key": "later",
-      "order": 1,
-      "data": {
-        "name": "Later"
-      }
-    },
-    {
       "kind": "inspirationLane",
       "key": "made-up-area",
       "order": 0,
@@ -3073,7 +3020,8 @@
         },
         "strategy": {
           "primaryMission": "M1",
-          "rationale": "A made-up reason."
+          "rationale": "A made-up reason for idea 1.",
+          "secondaryMission": "M2"
         },
         "value": {
           "lenses": [
@@ -3170,7 +3118,7 @@
           "CONNECT",
           "LEARN"
         ],
-        "horizon": "Now",
+        "horizon": "Now -> Next",
         "evidenceStatus": "Made up",
         "domainExpressions": {
           "defaultDomain": "farming",
@@ -3220,8 +3168,8 @@
           }
         },
         "strategy": {
-          "primaryMission": "M1",
-          "rationale": "A made-up reason."
+          "primaryMission": "M2",
+          "rationale": "A made-up reason for idea 3."
         },
         "value": {
           "lenses": [
@@ -3298,7 +3246,7 @@
         ],
         "illustration": "media/images/placeholder-icon.svg",
         "cardVariant": "a",
-        "cardColour": "yellow",
+        "cardColour": "cyan",
         "relatedExperimentIds": [
           2
         ]
@@ -3318,11 +3266,11 @@
           "CONNECT",
           "LEARN"
         ],
-        "horizon": "Now",
+        "horizon": "Next",
         "evidenceStatus": "Made up",
         "strategy": {
           "primaryMission": "M1",
-          "rationale": "A made-up reason."
+          "rationale": "A made-up reason for idea 4."
         },
         "value": {
           "lenses": [
@@ -3399,7 +3347,7 @@
         ],
         "illustration": "media/images/placeholder-icon.svg",
         "cardVariant": "a",
-        "cardColour": "yellow",
+        "cardColour": "pink",
         "relatedExperimentIds": [
           2
         ]
@@ -3419,7 +3367,7 @@
           "CONNECT",
           "LEARN"
         ],
-        "horizon": "Now",
+        "horizon": "Next -> Later",
         "evidenceStatus": "Made up",
         "domainExpressions": {
           "defaultDomain": "farming",
@@ -3469,8 +3417,8 @@
           }
         },
         "strategy": {
-          "primaryMission": "M1",
-          "rationale": "A made-up reason."
+          "primaryMission": "M3",
+          "rationale": "A made-up reason for idea 7."
         },
         "value": {
           "lenses": [
@@ -3547,7 +3495,7 @@
         ],
         "illustration": "media/images/placeholder-icon.svg",
         "cardVariant": "a",
-        "cardColour": "yellow",
+        "cardColour": "green",
         "relatedExperimentIds": [
           2
         ]
@@ -3567,7 +3515,7 @@
           "CONNECT",
           "LEARN"
         ],
-        "horizon": "Now",
+        "horizon": "Later",
         "evidenceStatus": "Made up",
         "domainExpressions": {
           "defaultDomain": "farming",
@@ -3618,7 +3566,7 @@
         },
         "strategy": {
           "primaryMission": "M1",
-          "rationale": "A made-up reason."
+          "rationale": "A made-up reason for idea 8."
         },
         "value": {
           "lenses": [
@@ -3718,8 +3666,8 @@
         "horizon": "Now",
         "evidenceStatus": "Made up",
         "strategy": {
-          "primaryMission": "M1",
-          "rationale": "A made-up reason."
+          "primaryMission": "M2",
+          "rationale": "A made-up reason for idea 14."
         },
         "value": {
           "lenses": [
@@ -3796,7 +3744,7 @@
         ],
         "illustration": "media/images/placeholder-icon.svg",
         "cardVariant": "a",
-        "cardColour": "yellow",
+        "cardColour": "cyan",
         "relatedExperimentIds": [
           2
         ]
@@ -3973,26 +3921,6 @@
         },
         "media": {
           "picture": "media/images/placeholder-hero.svg"
-        }
-      }
-    },
-    {
-      "kind": "page",
-      "key": "workshop",
-      "path": "/workshop",
-      "order": 2,
-      "data": {
-        "text": {
-          "title": "Sample guide",
-          "steps": [
-            "Read the notes",
-            "Try the service",
-            "Tell no one"
-          ]
-        },
-        "media": {
-          "icon": "media/images/placeholder-icon.svg",
-          "notes": "media/downloads/sample-notes.md"
         }
       }
     },
@@ -4733,26 +4661,6 @@
       }
     },
     {
-      "kind": "persona",
-      "key": "made-up-person",
-      "order": 0,
-      "data": {
-        "name": "Made-up person",
-        "descriptor": "Someone made up",
-        "group": "Made-up people",
-        "question": "Is any of this real?",
-        "image": "media/images/placeholder-icon.svg",
-        "matches": [
-          {
-            "idea": 1,
-            "fit": "answers",
-            "basis": "pack",
-            "note": "The made-up experiment answers it."
-          }
-        ]
-      }
-    },
-    {
       "kind": "pipelineCheck",
       "key": "pipeline-check",
       "data": {
@@ -4796,22 +4704,6 @@
           }
         ],
         "next": "Carry on."
-      }
-    },
-    {
-      "kind": "portfolioCall",
-      "key": "try-first",
-      "order": 0,
-      "data": {
-        "name": "TRY FIRST"
-      }
-    },
-    {
-      "kind": "portfolioCall",
-      "key": "later",
-      "order": 1,
-      "data": {
-        "name": "LATER"
       }
     },
     {
@@ -4898,28 +4790,6 @@
       }
     },
     {
-      "kind": "theme",
-      "key": "made-up-theme",
-      "order": 0,
-      "data": {
-        "title": "A made-up theme",
-        "summary": "Ideas grouped for trying the service locally.",
-        "ideas": [
-          1
-        ]
-      }
-    },
-    {
-      "kind": "transformationMission",
-      "key": "m1",
-      "order": 0,
-      "data": {
-        "code": "M1",
-        "name": "A made-up mission",
-        "prompt": "What would a made-up mission ask?"
-      }
-    },
-    {
       "kind": "visionOutcome",
       "key": "nothing-is-real",
       "order": 0,
@@ -4928,6 +4798,715 @@
         "people": [
           "made-up-person"
         ]
+      }
+    },
+    {
+      "kind": "portfolioCall",
+      "key": "do-first",
+      "order": 0,
+      "data": {
+        "name": "MADE-UP NOW"
+      }
+    },
+    {
+      "kind": "portfolioCall",
+      "key": "learn-first",
+      "order": 1,
+      "data": {
+        "name": "MADE-UP CHECK"
+      }
+    },
+    {
+      "kind": "portfolioCall",
+      "key": "foundational-enabler",
+      "order": 2,
+      "data": {
+        "name": "MADE-UP BASE"
+      }
+    },
+    {
+      "kind": "portfolioCall",
+      "key": "strategic-bet",
+      "order": 3,
+      "data": {
+        "name": "MADE-UP BIG"
+      }
+    },
+    {
+      "kind": "portfolioCall",
+      "key": "later",
+      "order": 4,
+      "data": {
+        "name": "MADE-UP LATER"
+      }
+    },
+    {
+      "kind": "horizon",
+      "key": "now",
+      "order": 0,
+      "data": {
+        "name": "Now"
+      }
+    },
+    {
+      "kind": "horizon",
+      "key": "next",
+      "order": 1,
+      "data": {
+        "name": "Next"
+      }
+    },
+    {
+      "kind": "horizon",
+      "key": "later",
+      "order": 2,
+      "data": {
+        "name": "Later"
+      }
+    },
+    {
+      "kind": "deliveryTeam",
+      "key": "wayfinders",
+      "order": 0,
+      "data": {
+        "name": "MADE-UP FINDERS",
+        "shortName": "Made-up finders",
+        "title": "A made-up team, made-up finders",
+        "composition": "Made-up people, part time",
+        "mission": "To try made-up ideas.",
+        "bestWhen": "The idea is made up.",
+        "boundary": "Anything real."
+      }
+    },
+    {
+      "kind": "deliveryTeam",
+      "key": "delivery-team",
+      "order": 1,
+      "data": {
+        "name": "MADE-UP MAKERS",
+        "shortName": "Made-up makers",
+        "title": "A made-up team, made-up makers",
+        "composition": "Made-up people, part time",
+        "mission": "To try made-up ideas.",
+        "bestWhen": "The idea is made up.",
+        "boundary": "Anything real."
+      }
+    },
+    {
+      "kind": "deliveryTeam",
+      "key": "radical-team",
+      "order": 2,
+      "data": {
+        "name": "MADE-UP ASKERS",
+        "shortName": "Made-up askers",
+        "title": "A made-up team, made-up askers",
+        "composition": "Made-up people, part time",
+        "mission": "To try made-up ideas.",
+        "bestWhen": "The idea is made up.",
+        "boundary": "Anything real."
+      }
+    },
+    {
+      "kind": "transformationMission",
+      "key": "m1",
+      "order": 0,
+      "data": {
+        "code": "M1",
+        "name": "Made-up mission 1",
+        "prompt": "What would made-up mission 1 ask?"
+      }
+    },
+    {
+      "kind": "transformationMission",
+      "key": "m2",
+      "order": 1,
+      "data": {
+        "code": "M2",
+        "name": "Made-up mission 2",
+        "prompt": "What would made-up mission 2 ask?"
+      }
+    },
+    {
+      "kind": "transformationMission",
+      "key": "m3",
+      "order": 2,
+      "data": {
+        "code": "M3",
+        "name": "Made-up mission 3",
+        "prompt": "What would made-up mission 3 ask?"
+      }
+    },
+    {
+      "kind": "transformationMission",
+      "key": "m4",
+      "order": 3,
+      "data": {
+        "code": "M4",
+        "name": "Made-up mission 4",
+        "prompt": "What would made-up mission 4 ask?"
+      }
+    },
+    {
+      "kind": "transformationMission",
+      "key": "m5",
+      "order": 4,
+      "data": {
+        "code": "M5",
+        "name": "Made-up mission 5",
+        "prompt": "What would made-up mission 5 ask?"
+      }
+    },
+    {
+      "kind": "transformationMission",
+      "key": "m6",
+      "order": 5,
+      "data": {
+        "code": "M6",
+        "name": "Made-up mission 6",
+        "prompt": "What would made-up mission 6 ask?"
+      }
+    },
+    {
+      "kind": "assessment",
+      "key": "1",
+      "data": {
+        "prize": 5,
+        "problem": 4,
+        "mechanism": 4,
+        "learnability": 3,
+        "leverage": 5,
+        "call": "do-first",
+        "shape": "A made-up probe for idea 1",
+        "duration": "3–5 weeks",
+        "fte": 2.5
+      }
+    },
+    {
+      "kind": "deliveryTeamFit",
+      "key": "1",
+      "data": {
+        "lead": "delivery-team",
+        "rationale": "Idea 1 is made up, like the team.",
+        "alsoFits": [
+          "wayfinders"
+        ]
+      }
+    },
+    {
+      "kind": "assessment",
+      "key": "3",
+      "data": {
+        "prize": 3,
+        "problem": 3,
+        "mechanism": 2,
+        "learnability": 4,
+        "leverage": 3,
+        "call": "learn-first",
+        "shape": "A made-up probe for idea 3",
+        "duration": "5–7 weeks",
+        "fte": 1.5
+      }
+    },
+    {
+      "kind": "deliveryTeamFit",
+      "key": "3",
+      "data": {
+        "lead": "wayfinders",
+        "rationale": "Idea 3 is made up, like the team."
+      }
+    },
+    {
+      "kind": "assessment",
+      "key": "4",
+      "data": {
+        "prize": 2,
+        "problem": 2,
+        "mechanism": 3,
+        "learnability": 1,
+        "leverage": 4,
+        "call": "foundational-enabler",
+        "shape": "A made-up probe for idea 4",
+        "duration": "2–4 weeks",
+        "fte": 2.5
+      }
+    },
+    {
+      "kind": "deliveryTeamFit",
+      "key": "4",
+      "data": {
+        "lead": "radical-team",
+        "rationale": "Idea 4 is made up, like the team."
+      }
+    },
+    {
+      "kind": "assessment",
+      "key": "7",
+      "data": {
+        "prize": 4,
+        "problem": 1,
+        "mechanism": 2,
+        "learnability": 2,
+        "leverage": 5,
+        "call": "strategic-bet",
+        "shape": "A made-up probe for idea 7",
+        "duration": "5–7 weeks",
+        "fte": 2.5
+      }
+    },
+    {
+      "kind": "deliveryTeamFit",
+      "key": "7",
+      "data": {
+        "lead": "delivery-team",
+        "rationale": "Idea 7 is made up, like the team."
+      }
+    },
+    {
+      "kind": "assessment",
+      "key": "8",
+      "data": {
+        "prize": 1,
+        "problem": 2,
+        "mechanism": 2,
+        "learnability": 2,
+        "leverage": 1,
+        "call": "later",
+        "shape": "A made-up probe for idea 8",
+        "duration": "2–4 weeks",
+        "fte": 3.5
+      }
+    },
+    {
+      "kind": "deliveryTeamFit",
+      "key": "8",
+      "data": {
+        "lead": "wayfinders",
+        "rationale": "Idea 8 is made up, like the team.",
+        "alsoFits": [
+          "radical-team",
+          "delivery-team"
+        ]
+      }
+    },
+    {
+      "kind": "assessment",
+      "key": "14",
+      "data": {
+        "prize": 4,
+        "problem": 4,
+        "mechanism": 3,
+        "learnability": 5,
+        "leverage": 3,
+        "call": "do-first",
+        "shape": "A made-up probe for idea 14",
+        "duration": "4–6 weeks",
+        "fte": 3.5
+      }
+    },
+    {
+      "kind": "deliveryTeamFit",
+      "key": "14",
+      "data": {
+        "lead": "delivery-team",
+        "rationale": "Idea 14 is made up, like the team."
+      }
+    },
+    {
+      "kind": "persona",
+      "key": "made-up-grower",
+      "order": 0,
+      "data": {
+        "name": "Made-up grower",
+        "descriptor": "Someone made up who grows things",
+        "group": "Made-up growers",
+        "question": "Is any of this real?",
+        "image": "media/images/placeholder-icon.svg",
+        "matches": [
+          {
+            "idea": 7,
+            "fit": "answers",
+            "basis": "pack",
+            "note": "Made-up idea 7 answers it."
+          },
+          {
+            "idea": 1,
+            "fit": "answers",
+            "basis": "analysis",
+            "note": "★ Made-up idea 1 answers it too."
+          },
+          {
+            "idea": 3,
+            "fit": "helps",
+            "basis": "pack",
+            "note": "Made-up idea 3 helps."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "persona",
+      "key": "made-up-checker",
+      "order": 1,
+      "data": {
+        "name": "Made-up checker",
+        "descriptor": "Someone made up who checks things",
+        "group": "Made-up checkers",
+        "question": "What should I check first?",
+        "image": "media/images/placeholder-icon.svg",
+        "matches": [
+          {
+            "idea": 14,
+            "fit": "answers",
+            "basis": "pack",
+            "note": "Made-up idea 14 answers it."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "theme",
+      "key": "made-up-first-theme",
+      "order": 0,
+      "data": {
+        "title": "A made-up first theme",
+        "summary": "Made-up ideas grouped for trying the service locally.",
+        "ideas": [
+          1,
+          3,
+          8
+        ]
+      }
+    },
+    {
+      "kind": "theme",
+      "key": "made-up-second-theme",
+      "order": 1,
+      "data": {
+        "title": "A made-up second theme",
+        "summary": "One made-up idea on its own.",
+        "ideas": [
+          4
+        ]
+      }
+    },
+    {
+      "kind": "theme",
+      "key": "made-up-third-theme",
+      "order": 2,
+      "data": {
+        "title": "A made-up third theme",
+        "summary": "The rest of the made-up ideas.",
+        "ideas": [
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "kind": "page",
+      "key": "assess-navigation",
+      "data": {
+        "text": {
+          "wordmarkText": "Made-up wordmark text",
+          "wordmarkAriaLabel": "Made-up wordmark aria label",
+          "navAriaLabel": "Made-up nav aria label",
+          "navLinkTexts": [
+            "Made-up nav link text 1",
+            "Made-up nav link text 2",
+            "Made-up nav link text 3",
+            "Made-up nav link text 4",
+            "Made-up nav link text 5",
+            "Made-up nav link text 6",
+            "Made-up nav link text 7"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "assess",
+      "path": "/assess",
+      "data": {
+        "text": {
+          "pageTitle": "Made-up page title",
+          "pageDescription": "Made-up page description",
+          "heroTitle": "Made-up hero title",
+          "illustrationBadge": "Made-up illustration badge",
+          "methodHeading": "Made-up method heading",
+          "methodNumbers": [
+            "Made-up method number 1",
+            "Made-up method number 2",
+            "Made-up method number 3"
+          ],
+          "methodTitles": [
+            "Made-up method title 1",
+            "Made-up method title 2",
+            "Made-up method title 3"
+          ],
+          "methodQuestions": [
+            "Made-up method question 1",
+            "Made-up method question 2",
+            "Made-up method question 3"
+          ],
+          "methodDetails": [
+            "Made-up method detail 1",
+            "Made-up method detail 2",
+            "Made-up method detail 3"
+          ],
+          "contextEyebrow": "Made-up context eyebrow",
+          "contextHeading": "Made-up context heading",
+          "contextIntro": "Made-up context intro",
+          "contextCallLabels": [
+            "Made-up context call label 1",
+            "Made-up context call label 2",
+            "Made-up context call label 3",
+            "Made-up context call label 4"
+          ],
+          "contextCallHeadings": [
+            "Made-up context call heading 1",
+            "Made-up context call heading 2",
+            "Made-up context call heading 3",
+            "Made-up context call heading 4"
+          ],
+          "contextCallDetails": [
+            "Made-up context call detail 1",
+            "Made-up context call detail 2",
+            "Made-up context call detail 3",
+            "Made-up context call detail 4"
+          ],
+          "boardHeading": "Made-up board heading",
+          "boardViewLinkTexts": [
+            "Made-up board view link text 1",
+            "Made-up board view link text 2",
+            "Made-up board view link text 3",
+            "Made-up board view link text 4"
+          ],
+          "boardShownStatus": "{shownCount} made-up shown",
+          "searchLabel": "Made-up search label",
+          "searchPlaceholder": "Made-up search placeholder",
+          "callFiltersAriaLabel": "Made-up call filters aria label",
+          "callFilterAllText": "Made-up call filter all text",
+          "miniSignalValueLetter": "A",
+          "miniSignalEvidenceLetter": "B",
+          "miniSignalLearnabilityLetter": "C",
+          "miniSignalValueHidden": "Made-up mini signal value hidden {valueLevel}",
+          "miniSignalEvidenceHidden": "Made-up mini signal evidence hidden {evidenceLevel}",
+          "miniSignalLearnabilityHidden": "Made-up mini signal learnability hidden {learnabilityLevel}",
+          "callCopyDoFirst": "Made-up call copy do first",
+          "callCopyLearnFirst": "Made-up call copy learn first",
+          "callCopyFoundationalEnabler": "Made-up call copy foundational enabler",
+          "callCopyStrategicBet": "Made-up call copy strategic bet",
+          "callCopyLater": "Made-up call copy later",
+          "readExperimentLinkText": "Made-up read experiment link text",
+          "signalValueLabel": "Made-up signal value label",
+          "signalEvidenceLabel": "Made-up signal evidence label",
+          "signalLearnabilityLabel": "Made-up signal learnability label",
+          "signalLevelHigh": "UP",
+          "signalLevelMedium": "MIDDLE",
+          "signalLevelLow": "DOWN",
+          "signalValueNote": "Made-up signal value note {prize} {leverage}",
+          "signalEvidenceNote": "Made-up signal evidence note {problem} {mechanism}",
+          "signalLearnabilityNote": "Made-up signal learnability note {learnability}",
+          "testShapeLabel": "Made-up test shape label",
+          "durationLabel": "Made-up duration label",
+          "coreTeamLabel": "Made-up core team label",
+          "coreTeamValue": "{fte} made-up people",
+          "emptyMessage": "Made-up empty message",
+          "gatesEyebrow": "Made-up gates eyebrow",
+          "gatesHeading": "Made-up gates heading",
+          "gateNames": [
+            "Made-up gate name 1",
+            "Made-up gate name 2",
+            "Made-up gate name 3",
+            "Made-up gate name 4",
+            "Made-up gate name 5",
+            "Made-up gate name 6"
+          ],
+          "gateMeanings": [
+            "Made-up gate meaning 1",
+            "Made-up gate meaning 2",
+            "Made-up gate meaning 3",
+            "Made-up gate meaning 4",
+            "Made-up gate meaning 5",
+            "Made-up gate meaning 6"
+          ],
+          "gatesFootnote": "Made-up gates footnote"
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "assess-missions",
+      "path": "/assess/missions",
+      "data": {
+        "text": {
+          "pageTitle": "Made-up page title",
+          "pageDescription": "Made-up page description",
+          "heroTitle": "Made-up hero title",
+          "heroIntro": "Made-up hero intro",
+          "indexHeading": "Made-up index heading",
+          "indexMissionLabel": "Made-up index mission label {missionNumber}",
+          "indexCountHidden": "Made-up index count hidden",
+          "boardEyebrow": "Made-up board eyebrow",
+          "boardHeading": "Made-up board heading",
+          "boardShownStatus": "{shownCount} of {totalCount} made-up shown",
+          "searchLabel": "Made-up search label",
+          "searchPlaceholder": "Made-up search placeholder",
+          "showAllButton": "Made-up show all button",
+          "groupNumberLabel": "Made-up group number label",
+          "groupPrimaryCount": "{primaryCount} made-up first",
+          "cardExperimentLabel": "Made-up card experiment label {experimentNumber}",
+          "cardAlsoSupportsLabel": "Made-up card also supports label",
+          "cardAlsoSupportsMission": "Made-up card also supports mission {missionNumber} {missionName}",
+          "cardValueChainLabel": "Made-up card value chain label",
+          "cardLinkText": "Made-up card link text",
+          "cardLinkHidden": "Made-up card link hidden {experimentTitle}",
+          "groupEmptyMessage": "Made-up group empty message",
+          "emptyMessage": "Made-up empty message",
+          "footnote": "Made-up footnote"
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "assess-teams",
+      "path": "/assess/teams",
+      "data": {
+        "text": {
+          "pageTitle": "Made-up page title",
+          "pageDescription": "Made-up page description",
+          "heroTitle": "Made-up hero title",
+          "heroIntro": "Made-up hero intro",
+          "profilesHeading": "Made-up profiles heading",
+          "profilesIntro": "Made-up profiles intro",
+          "profileBestWhenLabel": "Made-up profile best when label",
+          "profileWatchForLabel": "Made-up profile watch for label",
+          "boardEyebrow": "Made-up board eyebrow",
+          "boardHeading": "Made-up board heading",
+          "boardShownStatus": "{shownCount} of {totalCount} made-up shown",
+          "searchLabel": "Made-up search label",
+          "searchPlaceholder": "Made-up search placeholder",
+          "teamFiltersAriaLabel": "Made-up team filters aria label",
+          "teamFilterAllText": "Made-up team filter all text",
+          "ticketExperimentLabel": "Made-up ticket experiment label {experimentNumber}",
+          "ticketFirstTestLabel": "Made-up ticket first test label",
+          "ticketFirstTestDetail": "Made-up ticket first test detail {shape} {duration}",
+          "ticketAlsoFitsLabel": "Made-up ticket also fits label",
+          "ticketLinkText": "Made-up ticket link text",
+          "ticketLinkHidden": "Made-up ticket link hidden {experimentTitle}",
+          "emptyMessage": "Made-up empty message",
+          "conversationEyebrow": "Made-up conversation eyebrow",
+          "conversationHeading": "Made-up conversation heading",
+          "conversationNumbers": [
+            "Made-up conversation number 1",
+            "Made-up conversation number 2",
+            "Made-up conversation number 3"
+          ],
+          "conversationQuestions": [
+            "Made-up conversation question 1",
+            "Made-up conversation question 2",
+            "Made-up conversation question 3"
+          ],
+          "conversationDetails": [
+            "Made-up conversation detail 1",
+            "Made-up conversation detail 2",
+            "Made-up conversation detail 3"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "assess-personas",
+      "path": "/assess/personas",
+      "data": {
+        "text": {
+          "pageTitle": "Made-up page title",
+          "pageDescription": "Made-up page description",
+          "heroTitle": "Made-up hero title",
+          "heroIntro": "Made-up hero intro",
+          "rosterHeading": "Made-up roster heading",
+          "rosterMatchCountOne": "{answerCount} made-up match",
+          "rosterMatchCountOther": "{answerCount} made-up matches",
+          "profileGroupLine": "Made-up profile group line {group} {descriptor}",
+          "profilePortraitAlt": "Made-up profile portrait alt {personaName}",
+          "profileQuestion": "“{question}”",
+          "answersHeading": "Made-up answers heading",
+          "answersIntro": "Made-up answers intro",
+          "experimentLinkAriaLabel": "Made-up experiment link aria label {experimentNumber} {experimentTitle}",
+          "experimentLabel": "Made-up experiment label {experimentNumber}",
+          "experimentLinkText": "Made-up experiment link text",
+          "noteHeading": "Made-up note heading",
+          "noteText": "Made-up note text"
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "assess-themes",
+      "path": "/assess/themes",
+      "data": {
+        "text": {
+          "pageTitle": "Made-up page title",
+          "pageDescription": "Made-up page description",
+          "heroTitle": "Made-up hero title",
+          "heroIntro": "Made-up hero intro",
+          "jumpLinksAriaLabel": "Made-up jump links aria label",
+          "themeLabel": "Made-up theme label",
+          "themeExperimentCountOne": "{experimentCount} made-up idea",
+          "themeExperimentCountOther": "{experimentCount} made-up ideas",
+          "thumbnailAriaLabel": "Made-up thumbnail aria label {experimentNumber} {experimentTitle}",
+          "thumbnailExperimentLabel": "Made-up thumbnail experiment label",
+          "noteHeading": "Made-up note heading",
+          "noteText": "Made-up note text"
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "workshop",
+      "path": "/workshop",
+      "data": {
+        "text": {
+          "pageTitle": "Made-up page title",
+          "pageDescription": "Made-up page description",
+          "heading": "Made-up heading",
+          "intro": "Made-up intro",
+          "saveNotesButton": "Made-up save notes button",
+          "copyShareLinkButton": "Made-up copy share link button",
+          "downloadNotesButton": "Made-up download notes button",
+          "downloadWordNotesLinkText": "Made-up download word notes link text",
+          "saveEditableCopyButton": "Made-up save editable copy button",
+          "openWorkshopLinkText": "Made-up open workshop link text",
+          "statusLoading": "Made-up status loading",
+          "statusSharedSnapshot": "Made-up status shared snapshot",
+          "statusRestored": "Made-up status restored",
+          "statusAutoSave": "Made-up status auto save",
+          "statusLoadFailed": "Made-up status load failed",
+          "statusSaved": "Made-up status saved",
+          "statusSavingUnavailable": "Made-up status saving unavailable",
+          "statusShareTooLong": "Made-up status share too long",
+          "statusPreviewLinkCopied": "Made-up status preview link copied",
+          "statusSnapshotLinkCopied": "Made-up status snapshot link copied",
+          "statusCopyManually": "Made-up status copy manually",
+          "confirmReplaceWithSnapshot": "Made-up confirm replace with snapshot",
+          "shareLinkLabel": "Made-up share link label",
+          "thumbnailAriaLabel": "Made-up thumbnail aria label {experimentNumber} {experimentTitle}",
+          "experimentEyebrow": "Made-up experiment eyebrow {experimentNumber} {horizon}",
+          "readExperimentLinkText": "Made-up read experiment link text",
+          "newTabHidden": "Made-up new tab hidden",
+          "notesLabel": "Made-up notes label",
+          "notesLabelHidden": "Made-up notes label hidden {experimentTitle}",
+          "notesPlaceholder": "Made-up notes placeholder",
+          "noNotesCaptured": "Made-up no notes captured",
+          "downloadFileName": "made-up-workshop-notes.txt",
+          "downloadDefaultTitle": "Made-up download default title",
+          "downloadFacilitatorLine": "Made-up download facilitator line {facilitator}",
+          "downloadExperimentLine": "Made-up download experiment line {experimentNumber} {experimentTitle}"
+        },
+        "media": {
+          "wordNotes": "media/downloads/sample-notes.md"
+        }
       }
     }
   ]

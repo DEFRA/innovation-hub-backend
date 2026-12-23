@@ -426,6 +426,207 @@ pageShapes['diagram-delivery-passport'].text.push(
   'readyButton'
 )
 
+// The header the assess pages share: its wordmark and its links
+pageShapes['assess-navigation'].text.push(
+  'wordmarkText',
+  'wordmarkAriaLabel',
+  'navAriaLabel',
+  'navLinkTexts'
+)
+
+// /assess: the signals, the labels, the candidates with their call filter and search, and the gates
+pageShapes['assess'].text.push(
+  'pageTitle',
+  'pageDescription',
+  'heroTitle',
+  'illustrationBadge',
+  'methodHeading',
+  'methodNumbers',
+  'methodTitles',
+  'methodQuestions',
+  'methodDetails',
+  'contextEyebrow',
+  'contextHeading',
+  'contextIntro',
+  'contextCallLabels',
+  'contextCallHeadings',
+  'contextCallDetails',
+  'boardHeading',
+  'boardViewLinkTexts',
+  'boardShownStatus',
+  'searchLabel',
+  'searchPlaceholder',
+  'callFiltersAriaLabel',
+  'callFilterAllText',
+  'miniSignalValueLetter',
+  'miniSignalEvidenceLetter',
+  'miniSignalLearnabilityLetter',
+  'miniSignalValueHidden',
+  'miniSignalEvidenceHidden',
+  'miniSignalLearnabilityHidden',
+  'callCopyDoFirst',
+  'callCopyLearnFirst',
+  'callCopyFoundationalEnabler',
+  'callCopyStrategicBet',
+  'callCopyLater',
+  'readExperimentLinkText',
+  'signalValueLabel',
+  'signalEvidenceLabel',
+  'signalLearnabilityLabel',
+  'signalLevelHigh',
+  'signalLevelMedium',
+  'signalLevelLow',
+  'signalValueNote',
+  'signalEvidenceNote',
+  'signalLearnabilityNote',
+  'testShapeLabel',
+  'durationLabel',
+  'coreTeamLabel',
+  'coreTeamValue',
+  'emptyMessage',
+  'gatesEyebrow',
+  'gatesHeading',
+  'gateNames',
+  'gateMeanings',
+  'gatesFootnote'
+)
+
+// /assess/missions: the missions, and the experiments in a group for each, with a mission filter and search
+pageShapes['assess-missions'].text.push(
+  'pageTitle',
+  'pageDescription',
+  'heroTitle',
+  'heroIntro',
+  'indexHeading',
+  'indexMissionLabel',
+  'indexCountHidden',
+  'boardEyebrow',
+  'boardHeading',
+  'boardShownStatus',
+  'searchLabel',
+  'searchPlaceholder',
+  'showAllButton',
+  'groupNumberLabel',
+  'groupPrimaryCount',
+  'cardExperimentLabel',
+  'cardAlsoSupportsLabel',
+  'cardAlsoSupportsMission',
+  'cardValueChainLabel',
+  'cardLinkText',
+  'cardLinkHidden',
+  'groupEmptyMessage',
+  'emptyMessage',
+  'footnote'
+)
+
+// /assess/teams: the delivery teams, and the experiments in a lane for each, with a team filter and search
+pageShapes['assess-teams'].text.push(
+  'pageTitle',
+  'pageDescription',
+  'heroTitle',
+  'heroIntro',
+  'profilesHeading',
+  'profilesIntro',
+  'profileBestWhenLabel',
+  'profileWatchForLabel',
+  'boardEyebrow',
+  'boardHeading',
+  'boardShownStatus',
+  'searchLabel',
+  'searchPlaceholder',
+  'teamFiltersAriaLabel',
+  'teamFilterAllText',
+  'ticketExperimentLabel',
+  'ticketFirstTestLabel',
+  'ticketFirstTestDetail',
+  'ticketAlsoFitsLabel',
+  'ticketLinkText',
+  'ticketLinkHidden',
+  'emptyMessage',
+  'conversationEyebrow',
+  'conversationHeading',
+  'conversationNumbers',
+  'conversationQuestions',
+  'conversationDetails'
+)
+
+// /assess/personas: the people, and the experiments that answer each one's question
+pageShapes['assess-personas'].text.push(
+  'pageTitle',
+  'pageDescription',
+  'heroTitle',
+  'heroIntro',
+  'rosterHeading',
+  'rosterMatchCountOne',
+  'rosterMatchCountOther',
+  'profileGroupLine',
+  'profilePortraitAlt',
+  'profileQuestion',
+  'answersHeading',
+  'answersIntro',
+  'experimentLinkAriaLabel',
+  'experimentLabel',
+  'experimentLinkText',
+  'noteHeading',
+  'noteText'
+)
+
+// /assess/themes: the themes, and the experiments in each
+pageShapes['assess-themes'].text.push(
+  'pageTitle',
+  'pageDescription',
+  'heroTitle',
+  'heroIntro',
+  'jumpLinksAriaLabel',
+  'themeLabel',
+  'themeExperimentCountOne',
+  'themeExperimentCountOther',
+  'thumbnailAriaLabel',
+  'thumbnailExperimentLabel',
+  'noteHeading',
+  'noteText'
+)
+
+// /workshop and /assess/workshop: notes on each experiment, kept in the browser
+pageShapes['workshop'].text.push(
+  'pageTitle',
+  'pageDescription',
+  'heading',
+  'intro',
+  'saveNotesButton',
+  'copyShareLinkButton',
+  'downloadNotesButton',
+  'downloadWordNotesLinkText',
+  'saveEditableCopyButton',
+  'openWorkshopLinkText',
+  'statusLoading',
+  'statusSharedSnapshot',
+  'statusRestored',
+  'statusAutoSave',
+  'statusLoadFailed',
+  'statusSaved',
+  'statusSavingUnavailable',
+  'statusShareTooLong',
+  'statusPreviewLinkCopied',
+  'statusSnapshotLinkCopied',
+  'statusCopyManually',
+  'confirmReplaceWithSnapshot',
+  'shareLinkLabel',
+  'thumbnailAriaLabel',
+  'experimentEyebrow',
+  'readExperimentLinkText',
+  'newTabHidden',
+  'notesLabel',
+  'notesLabelHidden',
+  'notesPlaceholder',
+  'noNotesCaptured',
+  'downloadFileName',
+  'downloadDefaultTitle',
+  'downloadFacilitatorLine',
+  'downloadExperimentLine'
+)
+pageShapes['workshop'].media.push('wordNotes')
+
 // Labels today's CSS wrote with content:, now from the copy (research R6)
 pageShapes.styleguide.text.push('dreamBigCardLabel')
 
