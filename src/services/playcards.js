@@ -453,8 +453,11 @@ async function write(db, card, update) {
   return written
 }
 
-/** Records a step in the card's history, and sends its audit event. */
-async function record(
+/**
+ * Records a step in the card's history, at most one `saved` an hour per person, and sends it as
+ * an audit event. The log names the card and step only, never a person.
+ */
+export async function record(
   db,
   card,
   action,

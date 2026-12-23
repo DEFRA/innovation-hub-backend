@@ -17,6 +17,11 @@ import {
   switchContentVersion
 } from '#/services/content-versions.js'
 import { requireRole, roles } from '#/plugins/user-token.js'
+import {
+  AuthoringRefused,
+  authoringState,
+  switchAuthoringOn
+} from '#/services/authoring-switch.js'
 
 /**
  * Reads of the active content version, for the frontend. Each answers only from the active
@@ -103,6 +108,31 @@ export const content = [
       }
 
       return h.response().code(204)
+    }
+  },
+  {
+    // Whether card writing is switched on (research R4): editors see it, as approving needs it
+    method: 'GET',
+    path: '/content/authoring',
+    options: { pre: [requireRole(roles.admin, roles.editor)] },
+    handler: (request) => authoringState(request.db)
+  },
+  {
+    // An admin switches card writing on, once: the active version's cards are carried in
+    method: 'POST',
+    path: '/content/authoring',
+    options: { pre: [requireRole(roles.admin)] },
+    async handler(request) {
+      try {
+        return await switchAuthoringOn(request.db, {
+          locker: request.locker,
+          logger: request.logger,
+          oid: request.pre.user.oid
+        })
+      } catch (error) {
+        if (!(error instanceof AuthoringRefused)) throw error
+        throw Boom.conflict(error.message)
+      }
     }
   },
   {
