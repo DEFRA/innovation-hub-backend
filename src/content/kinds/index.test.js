@@ -539,6 +539,7 @@ describe('#kinds', () => {
             ]
           }
         ],
+        groupsUnnumbered: true,
         alsoShows: [9],
         loop: [{ mode: 'ASK', question: 'A made-up question?', idea: 1 }],
         looks: ['made-up-look'],
@@ -612,7 +613,14 @@ describe('#kinds', () => {
         looks: experimentLooks,
         ...required
       } = experiment().data
-      const { groups, alsoShows, loop, looks, ...areaRequired } = area().data
+      const {
+        groups,
+        groupsUnnumbered,
+        alsoShows,
+        loop,
+        looks,
+        ...areaRequired
+      } = area().data
 
       expect(
         validateItem(
@@ -736,6 +744,13 @@ describe('#kinds', () => {
         'data.looks'
       ])
     })
+
+    test.each(['sequencing', 'hub', 'stages', 'themes', 'wild'])(
+      'accepts an area laid out as %s',
+      (template) => {
+        expect(validateItem(area({ template }))).toEqual([])
+      }
+    )
 
     test("refuses an area colour that is not one of the site's", () => {
       expect(fieldsOf(validateItem(area({ colour: 'red' })))).toEqual([
