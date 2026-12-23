@@ -1,5 +1,6 @@
 import Joi from 'joi'
 
+import { diagrams } from './diagrams.js'
 import { video as videoFields } from './kinds/fields.js'
 
 /**
@@ -103,7 +104,7 @@ const video = Joi.object({
 const diagram = Joi.object({
   type: Joi.string().valid('diagram').required(),
   name: Joi.string()
-    .pattern(/^[a-z0-9-]{1,64}$/)
+    .valid(...diagrams)
     .required()
 })
 

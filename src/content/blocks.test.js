@@ -103,7 +103,7 @@ describe('#blocks', () => {
             poster: 'media/assets/made-up-poster.jpg',
             captions: 'media/assets/made-up.vtt'
           },
-          { type: 'diagram', name: 'a-made-up-diagram' },
+          { type: 'diagram', name: 'evidence-stack' },
           paragraph({ text: 'After.' })
         ]
       ],
@@ -150,6 +150,11 @@ describe('#blocks', () => {
         'must contain at least 1 items'
       ],
       [
+        'a diagram the site does not draw',
+        [{ type: 'diagram', name: 'a-made-up-diagram' }],
+        'must be one of [assembly-line-api'
+      ],
+      [
         'a video that is not an MP4',
         [{ type: 'video', media: 'media/assets/made-up.png' }],
         'must be an MP4 video'
@@ -180,11 +185,6 @@ describe('#blocks', () => {
         'a video outside media/',
         [{ type: 'video', media: '/assets/made-up.mp4' }],
         'must be the path of a file under media/'
-      ],
-      [
-        'a diagram with a name that is not a key',
-        [{ type: 'diagram', name: 'Made Up' }],
-        'fails to match the required pattern'
       ],
       [
         'a list style other than flow',

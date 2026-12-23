@@ -220,7 +220,7 @@ describe('#kinds', () => {
                 paragraph('A made-up scene.'),
                 { type: 'quote', blocks: [paragraph('A made-up line.')] },
                 { type: 'break' },
-                { type: 'diagram', name: 'a-made-up-diagram' }
+                { type: 'diagram', name: 'evidence-stack' }
               ],
               domainValue: 'Made-up value.'
             }

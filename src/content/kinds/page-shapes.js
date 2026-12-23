@@ -253,6 +253,87 @@ pageShapes['experiment-page'].text.push(
   'pagerReturnLastLink'
 )
 
+// The diagrams the site draws, each from its own page item (spec 003 T028). Lists are drawn in
+// order, so each needs as many entries as its diagram has places for
+pageShapes['diagram-evidence-stack'].text.push(
+  'eyebrow',
+  'foundationAriaLabel',
+  'foundationTitle',
+  'foundationSources',
+  'graphAriaLabel',
+  'graphTitle',
+  'graphSubtitle',
+  'graphImageTitle',
+  'graphEntityLabels',
+  'graphMeta',
+  'capabilityAriaLabel',
+  'capabilityKicker',
+  'capabilityTitle',
+  'capabilityPrompt',
+  'branchesAriaLabel',
+  'branchQuestions',
+  'branchAnswers'
+)
+pageShapes['diagram-inquiry-stack'].text.push(
+  'eyebrow',
+  'foundationAriaLabel',
+  'foundationTitle',
+  'foundationSources',
+  'engineAriaLabel',
+  'engineTitle',
+  'engineDimensions',
+  'branchesAriaLabel',
+  'branchQuestions',
+  'branchHorizons',
+  'branchAnswers'
+)
+pageShapes['diagram-assembly-line'].text.push(
+  'stepKickers',
+  'stepTitles',
+  'passportSources',
+  'contextFileDetail',
+  'decideKicker',
+  'branchQuestions',
+  'apiEyebrow',
+  'apiStepAriaLabels',
+  'apiChecks',
+  'apiOutputs',
+  'apiBranchAnswers',
+  'uiEyebrow',
+  'uiStepAriaLabels',
+  'uiChecks',
+  'uiOutputs',
+  'uiBranchAnswers'
+)
+pageShapes['diagram-know-before-you-build'].text.push(
+  'eyebrow',
+  'imageTitle',
+  'imageDescription',
+  'sourceLabels',
+  'guideLabels',
+  'guideNotes',
+  'reachLabel',
+  'reachNote',
+  'audienceLabel',
+  'caption'
+)
+pageShapes['diagram-prevent-reconcile'].text.push(
+  'caption',
+  'todayTitle',
+  'todaySteps',
+  'tomorrowTitle',
+  'tomorrowSteps',
+  'tomorrowQuote',
+  'checkInformation'
+)
+pageShapes['diagram-prevent-reconcile'].prose.push('inconsistencyPanel')
+pageShapes['diagram-prevent-reconcile-shift'].text.push(
+  'intro',
+  'join',
+  'shiftFrom',
+  'shiftTo'
+)
+
 // Labels today's CSS wrote with content:, now from the copy (research R6)
 pageShapes.styleguide.text.push('dreamBigCardLabel')
 
