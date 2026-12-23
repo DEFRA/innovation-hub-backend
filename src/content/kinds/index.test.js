@@ -1,19 +1,29 @@
 import { kindNames, validateItem } from './index.js'
+import { madeUpPage } from '#/common/test-helpers/content-package.js'
 
-const page = (overrides = {}) => ({
-  kind: 'page',
-  key: 'about',
-  path: '/about',
-  order: 0,
-  data: {
-    text: { heading: 'A made-up heading', steps: ['One', 'Two'] },
-    prose: {
-      intro: [{ type: 'paragraph', content: [{ text: 'Made-up copy.' }] }]
+// A page with every name its shape asks for, and names besides, which a page may have
+const page = (overrides = {}) => {
+  const { data } = madeUpPage('about')
+  return {
+    kind: 'page',
+    key: 'about',
+    path: '/about',
+    order: 0,
+    data: {
+      text: {
+        ...data.text,
+        heading: 'A made-up heading',
+        steps: ['One', 'Two']
+      },
+      prose: {
+        ...data.prose,
+        intro: [{ type: 'paragraph', content: [{ text: 'Made-up copy.' }] }]
+      },
+      media: { hero: 'media/images/made up.png' }
     },
-    media: { hero: 'media/images/made up.png' }
-  },
-  ...overrides
-})
+    ...overrides
+  }
+}
 
 const oldAddress = (from, to, key = from.slice(1).replaceAll('/', '-')) => ({
   kind: 'oldAddress',
@@ -67,9 +77,9 @@ describe('#kinds', () => {
 
     test('accepts the home page and a page without a path', () => {
       expect(validateItem(page({ path: '/' }))).toEqual([])
-      expect(
-        validateItem(page({ key: 'story-page', path: undefined }))
-      ).toEqual([])
+      expect(validateItem({ ...madeUpPage('story-page'), order: 0 })).toEqual(
+        []
+      )
     })
 
     test('refuses an unknown kind', () => {
@@ -1148,9 +1158,13 @@ describe('#kinds', () => {
             title: 'A made-up lane',
             theme: 'Made up',
             spark: 'A made-up spark.',
-            people: [{ person: 'made-up-person', link: 'inspired' }],
+            people: [
+              { person: 'made-up-person', link: 'inspired' },
+              { person: 'another-made-up-person', link: 'tied', below: true }
+            ],
             ideas: [1, 2],
-            branchFrom: 'another-area'
+            branchFrom: 'another-area',
+            map: { x: 30, width: 220, lines: ['A made-up', 'lane'] }
           }
         }
       ],
@@ -1167,7 +1181,7 @@ describe('#kinds', () => {
       expect(validateItem(item)).toEqual([])
     })
 
-    test('refuses a persona match that is neither answers nor helps, and a lane with nobody in it', () => {
+    test('refuses a persona match that is neither answers nor helps, and a lane with nobody in it or no place on the map', () => {
       expect(
         fieldsOf(
           validateItem({
@@ -1200,7 +1214,7 @@ describe('#kinds', () => {
             }
           })
         )
-      ).toEqual(['data.people'])
+      ).toEqual(['data.people', 'data.map'])
     })
   })
 
