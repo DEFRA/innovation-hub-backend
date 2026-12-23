@@ -82,6 +82,18 @@ export function createMediaStore({ client, bucket }) {
       return Body
     },
 
+    /** Reads a media file as a stream, such as a drawing for an editor to choose from. */
+    async readMediaFile(key) {
+      if (!key.startsWith(mediaPrefix)) {
+        throw new Error(`Media files are kept under ${mediaPrefix}: ${key}`)
+      }
+
+      const { Body } = await client.send(
+        new GetObjectCommand({ Bucket: bucket, Key: key })
+      )
+      return Body
+    },
+
     /** Deletes keys, in batches S3 accepts. Throws if any could not be deleted. */
     async deleteKeys(keys) {
       for (let start = 0; start < keys.length; start += deleteBatchSize) {

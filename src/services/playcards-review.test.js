@@ -9,6 +9,7 @@ import {
   approvePlaycard,
   cardEvents,
   createPlaycardIndexes,
+  findDrawing,
   listDrawings,
   listPlaces,
   nextNumber,
@@ -356,6 +357,17 @@ describe('reviewing cards', () => {
       address: expect.stringMatching(/^\/media\//),
       usedBy: expect.arrayContaining([{ number: 1, title: expect.any(String) }])
     })
+  })
+
+  test('finds a drawing by its file name, and nothing else', async () => {
+    const [{ address }] = await listDrawings(db)
+    const name = address.split('/').pop()
+    const hero = await db
+      .collection('mediaFiles')
+      .findOne({ path: 'media/images/placeholder-hero.svg' })
+
+    expect(await findDrawing(db, name)).toEqual({ key: `media/${name}` })
+    expect(await findDrawing(db, hero.key.split('/').pop())).toBeNull()
   })
 
   test('lists where each area takes a new card', async () => {

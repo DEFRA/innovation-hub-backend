@@ -127,6 +127,7 @@ describe('playcard routes', () => {
   test.each([
     ['GET', '/playcards/illustrations', undefined],
     ['GET', '/playcards/areas', undefined],
+    ['GET', `/playcards/illustrations/${'a'.repeat(64)}.svg`, undefined],
     ['POST', `/playcards/${id}/return`, { revision: 1, comments: 'Made up' }],
     [
       'PUT',

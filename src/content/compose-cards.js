@@ -172,8 +172,8 @@ const flavoursIn = (area, items) =>
 
 /**
  * Where an area takes a new card (research R11), for the editor's place page: the role it gets,
- * and in a themes area its groups, each with how many entries it has. An area that takes none
- * says why instead.
+ * and in a themes area its groups, each with its entries' numbers and titles, so the editor can
+ * choose which the card follows. An area that takes none says why instead.
  */
 export function placesIn(area, items) {
   const { template, name } = area.data
@@ -197,7 +197,10 @@ export function placesIn(area, items) {
     ...(template === 'themes' && {
       groups: area.data.groups.map((group) => ({
         name: group.name,
-        entries: group.entries.length
+        entries: group.entries.map(({ idea, title }) => ({
+          ...(idea !== undefined && { number: idea }),
+          title
+        }))
       }))
     })
   }
@@ -238,7 +241,7 @@ export function placementProblem(placement, items, card = {}) {
     }
     if (
       placement.position !== undefined &&
-      (placement.position < 0 || placement.position > group.entries)
+      (placement.position < 0 || placement.position > group.entries.length)
     ) {
       return `Choose a place in ${group.name}`
     }

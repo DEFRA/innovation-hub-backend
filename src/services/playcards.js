@@ -481,6 +481,19 @@ export async function listDrawings(db) {
     }))
 }
 
+/**
+ * The media key of one of the pack's drawings, by its file name, for an editor to see it; null if
+ * the active version has no such drawing.
+ */
+export async function findDrawing(db, name) {
+  const items = await activeItems(db)
+  const active = await findActiveContentVersion(db)
+  const file = await db
+    .collection('mediaFiles')
+    .findOne({ versionId: active.id, key: `media/${name}` })
+  return file && drawingsIn(items).has(file.path) ? { key: file.key } : null
+}
+
 /** Where each area of the pack takes a new card, in the pack's order of areas. */
 export async function listPlaces(db) {
   const items = await activeItems(db)
