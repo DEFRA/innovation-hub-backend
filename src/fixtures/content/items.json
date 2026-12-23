@@ -4049,7 +4049,22 @@
           "sequenceThirdTierMany": "Then these made-up ones",
           "hubCoreLabel": "Build the made-up capability once",
           "hubConnectorLabel": "Then ask made-up questions",
-          "hubFlavoursLabel": "Made-up flavours"
+          "hubFlavoursLabel": "Made-up flavours",
+          "policyLoopHeading": "From made-up intent to made-up outcomes",
+          "conceptVideoTitle": "A made-up concept video",
+          "conceptVideoLabel": "A made-up concept video, with captions",
+          "conceptVideoCaption": "A made-up video, one second long.",
+          "conceptVideoLinkText": "Watch the made-up video",
+          "conceptVideoBackText": "Back to {{areaName}}",
+          "conceptVideoCaptionsTrackLabel": "English",
+          "nestedAlternativesLabel": "Two made-up ways to answer {{experimentNumber}}",
+          "nestedAlternativeTitle": "{{exampleId}} · {{exampleTitle}}",
+          "nestedAlternativeLimit": "Made-up limit: {{limit}}",
+          "themeGroupsLabel": "{{areaName}} groups",
+          "themeGroupCount": "{{ideaCount}} made-up ideas",
+          "newIdeaLabel": "NEW",
+          "comingSoonText": "Coming made-up soon",
+          "wildCardStamp": "Made-up inspiration only"
         }
       }
     },
