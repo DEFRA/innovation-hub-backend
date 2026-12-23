@@ -316,6 +316,48 @@ function formFields(fields) {
   return { given, unknown }
 }
 
+/**
+ * Starts a change of a published card (FR-024): a copy of its published fields, written and sent
+ * for review as a new card is. Readers keep seeing the published card until the change is
+ * approved. A card has one change at a time.
+ */
+export async function startChange(
+  db,
+  user,
+  id,
+  { revision },
+  { now = new Date(), logger } = {}
+) {
+  const card = await findCard(db, user, id)
+  if (card.status !== 'published') {
+    throw new PlaycardRefused(
+      'Only a published card can be changed this way. Edit it on its task list',
+      409
+    )
+  }
+  if (card.change) {
+    throw new PlaycardRefused(
+      'A change of this card is already being written. Carry on with that one',
+      409
+    )
+  }
+  mustBeCurrent(card, revision)
+
+  const changed = await write(db, card, {
+    $set: {
+      change: {
+        status: 'draft',
+        fields: structuredClone(card.fields),
+        startedBy: user.oid,
+        startedAt: now
+      },
+      updatedAt: now
+    }
+  })
+  await record(db, changed, 'change-started', user, { now, logger })
+  return answer(db, changed)
+}
+
 /** Sends the card, or its change, for review, once every field it needs is filled in. */
 export async function sendPlaycard(
   db,

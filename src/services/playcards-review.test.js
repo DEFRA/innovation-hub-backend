@@ -17,6 +17,7 @@ import {
   returnPlaycard,
   saveFields,
   sendPlaycard,
+  startChange,
   startPlaycard
 } from './playcards.js'
 import {
@@ -324,6 +325,135 @@ describe('reviewing cards', () => {
       const draft = await startPlaycard(db, author)
 
       expect((await refusal(() => approve(draft))).statusCode).toBe(409)
+    })
+  })
+
+  describe('a change', () => {
+    async function publishedCard() {
+      await switchOn()
+      return approve(await place(await sentCard()))
+    }
+    const activeItem = async (path) => {
+      const active = await findActiveContentVersion(db)
+      return db
+        .collection('contentItems')
+        .findOne({ versionId: active.id, path })
+    }
+
+    test('is written and sent as a new card is, while readers keep the published card, then replaces it at the same address', async () => {
+      const published = await publishedCard()
+
+      const started = await startChange(db, author, published.id, {
+        revision: published.revision
+      })
+      expect(started).toMatchObject({
+        status: 'published',
+        change: { status: 'draft' },
+        fields: { title: 'A made-up new card' }
+      })
+      const saved = await saveFields(db, author, published.id, {
+        revision: started.revision,
+        fields: { title: 'A made-up card renamed' }
+      })
+      const sent = await sendPlaycard(db, author, published.id, {
+        revision: saved.revision
+      })
+      expect(sent.change.status).toBe('submitted')
+      expect((await activeItem(published.path)).data.title).toBe(
+        'A made-up new card'
+      )
+
+      const approved = await approve(sent)
+
+      expect(approved).toMatchObject({
+        status: 'published',
+        change: null,
+        number: published.number,
+        path: published.path,
+        fields: { title: 'A made-up card renamed' }
+      })
+      expect((await activeItem(published.path)).data.title).toBe(
+        'A made-up card renamed'
+      )
+      expect(
+        (await cardEvents(db, author, published.id)).map(({ action }) => action)
+      ).toEqual([
+        'approved',
+        'sent',
+        // A second save within the hour is not recorded again
+        'change-started',
+        'approved',
+        'placed',
+        'sent',
+        'saved',
+        'started'
+      ])
+    })
+
+    test('can be returned to its author with comments, the published card unchanged', async () => {
+      const published = await publishedCard()
+      const started = await startChange(db, author, published.id, {
+        revision: published.revision
+      })
+      const sent = await sendPlaycard(db, author, published.id, {
+        revision: started.revision
+      })
+
+      const returned = await returnPlaycard(db, editor, published.id, {
+        revision: sent.revision,
+        comments: 'Made-up comments.'
+      })
+
+      expect(returned).toMatchObject({
+        status: 'published',
+        change: { status: 'returned' }
+      })
+    })
+
+    test('one at a time, of a published card only', async () => {
+      const published = await publishedCard()
+      const started = await startChange(db, author, published.id, {
+        revision: published.revision
+      })
+
+      const twice = await refusal(() =>
+        startChange(db, editor, published.id, { revision: started.revision })
+      )
+      expect(twice.statusCode).toBe(409)
+      expect(twice.message).toMatch(/already being written/)
+
+      const draft = await startPlaycard(db, author)
+      const unpublished = await refusal(() =>
+        startChange(db, author, draft.id, { revision: draft.revision })
+      )
+      expect(unpublished.statusCode).toBe(409)
+    })
+
+    test('refuses a stale revision', async () => {
+      const published = await publishedCard()
+
+      const error = await refusal(() =>
+        startChange(db, author, published.id, {
+          revision: published.revision - 1
+        })
+      )
+
+      expect(error.stale).toBe(true)
+    })
+
+    test('of a card carried in from the pack, is started by an editor, not an author', async () => {
+      await switchOn()
+      const carried = await db.collection('playcards').findOne({ number: 13 })
+
+      const refused = await refusal(() =>
+        startChange(db, author, carried._id, { revision: carried.revision })
+      )
+      const started = await startChange(db, editor, carried._id, {
+        revision: carried.revision
+      })
+
+      expect(refused.statusCode).toBe(404)
+      expect(started.change.status).toBe('draft')
     })
   })
 

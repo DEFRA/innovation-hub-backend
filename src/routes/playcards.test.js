@@ -105,6 +105,7 @@ describe('playcard routes', () => {
     ['GET', '/playcards/00000000-0000-4000-8000-0000000000c1'],
     ['PUT', '/playcards/00000000-0000-4000-8000-0000000000c1/fields'],
     ['POST', '/playcards/00000000-0000-4000-8000-0000000000c1/send'],
+    ['POST', '/playcards/00000000-0000-4000-8000-0000000000c1/changes'],
     ['DELETE', '/playcards/00000000-0000-4000-8000-0000000000c1?revision=1'],
     ['GET', '/playcards/00000000-0000-4000-8000-0000000000c1/events'],
     ['GET', '/playcards/00000000-0000-4000-8000-0000000000c1/view']
@@ -115,7 +116,7 @@ describe('playcard routes', () => {
       headers: as(roles.reader),
       payload: url.endsWith('/fields')
         ? { revision: 1, fields: {} }
-        : method === 'POST' && url.endsWith('/send')
+        : method === 'POST' && /\/(send|changes)$/.test(url)
           ? { revision: 1 }
           : undefined
     })
