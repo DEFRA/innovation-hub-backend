@@ -963,11 +963,10 @@ pageShapes['styleguide'].text.push(
   'accessibilityLede',
   'dreamBigCardLabel',
   // The specimens: the cards by their original ideas' keys, the tag that makes a card DREAM BIG,
-  // the card's own copy, the capability strip, the hero, the evidence bullets and the washes
+  // the card's own copy (its link is named by its words), the capability strip, the hero, the evidence bullets and the washes
   'cardSpecimenKeys',
   'dreamBigTag',
   'cardKicker',
-  'cardLinkLabel',
   'cardExploreText',
   'capabilityStripLabel',
   'capabilityJoin',
