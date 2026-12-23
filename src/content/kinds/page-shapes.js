@@ -56,7 +56,13 @@ pageShapes.layout.text.push(
   'navLabel',
   'navStoriesLinkText',
   'navInvestmentLinkText',
-  'footerText'
+  'footerText',
+  // The page for an address that has no page, in the pack's layout
+  'notFoundTitle',
+  'notFoundHeading',
+  'notFoundTyped',
+  'notFoundPasted',
+  'notFoundHomeLinkText'
 )
 pageShapes.layout.media.push('favicon')
 
@@ -866,7 +872,6 @@ pageShapes['story-page'].text.push(
   'metaTitle',
   'metaTitleWithParts',
   'metaDescriptionFallback',
-  'notFoundTitle',
   'backLinkText',
   'eyebrow',
   'posterLabel',
