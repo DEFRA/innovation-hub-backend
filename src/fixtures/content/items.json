@@ -5502,7 +5502,8 @@
           "downloadFileName": "made-up-workshop-notes.txt",
           "downloadDefaultTitle": "Made-up download default title",
           "downloadFacilitatorLine": "Made-up download facilitator line {{facilitator}}",
-          "downloadExperimentLine": "Made-up download experiment line {{experimentNumber}} {{experimentTitle}}"
+          "downloadExperimentLine": "Made-up download experiment line {{experimentNumber}} {{experimentTitle}}",
+          "noScriptMessage": "Made-up notes need JavaScript."
         },
         "media": {
           "wordNotes": "media/downloads/sample-notes.md"

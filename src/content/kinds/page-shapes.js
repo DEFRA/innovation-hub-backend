@@ -623,7 +623,9 @@ pageShapes['workshop'].text.push(
   'downloadFileName',
   'downloadDefaultTitle',
   'downloadFacilitatorLine',
-  'downloadExperimentLine'
+  'downloadExperimentLine',
+  // What the page says without JavaScript, which the notes need (spec 003, FR-013)
+  'noScriptMessage'
 )
 pageShapes['workshop'].media.push('wordNotes')
 
