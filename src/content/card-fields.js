@@ -303,6 +303,14 @@ export function isNeeded(field, kept) {
   return typeof field.needed === 'function' ? field.needed(kept) : field.needed
 }
 
+/** The paths of the fields the card needs that are still blank. */
+export function missingFields(fields, kept) {
+  return fieldsFor(kept)
+    .filter((field) => isNeeded(field, kept))
+    .filter((field) => isBlank(getAt(fields, field.path)))
+    .map((field) => field.path)
+}
+
 /**
  * What is wrong with a card's fields, each `{ path, text }` in plain words, for the form to show by
  * its field. Saving checks limits and that prose can be read; sending checks too that each field
@@ -508,7 +516,7 @@ export function getAt(object, path) {
     .reduce((value, key) => (value == null ? undefined : value[key]), object)
 }
 
-function setAt(object, path, value) {
+export function setAt(object, path, value) {
   const keys = path.split('.')
   const last = keys.pop()
   let target = object

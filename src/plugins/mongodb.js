@@ -6,6 +6,7 @@ import { prepareContentItems } from '#/services/content-items.js'
 import { prepareContentVersions } from '#/services/content-versions.js'
 import { createPeopleIndexes } from '#/services/people.js'
 import { createOrganisationIndexes } from '#/services/organisations.js'
+import { createPlaycardIndexes } from '#/services/playcards.js'
 
 export const mongoDb = {
   plugin: {
@@ -52,4 +53,5 @@ async function createIndexes(db) {
   await prepareContentImports(db)
   await createPeopleIndexes(db)
   await createOrganisationIndexes(db)
+  await createPlaycardIndexes(db)
 }
