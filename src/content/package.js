@@ -235,9 +235,10 @@ export async function checkPackage(source, { compose } = {}) {
   // After card writing is switched on, the service's cards are composed in (research R3, R4), and
   // the result is checked as a package's items are, so the cards' own media must be in it too
   let leftOut
+  let hiddenPaths
   if (compose && problems.count === 0) {
     try {
-      ;({ items, leftOut } = compose(items))
+      ;({ items, leftOut, hiddenPaths } = compose(items))
       checkItems(items, problems)
     } catch (error) {
       if (!(error instanceof CardPlacementError)) throw error
@@ -246,7 +247,7 @@ export async function checkPackage(source, { compose } = {}) {
   }
 
   const media = await checkMedia(source, items, problems)
-  checkOldAddresses(items, problems)
+  checkOldAddresses(items, problems, hiddenPaths)
 
   if (problems.count > 0) {
     return problems.result()
@@ -429,7 +430,12 @@ async function checkMedia(source, items, problems) {
   return media
 }
 
-function checkOldAddresses(items, problems) {
+/**
+ * Each old address must not be a current path, and must lead to one: an item's, or a hidden
+ * card's, which keeps its address while hidden, so the old one shows "Page not found" until the
+ * card is shown again.
+ */
+function checkOldAddresses(items, problems, hiddenPaths = new Set()) {
   const paths = new Set(
     items.map(({ path }) => path).filter((path) => typeof path === 'string')
   )
@@ -446,7 +452,7 @@ function checkOldAddresses(items, problems) {
         `${from} is the path of a current item, so it cannot be an old address`
       )
     }
-    if (to && !paths.has(to)) {
+    if (to && !paths.has(to) && !hiddenPaths.has(to)) {
       problems.add(
         'OLD_ADDRESS_LEADS_NOWHERE',
         where,
@@ -459,9 +465,10 @@ function checkOldAddresses(items, problems) {
 /**
  * The checks an import runs on its items, for a version built from another one, such as a
  * publish, whose media are already stored: every media path the items use must be one of
- * `mediaPaths`. Returns `{ errorCount, errors }`.
+ * `mediaPaths`. Old addresses may lead to `hiddenPaths`, the hidden cards'. Returns
+ * `{ errorCount, errors }`.
  */
-export function checkVersionItems(items, mediaPaths) {
+export function checkVersionItems(items, mediaPaths, { hiddenPaths } = {}) {
   const problems = problemList()
 
   checkItems(items, problems)
@@ -476,7 +483,7 @@ export function checkVersionItems(items, mediaPaths) {
       }
     }
   })
-  checkOldAddresses(items, problems)
+  checkOldAddresses(items, problems, hiddenPaths)
 
   return problems.result()
 }

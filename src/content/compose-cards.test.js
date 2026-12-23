@@ -178,15 +178,16 @@ describe('composing the cards into a version', () => {
     expect(first.number).toBe(1)
   })
 
-  test('a hidden card is not left out: the service still has it', () => {
+  test('a hidden card is not left out: the service still has it, and its address', () => {
     const [first, ...others] = carried
 
-    const { leftOut } = composeCards(items, [
+    const { leftOut, hiddenPaths } = composeCards(items, [
       { ...first, hidden: true },
       ...others
     ])
 
     expect(leftOut).toEqual([])
+    expect([...hiddenPaths]).toEqual([first.path])
   })
 
   test('a hidden card leaves its themes entry; shown again, it comes back at its place in its own words', () => {
