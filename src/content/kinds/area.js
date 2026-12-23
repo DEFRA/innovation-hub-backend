@@ -3,8 +3,10 @@ import Joi from 'joi'
 import { blocks } from '../blocks.js'
 import { colour, ideaNumber, looks, text } from './fields.js'
 
-// How an area's page is laid out
-export const areaTemplates = ['sequencing', 'connected', 'themes', 'light']
+// How an area's page is laid out: experiments in tiers, one after another (sequencing); one
+// capability asked different questions (hub); the stages of a loop (stages); groups of ideas
+// (themes); or cards for inspiration (wild)
+export const areaTemplates = ['sequencing', 'hub', 'stages', 'themes', 'wild']
 
 /**
  * An area of the pack, with a page at /area/<key>. Its experiments name it as their area. An area
@@ -43,6 +45,8 @@ export const area = {
         })
       )
       .min(1),
+    // The groups are shown without numbers, and without the list of them at the top
+    groupsUnnumbered: Joi.boolean(),
     // Experiments from other areas also shown here, by idea number
     alsoShows: Joi.array().items(ideaNumber).min(1),
     // Steps in a loop, each led by one of the area's experiments
