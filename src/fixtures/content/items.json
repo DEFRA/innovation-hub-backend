@@ -6943,6 +6943,7 @@
           "notPlacedReason": "Made-up not placed reason",
           "filterLegend": "Made-up filter legend",
           "filterAllLabel": "Made-up filter all label",
+          "filterApplyButton": "Made-up apply",
           "countStatus": "Made-up count status {{shownCount}} {{totalCount}}",
           "tableCaption": "Made-up table caption {{areaName}} {{ideaCount}}",
           "tableHeadings": [

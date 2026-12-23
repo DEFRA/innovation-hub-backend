@@ -798,6 +798,8 @@ pageShapes['how-we-got-here-pipeline-check'].text.push(
   'notPlacedReason',
   'filterLegend',
   'filterAllLabel',
+  // The filter's button for readers without JavaScript, whose filter applies when chosen
+  'filterApplyButton',
   'countStatus',
   'tableCaption',
   'tableHeadings',
