@@ -122,6 +122,13 @@ describe('#playcards', () => {
         missing: expect.arrayContaining(['title', 'problem', 'theIdea'])
       })
       expect(card.needed).toEqual(card.missing)
+      expect(card.sections[0]).toMatchObject({
+        key: 'about',
+        fields: [
+          expect.objectContaining({ path: 'title', limit: 80 }),
+          expect.anything()
+        ]
+      })
       expect(
         await db.collection('playcards').findOne({ _id: card.id })
       ).toMatchObject({ kept: newCardKept(), authorOid: 'author-1' })

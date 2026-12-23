@@ -303,6 +303,40 @@ export function isNeeded(field, kept) {
   return typeof field.needed === 'function' ? field.needed(kept) : field.needed
 }
 
+/**
+ * The card's sections as the form shows them: each with the fields it offers this card, their
+ * labels, types and limits, and whether each is needed. Sections with nothing to offer are left out.
+ */
+export function formFor(kept) {
+  const offered = fieldsFor(kept).map(({ path }) => path)
+  return sections
+    .map(({ key, title, fields }) => ({
+      key,
+      title,
+      fields: fields
+        .filter((field) => offered.includes(field.path))
+        .map((field) => ({
+          path: field.path,
+          label: field.label,
+          type: field.type,
+          needed: Boolean(isNeeded(field, kept)),
+          ...pick(field, [
+            'limit',
+            'limits',
+            'maxItems',
+            'maxSubItems',
+            'paragraphsOnly'
+          ])
+        }))
+    }))
+    .filter(({ fields }) => fields.length > 0)
+}
+
+const pick = (object, keys) =>
+  Object.fromEntries(
+    keys.filter((key) => key in object).map((key) => [key, object[key]])
+  )
+
 /** The paths of the fields the card needs that are still blank. */
 export function missingFields(fields, kept) {
   return fieldsFor(kept)

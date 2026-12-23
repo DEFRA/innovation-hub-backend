@@ -5,6 +5,7 @@ import {
   cardFields,
   checkFields,
   fieldsFor,
+  formFor,
   isNeeded,
   missingFields,
   newCardKept,
@@ -151,6 +152,7 @@ function view(card, names) {
       ? { status: card.change.status, startedAt: card.change.startedAt }
       : null,
     fields,
+    sections: formFor(card.kept),
     offered: offered.map(({ path }) => path),
     needed: offered
       .filter((field) => isNeeded(field, card.kept))
