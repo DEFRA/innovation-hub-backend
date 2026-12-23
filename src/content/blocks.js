@@ -5,7 +5,7 @@ import { video as videoFields } from './kinds/fields.js'
 
 /**
  * Prose in the content model is a list of blocks: headings, paragraphs, lists and quotes, holding
- * runs of text that may be emphasised, strong or a link. A few blocks place something within the
+ * runs of text that may be emphasised, strong, code or a link. A few blocks place something within the
  * prose without holding copy: a break, a video, or a diagram the site draws itself, by name.
  * Nothing else is allowed, so copy can never carry markup, scripts or styles to a page.
  */
@@ -25,10 +25,16 @@ const text = Joi.string()
   )
   .messages({ 'string.markup': '{{#label}} must not hold markup' })
 
+// Code shows text as written, so it may look like markup, such as `<a>`; it is escaped all the same.
 const textRun = Joi.object({
-  text: text.required(),
+  text: Joi.when('code', {
+    is: true,
+    then: Joi.string().min(1),
+    otherwise: text
+  }).required(),
   emphasis: Joi.boolean(),
-  strong: Joi.boolean()
+  strong: Joi.boolean(),
+  code: Joi.boolean()
 })
 
 const link = Joi.alternatives()
