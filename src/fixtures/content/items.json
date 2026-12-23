@@ -182,6 +182,7 @@
             ]
           }
         ],
+        "exampleStyle": "canvas",
         "example": {
           "scene": [
             {

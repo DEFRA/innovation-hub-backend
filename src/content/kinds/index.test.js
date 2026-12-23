@@ -375,6 +375,11 @@ describe('#kinds', () => {
       content: [{ text }]
     })
     const prose = (text) => [paragraph(text)]
+    const flow = {
+      caption: 'A made-up flow',
+      description: 'Made-up steps, one after another',
+      steps: ['One', 'Two']
+    }
 
     // A made-up experiment with every optional part
     const experiment = (data = {}, envelope = {}) => ({
@@ -391,13 +396,16 @@ describe('#kinds', () => {
         roleNote: 'Made up for the tests.',
         problem: [paragraph('A made-up problem.'), paragraph('More of it.')],
         theIdea: prose('A made-up idea.'),
+        exampleStyle: 'canvas',
         example: {
           scene: prose('A made-up scene in {{currentYear}}.'),
           illustration: 'media/illustrations/made-up.svg',
           video: {
             media: 'media/assets/made-up.mp4',
             poster: 'media/assets/made-up-poster.jpg',
-            captions: 'media/assets/made-up.vtt'
+            captions: 'media/assets/made-up.vtt',
+            placement: 'above-scene',
+            narration: { label: 'A made-up demo', caption: 'Made up, 1 min.' }
           },
           variants: [
             {
@@ -405,9 +413,25 @@ describe('#kinds', () => {
               label: 'Another view',
               scene: prose('Another made-up scene.'),
               illustration: 'media/illustrations/made-up.svg',
-              linksTo: 3
+              linksTo: 3,
+              diagram: flow
             }
-          ]
+          ],
+          diagram: { ...flow, stepDetails: ['Made up.', 'Made up too.'] },
+          drawing: 'inquiry-stack',
+          tabsAfterDrawing: true,
+          screens: 'delivery-passport',
+          diagramAbove: 'evidence-stack',
+          diagramBelow: 'proactive-funding',
+          unframed: true
+        },
+        headings: { evidence: 'Made-up findings', caution: 'Made-up care' },
+        ideaCards: {
+          style: 'phases',
+          title: 'Made-up phases',
+          cards: [{ heading: 'First', body: 'Made up.' }],
+          scopes: { first: 'The experiment', later: 'Later' },
+          condition: 'Go on if it works.'
         },
         smallestExperiment: {
           first: 'A made-up first step.',
@@ -428,7 +452,8 @@ describe('#kinds', () => {
             { title: 'One with no page yet' }
           ],
           defraWork: ['Made-up work'],
-          note: 'A made-up note.'
+          note: 'A made-up note.',
+          noteOnPage: true
         },
         examples: [
           {
@@ -561,10 +586,24 @@ describe('#kinds', () => {
 
     test('an experiment and an area need only their required parts', () => {
       const {
-        example: { scene, video, variants, ...example },
+        example: {
+          scene,
+          video,
+          variants,
+          diagram,
+          drawing,
+          tabsAfterDrawing,
+          screens,
+          diagramAbove,
+          diagramBelow,
+          unframed,
+          ...example
+        },
+        headings,
+        ideaCards,
         smallestExperiment: { detail, ...smallestExperiment },
         value: { where, points, ...value },
-        connectedIdeas: { note, ...connectedIdeas },
+        connectedIdeas: { note, noteOnPage, ...connectedIdeas },
         examples,
         examplesNote,
         evidence: { narrative, gap, findings, ...evidence },
@@ -609,6 +648,81 @@ describe('#kinds', () => {
       expect(fieldsOf(validateItem(area({ template: 'made-up' })))).toEqual([
         'data.template'
       ])
+    })
+
+    test('refuses an unknown example style, drawing or video placement', () => {
+      const { example } = experiment().data
+
+      expect(
+        fieldsOf(
+          validateItem(
+            experiment({
+              exampleStyle: 'made-up',
+              example: {
+                ...example,
+                drawing: 'made-up',
+                video: { ...example.video, placement: 'made-up' }
+              }
+            })
+          )
+        )
+      ).toEqual([
+        'data.exampleStyle',
+        'data.example.video.placement',
+        'data.example.drawing'
+      ])
+    })
+
+    test('refuses a narrated video without captions, and a flow with a line for some steps only', () => {
+      const { example } = experiment().data
+      const { captions, ...uncaptioned } = example.video
+
+      expect(
+        fieldsOf(
+          validateItem(
+            experiment({
+              example: {
+                ...example,
+                video: uncaptioned,
+                diagram: { ...flow, stepDetails: ['Only one'] }
+              }
+            })
+          )
+        )
+      ).toEqual(['data.example.video', 'data.example.diagram.stepDetails'])
+    })
+
+    test('takes a smallest experiment as prose or as steps, not both', () => {
+      const steps = {
+        intro: ['Made up.'],
+        cards: [{ heading: 'First', body: 'Made up.' }],
+        condition: 'Go on if it works.'
+      }
+      const { smallestExperiment } = experiment().data
+      const { detail, ...first } = smallestExperiment
+
+      expect(
+        validateItem(experiment({ smallestExperiment: { ...first, steps } }))
+      ).toEqual([])
+      expect(
+        fieldsOf(
+          validateItem(
+            experiment({ smallestExperiment: { ...smallestExperiment, steps } })
+          )
+        )
+      ).toEqual(['data.smallestExperiment'])
+    })
+
+    test('refuses idea cards of an unknown style, or with none', () => {
+      expect(
+        fieldsOf(
+          validateItem(
+            experiment({
+              ideaCards: { style: 'made-up', title: 'Made up', cards: [] }
+            })
+          )
+        )
+      ).toEqual(['data.ideaCards.style', 'data.ideaCards.cards'])
     })
 
     test('refuses a look that is not a token, a repeated look, and an empty list', () => {
