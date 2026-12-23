@@ -4025,7 +4025,20 @@
       "kind": "page",
       "key": "area-page",
       "data": {
-        "text": {}
+        "text": {
+          "metaTitle": "{{areaName}} / Made-up hub",
+          "backLinkText": "← Made-up back",
+          "exportLinkText": "Export this made-up area",
+          "contentsLabel": "{{areaName}} contents",
+          "footerPreviousLabel": "Previous made-up area",
+          "footerPreviousLink": "← {{areaName}}",
+          "footerAllAreasLabel": "All made-up areas",
+          "footerAllAreasLink": "← The made-up areas",
+          "footerNextLabel": "Next made-up area",
+          "footerNextLink": "{{areaName}} →",
+          "footerStartLabel": "Back to the made-up start",
+          "footerStartLink": "The made-up areas ↗"
+        }
       }
     },
     {
