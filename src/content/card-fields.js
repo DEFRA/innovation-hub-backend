@@ -337,6 +337,20 @@ const pick = (object, keys) =>
     keys.filter((key) => key in object).map((key) => [key, object[key]])
   )
 
+/**
+ * A card's item data for its preview, at any point: each field it needs and has not yet got says
+ * so in its place, as "The problem: not written yet", so the page has every part a sent card has.
+ */
+export function previewData(fields, kept) {
+  const filled = structuredClone(fields)
+  for (const path of missingFields(fields, kept)) {
+    const field = cardFields.find((each) => each.path === path)
+    const placeholder = `${field.label}: not written yet`
+    setAt(filled, path, field.type === 'texts' ? [placeholder] : placeholder)
+  }
+  return itemData(filled, kept)
+}
+
 /** The paths of the fields the card needs that are still blank. */
 export function missingFields(fields, kept) {
   return fieldsFor(kept)
