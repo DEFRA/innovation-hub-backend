@@ -72,6 +72,21 @@
                 }
               }
             ]
+          },
+          {
+            "name": "Made-up later group",
+            "note": "Grouped later, because they are made up too.",
+            "entries": [
+              {
+                "idea": 2,
+                "title": "A made-up foundation, again",
+                "line": "Shown in its own area first, so printed there."
+              },
+              {
+                "title": "Another idea with no page yet",
+                "line": "Made up, and not yet written either."
+              }
+            ]
           }
         ],
         "looks": [
@@ -963,6 +978,13 @@
             }
           ],
           "gap": "Everything, as it is made up."
+        },
+        "printHeadings": {
+          "why": "Made-up starting point",
+          "howItCouldWork": "Made-up way to run it",
+          "stillToLearn": "Made-up gaps to check",
+          "caution": "Made-up checks with people",
+          "smallest": "Two made-up small experiments"
         }
       }
     },
@@ -7039,6 +7061,86 @@
           "stepsLabel": "Made-up steps label",
           "stepsTagCsv": "Made-up steps tag csv",
           "stepsTagManualWork": "Made-up steps tag manual work"
+        }
+      }
+    },
+    {
+      "kind": "page",
+      "key": "publication",
+      "path": "/publication",
+      "data": {
+        "text": {
+          "metaTitle": "Made-up publication",
+          "metaDescription": "A made-up printable pack.",
+          "toolbarLabel": "Made-up export controls",
+          "backToPackLink": "Back to the made-up pack",
+          "scopeLabel": "What to print",
+          "scopeHeading": "Print",
+          "scopeWholePack": "Whole made-up pack",
+          "scopeAreaButton": "{{areaNumber}} {{areaName}}",
+          "pageCount": "{{experimentCount}} made-up experiment pages",
+          "printButton": "Print the made-up pack",
+          "monthNames": [
+            "Made-up January",
+            "Made-up February",
+            "Made-up March",
+            "Made-up April",
+            "Made-up May",
+            "Made-up June",
+            "Made-up July",
+            "Made-up August",
+            "Made-up September",
+            "Made-up October",
+            "Made-up November",
+            "Made-up December"
+          ],
+          "coverEyebrow": "Made-up pack / {{monthName}} {{year}}",
+          "coverNote": "{{areaCount}} made-up areas and {{experimentCount}} made-up experiments.",
+          "introEyebrow": "Read this made-up part first",
+          "introHeading": "How to read the made-up pack",
+          "areaContinuedEyebrow": "{{areaName}} / made-up continued",
+          "newIdeaNumber": "Made-up new",
+          "comingSoonText": "Made up later.",
+          "experimentEyebrow": "Made-up experiment {{experimentNumber}}",
+          "experimentContinuedEyebrow": "Made-up experiment {{experimentNumber}} / continued",
+          "wildCardStamp": "Made-up inspiration only",
+          "illustrationTitle": "{{experimentTitle}}: made-up drawing",
+          "runAloneLabel": "Made-up run alone?",
+          "standaloneText": "Made-up standalone",
+          "notStandaloneText": "Made-up not standalone",
+          "priorityOutcomesLabel": "Made-up priority outcomes",
+          "ideaHeading": "The made-up idea",
+          "hypothesisHeading": "Made-up hypothesis",
+          "problemHeading": "The made-up problem",
+          "evidenceHeading": "What made-up people told us",
+          "evidenceGapLabel": "Made-up gap.",
+          "benefitsHeading": "Made-up benefits",
+          "whereLabel": "Made-up where",
+          "whoLabel": "Made-up who",
+          "whatLabel": "Made-up what",
+          "whyLabel": "Made-up why",
+          "statsContextNote": "Made-up figures for context.",
+          "howItCouldWorkHeading": "How the made-up idea could work",
+          "aiOpportunityHeading": "Made-up AI opportunity",
+          "exampleHeading": "A made-up example",
+          "exampleDomainFarming": "Made-up farming",
+          "exampleDomainWaste": "Made-up waste",
+          "exampleDomainTrade": "Made-up trade",
+          "exampleOutcomeLabel": "Made-up outcome",
+          "smallestHeading": "Smallest made-up experiment",
+          "makeOrBreakHeading": "Made-up make-or-break question",
+          "whyFirstLabel": "Made-up why first.",
+          "stopIfLabel": "Made-up stop if",
+          "stillToLearnHeading": "What the made-up idea still needs",
+          "cautionHeading": "Made-up care",
+          "connectionsHeading": "Made-up connections",
+          "connectionNewLabel": "MADE-UP NEW",
+          "whereItFitsHeading": "Where the made-up idea fits",
+          "whereItFitsStandalone": "Made-up standalone.",
+          "whereItFitsNotStandalone": "Made-up not standalone.",
+          "backCoverEyebrow": "Made-up pack",
+          "backCoverHeading": "Made-up back cover",
+          "backCoverBody": "The made-up site remains the place to browse."
         }
       }
     },

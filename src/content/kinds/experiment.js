@@ -141,6 +141,15 @@ export const experiment = {
       stillToLearn: text,
       caution: text
     }).min(1),
+    // Headings this experiment words differently in the printed pack, which keeps the page's own
+    // for the rest, whatever its screen page shows
+    printHeadings: Joi.object({
+      why: text,
+      howItCouldWork: text,
+      stillToLearn: text,
+      caution: text,
+      smallest: text
+    }).min(1),
     // Parts of the idea shown as cards under its first paragraph: phases in order, each leading to
     // the next, with what each phase covers and when to go on (phases); separate parts instead of
     // the idea's note (parts); or aims after the idea's note (aims)
