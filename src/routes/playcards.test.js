@@ -123,6 +123,45 @@ describe('playcard routes', () => {
     expect(response.statusCode).toBe(403)
   })
 
+  const id = '00000000-0000-4000-8000-0000000000c1'
+  test.each([
+    ['GET', '/playcards/illustrations', undefined],
+    ['GET', '/playcards/areas', undefined],
+    ['POST', `/playcards/${id}/return`, { revision: 1, comments: 'Made up' }],
+    [
+      'PUT',
+      `/playcards/${id}/placement`,
+      {
+        revision: 1,
+        area: 'made-up-area',
+        illustration: 'media/images/made-up.svg'
+      }
+    ],
+    ['POST', `/playcards/${id}/approve`, { revision: 1 }]
+  ])('%s %s is for editors only', async (method, url, payload) => {
+    for (const role of [roles.reader, roles.author, roles.admin]) {
+      const response = await server.inject({
+        method,
+        url,
+        headers: as(role),
+        payload
+      })
+
+      expect(response.statusCode).toBe(403)
+    }
+  })
+
+  test('a return needs comments', async () => {
+    const response = await server.inject({
+      method: 'POST',
+      url: `/playcards/${id}/return`,
+      headers: as(roles.editor),
+      payload: { revision: 1, comments: '  ' }
+    })
+
+    expect(response.statusCode).toBe(400)
+  })
+
   test('an admin reads a card’s history, but cannot start one', async () => {
     const { id } = (await start()).result
 

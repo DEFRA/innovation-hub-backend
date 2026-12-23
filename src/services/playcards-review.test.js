@@ -1,0 +1,410 @@
+import { readFile } from 'node:fs/promises'
+import { audit } from '@defra/cdp-auditing'
+import { MongoClient } from 'mongodb'
+import { LockManager } from 'mongo-locks'
+
+import {
+  PlaycardRefused,
+  addressFor,
+  approvePlaycard,
+  cardEvents,
+  createPlaycardIndexes,
+  listDrawings,
+  listPlaces,
+  nextNumber,
+  placePlaycard,
+  returnPlaycard,
+  saveFields,
+  sendPlaycard,
+  startPlaycard
+} from './playcards.js'
+import {
+  addOrganisation,
+  createOrganisationIndexes,
+  setPersonOrganisation
+} from './organisations.js'
+import { seedFixtures } from './seed-fixtures.js'
+import { prepareContentItems } from './content-items.js'
+import {
+  findActiveContentVersion,
+  prepareContentVersions
+} from './content-versions.js'
+import { switchAuthoringOn } from './authoring-switch.js'
+import { publishCards } from './publishing.js'
+import { fieldsFromItem } from '#/content/card-fields.js'
+import { roles } from '#/plugins/user-token.js'
+
+vi.mock('@defra/cdp-auditing', () => ({ audit: vi.fn() }))
+
+// Made-up people and content only
+const person = (oid, name, ...personRoles) => ({
+  oid,
+  name,
+  roles: personRoles
+})
+const author = person('author-1', 'Test Author', roles.author)
+const editor = person('editor-1', 'Test Editor', roles.editor)
+const admin = person('admin-1', 'Test Admin', roles.admin)
+
+const { items: fixtureItems } = JSON.parse(
+  await readFile(
+    new URL('../fixtures/content/items.json', import.meta.url),
+    'utf8'
+  )
+)
+const wholeCard = {
+  ...fieldsFromItem(
+    fixtureItems.find(({ key }) => key === 'made-up-plain').data
+  ).fields,
+  title: 'A made-up new card'
+}
+const drawing = 'media/images/placeholder-icon.svg'
+
+describe('reviewing cards', () => {
+  let client
+  let db
+  let locker
+  const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
+  const mediaStore = {
+    putMediaFile: vi.fn(async () => ({ written: true })),
+    deleteKeys: vi.fn(async () => {})
+  }
+
+  beforeAll(async () => {
+    client = await MongoClient.connect(globalThis.__MONGO_URI__)
+    db = client.db('playcards-review-test')
+  })
+
+  beforeEach(async () => {
+    audit.mockClear()
+    await db.dropDatabase()
+    await prepareContentVersions(db)
+    await prepareContentItems(db)
+    await createOrganisationIndexes(db)
+    await createPlaycardIndexes(db)
+    locker = new LockManager(db.collection('mongo-locks'))
+    await seedFixtures({ db, locker, logger, mediaStore })
+    await db
+      .collection('people')
+      .insertMany(
+        [author, editor, admin].map(({ oid, name }) => ({ _id: oid, name }))
+      )
+    const { id } = await addOrganisation(db, { name: 'Made-up Ltd' })
+    await setPersonOrganisation(db, author.oid, id)
+  })
+
+  afterAll(async () => {
+    await client.close()
+  })
+
+  const refusal = async (work) => {
+    try {
+      await work()
+    } catch (error) {
+      expect(error).toBeInstanceOf(PlaycardRefused)
+      return error
+    }
+    throw new Error('Expected a refusal')
+  }
+  const publishing = () => ({ logger, locker, mediaStore })
+  const switchOn = () =>
+    switchAuthoringOn(db, { locker, logger, oid: admin.oid })
+
+  async function sentCard() {
+    const card = await startPlaycard(db, author)
+    const saved = await saveFields(db, author, card.id, {
+      revision: card.revision,
+      fields: wholeCard
+    })
+    return sendPlaycard(db, author, card.id, { revision: saved.revision })
+  }
+
+  const place = (card, where = {}, who = editor) =>
+    placePlaycard(
+      db,
+      who,
+      card.id,
+      {
+        revision: card.revision,
+        area: 'made-up-wild',
+        illustration: drawing,
+        ...where
+      },
+      publishing()
+    )
+  const approve = (card, who = editor) =>
+    approvePlaycard(db, who, card.id, { revision: card.revision }, publishing())
+
+  describe('returning', () => {
+    test('sends the card back with the comments, kept in its history, for its author to change and send again', async () => {
+      const sent = await sentCard()
+
+      const returned = await returnPlaycard(db, editor, sent.id, {
+        revision: sent.revision,
+        comments: 'Made-up comments.'
+      })
+
+      expect(returned.status).toBe('returned')
+      const [latest] = await cardEvents(db, author, sent.id)
+      expect(latest).toMatchObject({
+        action: 'returned',
+        comments: 'Made-up comments.'
+      })
+      const changed = await saveFields(db, author, sent.id, {
+        revision: returned.revision,
+        fields: { roleNote: 'A changed made-up line.' }
+      })
+      expect(
+        (
+          await sendPlaycard(db, author, sent.id, {
+            revision: changed.revision
+          })
+        ).status
+      ).toBe('submitted')
+    })
+
+    test('only a sent card', async () => {
+      const draft = await startPlaycard(db, author)
+
+      const error = await refusal(() =>
+        returnPlaycard(db, editor, draft.id, {
+          revision: draft.revision,
+          comments: 'Made up.'
+        })
+      )
+
+      expect(error.statusCode).toBe(409)
+    })
+  })
+
+  test('an editor may correct a sent card’s wording; its author may not', async () => {
+    const sent = await sentCard()
+
+    const corrected = await saveFields(db, editor, sent.id, {
+      revision: sent.revision,
+      fields: { title: 'A corrected made-up title' }
+    })
+
+    expect(corrected.fields.title).toBe('A corrected made-up title')
+    expect(corrected.status).toBe('submitted')
+    expect(
+      (
+        await refusal(() =>
+          saveFields(db, author, sent.id, {
+            revision: corrected.revision,
+            fields: { title: 'Made up' }
+          })
+        )
+      ).statusCode
+    ).toBe(409)
+  })
+
+  describe('placing', () => {
+    test('a sent card takes the role its area gives, and its drawing', async () => {
+      const sent = await sentCard()
+
+      const placed = await place(sent, {
+        area: 'made-up-area',
+        group: 1,
+        position: 0
+      })
+
+      expect(placed.placement).toEqual({
+        area: 'made-up-area',
+        role: 'basic',
+        group: 1,
+        position: 0
+      })
+      expect(placed.illustration).toBe(drawing)
+    })
+
+    test.each([
+      [{ area: 'made-up-sequence' }, 'area', /its layout is fixed$/],
+      [{ area: 'no-such-area' }, 'area', 'Choose an area of the pack'],
+      [
+        { illustration: 'media/images/not-a-drawing.svg' },
+        'illustration',
+        'Choose one of the pack’s drawings'
+      ]
+    ])('refuses %o', async (where, field, message) => {
+      const sent = await sentCard()
+
+      const error = await refusal(() => place(sent, where))
+
+      expect(error.statusCode).toBe(400)
+      expect(error.problems).toEqual([
+        { field, message: expect.stringMatching(message) }
+      ])
+    })
+  })
+
+  describe('approving', () => {
+    test('publishes the card with the next free number and its own address', async () => {
+      await switchOn()
+      const placed = await place(await sentCard())
+
+      const approved = await approve(placed)
+
+      expect(approved).toMatchObject({
+        status: 'published',
+        number: 16,
+        path: '/experiment/16-a-made-up-new-card',
+        publishedAt: expect.any(Date)
+      })
+      const active = await findActiveContentVersion(db)
+      const item = await db
+        .collection('contentItems')
+        .findOne({ versionId: active.id, path: approved.path })
+      expect(item.data).toMatchObject({
+        id: 16,
+        area: 'made-up-wild',
+        role: 'wildcard',
+        title: 'A made-up new card'
+      })
+      const [latest] = await cardEvents(db, author, placed.id)
+      expect(latest).toMatchObject({
+        action: 'approved',
+        versionId: active.id
+      })
+    })
+
+    test('is refused until card writing is switched on', async () => {
+      const placed = await place(await sentCard())
+
+      const error = await refusal(() => approve(placed))
+
+      expect(error.statusCode).toBe(409)
+      expect(error.message).toMatch(/^Card writing is not switched on yet/)
+    })
+
+    test('is refused until the card is placed and drawn', async () => {
+      await switchOn()
+      const sent = await sentCard()
+
+      const error = await refusal(() => approve(sent))
+
+      expect(error.statusCode).toBe(400)
+      expect(error.problems.map(({ field }) => field)).toEqual([
+        'placement',
+        'illustration'
+      ])
+    })
+
+    test('is refused when the place has gone since it was chosen', async () => {
+      await switchOn()
+      const placed = await place(await sentCard(), {
+        area: 'made-up-hub'
+      })
+      // Five more flavours, published, fill the hub's eight
+      const flavour = await db.collection('playcards').findOne({ number: 7 })
+      await publishCards(db, {
+        ...publishing(),
+        oid: editor.oid,
+        cardId: flavour._id,
+        cardsAs: (stored) => [
+          ...stored,
+          ...[201, 202, 203, 204, 205].map((number) => ({
+            ...flavour,
+            _id: `made-up-${number}`,
+            number,
+            path: `/experiment/made-up-${number}`
+          }))
+        ]
+      })
+
+      const error = await refusal(() => approve(placed))
+
+      expect(error.statusCode).toBe(400)
+      expect(error.message).toMatch(/already shows 8 flavours/)
+    })
+
+    test('only a sent card', async () => {
+      await switchOn()
+      const draft = await startPlaycard(db, author)
+
+      expect((await refusal(() => approve(draft))).statusCode).toBe(409)
+    })
+  })
+
+  describe('a published card', () => {
+    test('placed again, is published at once in its new place', async () => {
+      await switchOn()
+      const card = await db.collection('playcards').findOne({ number: 13 })
+
+      const placed = await place(
+        { id: card._id, revision: card.revision },
+        { area: 'made-up-area', group: 0, position: 0 }
+      )
+
+      expect(placed.placement).toMatchObject({
+        area: 'made-up-area',
+        role: 'basic'
+      })
+      const active = await findActiveContentVersion(db)
+      const item = await db
+        .collection('contentItems')
+        .findOne({ versionId: active.id, 'data.id': 13 })
+      expect(item.data.area).toBe('made-up-area')
+    })
+  })
+
+  test('lists the pack’s drawings, with the cards that use each', async () => {
+    const drawings = await listDrawings(db)
+
+    expect(drawings).toContainEqual({
+      path: drawing,
+      address: expect.stringMatching(/^\/media\//),
+      usedBy: expect.arrayContaining([{ number: 1, title: expect.any(String) }])
+    })
+  })
+
+  test('lists where each area takes a new card', async () => {
+    const places = await listPlaces(db)
+
+    expect(
+      places.map(({ area, role, refused }) => [area, role ?? refused])
+    ).toEqual([
+      ['made-up-sequence', expect.stringMatching(/fixed$/)],
+      ['made-up-hub', 'flavour'],
+      ['made-up-stages', expect.stringMatching(/fixed$/)],
+      ['made-up-area', 'basic'],
+      ['made-up-wild', 'wildcard']
+    ])
+  })
+})
+
+describe('numbers and addresses', () => {
+  test('the next number is one more than any the items or cards use', () => {
+    const items = [
+      { kind: 'experiment', data: { id: 4 } },
+      { kind: 'originalExperiment', data: { id: 40 } },
+      {
+        kind: 'area',
+        data: { groups: [{ entries: [{ idea: 41 }, { title: 'New' }] }] }
+      }
+    ]
+
+    expect(nextNumber(items, [{ number: 12 }])).toBe(42)
+    expect(nextNumber(items, [{ number: 50 }])).toBe(51)
+  })
+
+  test('the pack has 999 at most', () => {
+    expect(() => nextNumber([], [{ number: 999 }])).toThrow(
+      'The pack has no idea numbers left'
+    )
+  })
+
+  test.each([
+    [7, 'A Made-up Card!', '/experiment/07-a-made-up-card'],
+    [101, 'Café — crème', '/experiment/101-cafe-creme'],
+    [8, '???', '/experiment/08']
+  ])('card %i, “%s”, is at %s', (number, title, path) => {
+    expect(addressFor(number, title)).toBe(path)
+  })
+
+  test('an address another page has gets a suffix', () => {
+    expect(addressFor(7, 'Made up', new Set(['/experiment/07-made-up']))).toBe(
+      '/experiment/07-made-up-2'
+    )
+  })
+})
