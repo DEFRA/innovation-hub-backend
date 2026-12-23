@@ -6,6 +6,7 @@ import yauzl from 'yauzl'
 
 import { mediaPath } from './kinds/fields.js'
 import { validateItem } from './kinds/index.js'
+import { CardPlacementError } from './compose-cards.js'
 
 /**
  * Reads a content package and checks all of it before anything is written, as the package
@@ -182,9 +183,10 @@ const itemsFileSchema = Joi.object({
 /**
  * Checks a whole opened package. Returns the problems found (the first 200, and how many in all),
  * and, when there are none, what to load: the package's details, its items, and the media files
- * the items use.
+ * the items use. Given `compose`, which takes the package's items and answers `{ items, leftOut }`,
+ * the items loaded are those it answers, and `leftOut` is given back with them.
  */
-export async function checkPackage(source) {
+export async function checkPackage(source, { compose } = {}) {
   const problems = problemList()
 
   checkEntries(source, problems)
@@ -229,6 +231,20 @@ export async function checkPackage(source) {
   }
 
   checkItems(items, problems)
+
+  // After card writing is switched on, the service's cards are composed in (research R3, R4), and
+  // the result is checked as a package's items are, so the cards' own media must be in it too
+  let leftOut
+  if (compose && problems.count === 0) {
+    try {
+      ;({ items, leftOut } = compose(items))
+      checkItems(items, problems)
+    } catch (error) {
+      if (!(error instanceof CardPlacementError)) throw error
+      problems.add('CARD_NOT_PLACED', 'cards', error.message)
+    }
+  }
+
   const media = await checkMedia(source, items, problems)
   checkOldAddresses(items, problems)
 
@@ -247,7 +263,8 @@ export async function checkPackage(source) {
     items,
     media,
     unusedMedia,
-    summary: summarise(items, media, unusedMedia)
+    summary: summarise(items, media, unusedMedia),
+    ...(leftOut && { leftOut })
   }
 }
 

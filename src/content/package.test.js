@@ -25,6 +25,7 @@ import {
   madeUpSvg as svg,
   packageFiles
 } from '#/common/test-helpers/content-package.js'
+import { CardPlacementError } from './compose-cards.js'
 
 let folder
 
@@ -429,6 +430,68 @@ describe('#openFolderPackage', () => {
     }
     return join(folder, 'package')
   }
+
+  describe('with the service’s cards composed in', () => {
+    async function composing(compose) {
+      const source = await openZipPackage(await writeZip(packageFiles()))
+      try {
+        return await checkPackage(source, { compose })
+      } finally {
+        source.close()
+      }
+    }
+
+    test('loads the items composed, with their media, and gives back what was left out', async () => {
+      // The composed home page uses the image the package's own items leave unused
+      const composed = (item) =>
+        item.key === 'home'
+          ? JSON.parse(
+              JSON.stringify(item).replaceAll(
+                'media/images/hero.png',
+                'media/images/unused.png'
+              )
+            )
+          : item
+      const result = await composing((given) => ({
+        items: given.map(composed),
+        leftOut: ['made-up-left-out']
+      }))
+
+      expect(result.errors).toEqual([])
+      expect(result.items).toEqual(items().map(composed))
+      expect(result.media.map(({ path }) => path)).toContain(
+        'media/images/unused.png'
+      )
+      expect(result.unusedMedia).not.toContain('media/images/unused.png')
+      expect(result.leftOut).toEqual(['made-up-left-out'])
+    })
+
+    test('reports a card whose place the package lacks', async () => {
+      const result = await composing(() => {
+        throw new CardPlacementError(
+          'Card 13 is placed in an area the version lacks: made-up-wild'
+        )
+      })
+
+      expect(result.errors).toEqual([
+        {
+          code: 'CARD_NOT_PLACED',
+          where: 'cards',
+          message:
+            'Card 13 is placed in an area the version lacks: made-up-wild'
+        }
+      ])
+    })
+
+    test('checks the composed items as the package’s are', async () => {
+      const result = await composing((given) => ({
+        items: [...given, { kind: 'page', key: 'broken' }],
+        leftOut: []
+      }))
+
+      expect(result.errorCount).toBeGreaterThan(0)
+    })
+  })
 
   test('reads a folder laid out like a package, with the same checks', async () => {
     const source = await openFolderPackage(await writeFolder(packageFiles()))

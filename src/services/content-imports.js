@@ -13,6 +13,8 @@ import {
   checkPackage,
   openZipPackage
 } from '#/content/package.js'
+import { composeCards } from '#/content/compose-cards.js'
+import { isAuthoringOn } from './authoring-switch.js'
 import { insertContentItems, insertMediaFiles } from './content-items.js'
 import {
   activateContentVersion,
@@ -32,6 +34,10 @@ import {
  * Only one import is open at a time: the database refuses a second. Checking and loading also
  * run under the `content-import` lock, which frees itself if the service stops, so anything left
  * part way with no lock held was interrupted and is failed.
+ *
+ * After card writing is switched on, the service keeps the cards: an import takes the rest of the
+ * pack from the package, composes the service's cards into it (research R3, R4), and records the
+ * keys of the package's cards it left out (FR-029).
  *
  * The application logs hold IDs, states and counts only: never copy or personal data.
  */
@@ -204,7 +210,9 @@ async function carryOn(db, { mediaStore, logger, id, now, found, lock }) {
       )
     }
 
-    const checked = await checkPackage(source)
+    const checked = await checkPackage(source, {
+      compose: await cardsComposer(db)
+    })
     if (checked.errorCount > 0) {
       return await finish(
         db,
@@ -256,7 +264,12 @@ async function carryOn(db, { mediaStore, logger, id, now, found, lock }) {
     return await finish(
       db,
       found,
-      { status: 'complete', versionId, summary: checked.summary },
+      {
+        status: 'complete',
+        versionId,
+        summary: checked.summary,
+        leftOut: checked.leftOut
+      },
       { logger, now: now() }
     )
   } catch (error) {
@@ -290,6 +303,21 @@ async function carryOn(db, { mediaStore, logger, id, now, found, lock }) {
     })
     await lock.free()
   }
+}
+
+/**
+ * After card writing is switched on, composes the service's published cards into a package's
+ * items; before, nothing. Read under the lock, so no publish changes the cards meanwhile.
+ */
+async function cardsComposer(db) {
+  if (!(await isAuthoringOn(db))) {
+    return undefined
+  }
+  const cards = await db
+    .collection('playcards')
+    .find({ number: { $exists: true } })
+    .toArray()
+  return (items) => composeCards(items, cards)
 }
 
 /** The details of a version that come from the package's package.json. */
@@ -429,7 +457,8 @@ async function setStatus(db, found, status, { logger, now, versionId }) {
 
 /** Ends an import, records its outcome, and sends the content-import audit event. */
 async function finish(db, found, outcome, { logger, now }) {
-  const { status, errors, errorCount, summary, versionId, unchanged } = outcome
+  const { status, errors, errorCount, summary, versionId, unchanged, leftOut } =
+    outcome
   const ended = {
     status,
     finishedAt: now,
@@ -437,7 +466,8 @@ async function finish(db, found, outcome, { logger, now }) {
     ...(errors && { errors, errorCount: errorCount ?? errors.length }),
     ...(summary && { summary }),
     ...(versionId && { versionId }),
-    ...(unchanged && { unchanged })
+    ...(unchanged && { unchanged }),
+    ...(leftOut && { leftOut })
   }
 
   await imports(db).updateOne(
@@ -459,7 +489,8 @@ async function finish(db, found, outcome, { logger, now }) {
     fileName: found.fileName,
     outcome: result,
     ...(summary && { counts: { ...summary.items, media: summary.media } }),
-    ...(ended.errorCount && { errorCount: ended.errorCount })
+    ...(ended.errorCount && { errorCount: ended.errorCount }),
+    ...(leftOut && { leftOut: leftOut.length })
   })
 
   return toImport({ ...found, ...ended })
@@ -476,7 +507,8 @@ function toImport(found) {
     unchanged,
     summary,
     errors,
-    errorCount
+    errorCount,
+    leftOut
   } = found
 
   return {
@@ -488,6 +520,7 @@ function toImport(found) {
     ...(versionId && { versionId }),
     ...(unchanged && { unchanged }),
     ...(summary && { summary }),
+    ...(leftOut && { leftOut }),
     ...(errors && { errors, errorCount })
   }
 }

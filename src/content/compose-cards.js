@@ -13,6 +13,9 @@ export const layoutRoles = { themes: 'basic', hub: 'flavour', wild: 'wildcard' }
 // The hub draws branches for up to this many flavours, counting those it shows from other areas
 export const mostFlavours = 8
 
+/** A card whose place the items lack, such as an area a package no longer has. */
+export class CardPlacementError extends Error {}
+
 const isExperiment = (item) => item.kind === 'experiment'
 const keyOf = (path) => path.split('/').pop()
 
@@ -66,7 +69,7 @@ function withEntries(area, cards) {
     const { group = 0, position } = card.placement
     const entries = composed.data.groups[group]?.entries
     if (!entries) {
-      throw new Error(
+      throw new CardPlacementError(
         `Card ${card.number} is placed in a group area ${area.key} lacks: ${group}`
       )
     }
@@ -124,7 +127,7 @@ export function composeCards(items, cards) {
   for (const card of shown) {
     const { area } = card.placement
     if (!areas.has(area)) {
-      throw new Error(
+      throw new CardPlacementError(
         `Card ${card.number} is placed in an area the version lacks: ${area}`
       )
     }
