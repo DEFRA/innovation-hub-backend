@@ -9,7 +9,8 @@ import { blocksToMarkdown, markdownToBlocks } from './prose.js'
  *
  * Types:
  *   text      a line of plain text
- *   prose     the Hub's Markdown (see prose.js)
+ *   prose     the Hub's Markdown (see prose.js); some fields take paragraphs only, as the
+ *             printed pack shows them as paragraphs
  *   texts     a list of lines of plain text
  *   stats     a list of { figure, label }
  *   quotes    a list of { text, role }
@@ -50,12 +51,19 @@ export const sections = [
   {
     key: 'problem',
     title: 'The problem',
-    fields: [prose('problem', 'The problem', 2000, { needed: true })]
+    fields: [
+      prose('problem', 'The problem', 2000, {
+        needed: true,
+        paragraphsOnly: true
+      })
+    ]
   },
   {
     key: 'idea',
     title: 'The idea',
-    fields: [prose('theIdea', 'The idea', 2000, { needed: true })]
+    fields: [
+      prose('theIdea', 'The idea', 2000, { needed: true, paragraphsOnly: true })
+    ]
   },
   {
     key: 'example',
@@ -131,7 +139,10 @@ export const sections = [
     key: 'explore',
     title: 'Still to explore',
     fields: [
-      prose('explore.hypothesis', 'The hypothesis', 2000, { needed: true }),
+      prose('explore.hypothesis', 'The hypothesis', 2000, {
+        needed: true,
+        paragraphsOnly: true
+      }),
       prose('explore.howItCouldWork', 'How it could work', 2500),
       prose('explore.aiRole', 'The part AI plays', 2000),
       prose('explore.stillToLearn', 'What we still need to learn', 2000),
@@ -327,8 +338,20 @@ export function checkFields(
           typeof before === 'string'
             ? markdownToBlocks(before, { trusted: true }).blocks
             : []
-        for (const text of markdownToBlocks(value, { keep }).problems) {
+        const { blocks, problems: proseProblems } = markdownToBlocks(value, {
+          keep
+        })
+        for (const text of proseProblems) {
           problem(field.path, text)
+        }
+        if (
+          field.paragraphsOnly &&
+          blocks.some(({ type }) => type !== 'paragraph')
+        ) {
+          problem(
+            field.path,
+            `${field.label} can hold only paragraphs, as the printed pack shows it that way. Remove any heading, list, quote or marker`
+          )
         }
         break
       }
