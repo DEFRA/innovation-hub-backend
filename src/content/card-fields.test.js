@@ -8,6 +8,7 @@ import {
   checkFields,
   fieldsFor,
   fieldsFromItem,
+  formFor,
   itemData,
   newCardKept,
   sections
@@ -261,5 +262,52 @@ describe('#checkFields', () => {
         text: 'More about the smallest experiment cannot be used on this card'
       }
     ])
+  })
+
+  test('gives the form each section a new card has, with its fields’ labels, limits and needs', () => {
+    const form = formFor(newCardKept())
+
+    expect(form.map(({ key }) => key)).toEqual(sections.map(({ key }) => key))
+    expect(form[0]).toEqual({
+      key: 'about',
+      title: 'About the card',
+      fields: [
+        {
+          path: 'title',
+          label: 'Title',
+          type: 'text',
+          needed: true,
+          limit: 80
+        },
+        {
+          path: 'roleNote',
+          label: 'A line about the card',
+          type: 'text',
+          needed: true,
+          limit: 450
+        }
+      ]
+    })
+    expect(form.find(({ key }) => key === 'example').fields[0].needed).toBe(
+      true
+    )
+    expect(form.find(({ key }) => key === 'idea').fields[0]).toMatchObject({
+      paragraphsOnly: true
+    })
+  })
+
+  test('leaves out what a card cannot hold, and what it does not need', () => {
+    const form = formFor({
+      ...newCardKept(),
+      exampleStyle: 'original',
+      smallestExperiment: { steps: [] }
+    })
+
+    expect(
+      form.find(({ key }) => key === 'smallest').fields.map(({ path }) => path)
+    ).toEqual(['smallestExperiment.first'])
+    expect(form.find(({ key }) => key === 'example').fields[0].needed).toBe(
+      false
+    )
   })
 })
