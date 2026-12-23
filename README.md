@@ -256,24 +256,79 @@ git config --global core.autocrlf false
 
 ## API endpoints
 
-| Endpoint                                  | Needs                                 | Description                                                                    |
-| :---------------------------------------- | :------------------------------------ | :----------------------------------------------------------------------------- |
-| `GET: /health`                            | Nothing                               | Health                                                                         |
-| `GET: /content/active`                    | Service token                         | The active content version                                                     |
-| `GET: /content/versions`                  | Service token, user token, admin role | The kept versions, newest first, the active one marked, with who imported each |
-| `GET: /content/items/{kind}`              | Service token                         | Every item of a kind in the active version, in order                           |
-| `GET: /content/items/{kind}/{key}`        | Service token                         | One item of the active version                                                 |
-| `GET: /content/paths/{path*}`             | Service token                         | The item at a page address, or where an old address now leads                  |
-| `GET: /content/view`                      | Service token                         | What one page needs, from one version: `path`, `item` and `kind` (up to 20)    |
-| `GET: /content/media/{path*}`             | Service token                         | Where a media file of the active version is stored                             |
-| `POST: /content/imports`                  | Service token, user token, admin role | Starts an upload of a content package through the uploader                     |
-| `GET: /content/imports`                   | Service token, user token, admin role | Recent imports, newest first                                                   |
-| `GET: /content/imports/{importId}`        | Service token, user token, admin role | An import, following its virus scan                                            |
-| `POST: /content/imports/{importId}/start` | Service token, user token, admin role | Starts a ready import, and audits it                                           |
-| `POST: /people/search`                    | Service token, user token, admin role | People who have signed in with an email, and audits it                         |
-| `POST: /people/sign-ins`                  | Service token, user token and role    | Records a person's sign-in to a service                                        |
-| `POST: /sessions/revocations`             | Service token, user token, admin role | Ends a person's sessions in every service, and audits it                       |
-| `GET: /sessions/revocations/{oid}`        | Service token                         | When a person's sessions were last ended, or 404                               |
+| Endpoint                                           | Needs                                                   | Description                                                                                       |
+| :------------------------------------------------- | :------------------------------------------------------ | :------------------------------------------------------------------------------------------------ |
+| `GET: /health`                                     | Nothing                                                 | Health                                                                                            |
+| `GET: /content/active`                             | Service token                                           | The active content version                                                                        |
+| `GET: /content/versions`                           | Service token, user token, admin role                   | The kept versions, newest first, the active one marked, with who imported each                    |
+| `PUT: /content/state`                              | Service token, user token, admin role                   | Makes a kept version active                                                                       |
+| `GET: /content/authoring`                          | Service token, user token, admin or editor role         | Whether card writing is switched on, since when and by whom                                       |
+| `POST: /content/authoring`                         | Service token, user token, admin role                   | Switches card writing on, carrying the active version's experiments in as cards. Cannot be undone |
+| `GET: /content/items/{kind}`                       | Service token                                           | Every item of a kind in the active version, in order                                              |
+| `GET: /content/items/{kind}/{key}`                 | Service token                                           | One item of the active version                                                                    |
+| `GET: /content/paths/{path*}`                      | Service token                                           | The item at a page address, or where an old address now leads                                     |
+| `GET: /content/view`                               | Service token                                           | What one page needs, from one version: `path`, `item` and `kind` (up to 20)                       |
+| `GET: /content/media/{path*}`                      | Service token                                           | Where a media file of the active version is stored                                                |
+| `POST: /content/imports`                           | Service token, user token, admin role                   | Starts an upload of a content package through the uploader                                        |
+| `GET: /content/imports`                            | Service token, user token, admin role                   | Recent imports, newest first                                                                      |
+| `GET: /content/imports/{importId}`                 | Service token, user token, admin role                   | An import, following its virus scan                                                               |
+| `POST: /content/imports/{importId}/start`          | Service token, user token, admin role                   | Starts a ready import, and audits it                                                              |
+| `GET: /organisations`                              | Service token, user token, admin, author or editor role | The organisations authors write for                                                               |
+| `POST: /organisations`, `PUT: /organisations/{id}` | Service token, user token, admin role                   | Adds or renames an organisation                                                                   |
+| `GET`, `PUT: /people/me/organisation`              | Service token, user token, author or editor role        | The person's own organisation                                                                     |
+| `PUT: /people/{oid}/organisation`                  | Service token, user token, admin role                   | Sets a person's organisation                                                                      |
+| `POST: /people/search`                             | Service token, user token, admin role                   | People who have signed in with an email, and audits it                                            |
+| `POST: /people/sign-ins`                           | Service token, user token and role                      | Records a person's sign-in to a service                                                           |
+| `POST: /sessions/revocations`                      | Service token, user token, admin role                   | Ends a person's sessions in every service, and audits it                                          |
+| `GET: /sessions/revocations/{oid}`                 | Service token                                           | When a person's sessions were last ended, or 404                                                  |
+
+The playcard endpoints, each needing the service token and a user token with the role shown. An
+author reaches only their own cards: another's answers 404.
+
+| Endpoint                                   | Role                  | Description                                                                                          |
+| :----------------------------------------- | :-------------------- | :--------------------------------------------------------------------------------------------------- |
+| `GET: /playcards`                          | Author or editor      | An author's own cards; an editor can filter by `status` or `author=me`                               |
+| `POST: /playcards`                         | Author or editor      | Starts a card, for the person's organisation                                                         |
+| `GET: /playcards/{id}`                     | Author or editor      | The card: its fields (a change's, if one is open), its form's sections and what is missing           |
+| `PUT: /playcards/{id}/fields`              | Author or editor      | Saves fields of a draft, a returned card or a change; an editor may correct a sent one               |
+| `POST: /playcards/{id}/send`               | Author or editor      | Sends it for review, once nothing is missing                                                         |
+| `POST: /playcards/{id}/changes`            | Author or editor      | Starts a change to a published card                                                                  |
+| `DELETE: /playcards/{id}`                  | Author or editor      | Deletes a draft or returned card, never published                                                    |
+| `GET: /playcards/{id}/view`                | Author or editor      | What the frontend needs to preview the card as its page will look                                    |
+| `GET: /playcards/{id}/events`              | Author, editor, admin | The card's history                                                                                   |
+| `GET: /playcards/areas`                    | Editor                | Where each area takes a new card                                                                     |
+| `GET: /playcards/illustrations`, `/{name}` | Editor                | The pack's drawings, with the cards that use each, and one drawing's file                            |
+| `GET: /playcards/views`                    | Editor                | The inspiration lanes and the ideas a card can connect to                                            |
+| `POST: /playcards/{id}/return`             | Editor                | Returns a sent card to its author with comments                                                      |
+| `PUT: /playcards/{id}/placement`           | Editor                | Chooses its area, place, drawing, people and connected ideas; publishes at once for a published card |
+| `POST: /playcards/{id}/approve`            | Editor                | Approves and publishes it, numbering it the first time                                               |
+| `POST: /playcards/{id}/hide`, `/show`      | Editor or admin       | Publishes a version without it, or with it again                                                     |
+
+Every write takes the card's `revision`, and answers 409, marked `stale`, if someone changed it
+since. Each step is recorded in the card's history and sent as an audit event, and the logs name
+the card and the step only, never a person.
+
+### Playcards and content versions
+
+Until card writing is switched on, the experiments come only from imported packages. Switching
+on carries each experiment of the active version in as a published card, with its number,
+address and place, and its other parts kept as they are. From then on the cards are the pack's
+experiments: [src/content/compose-cards.js](./src/content/compose-cards.js) puts the published,
+shown cards into a version's items, in place of the experiments it had. It is used by:
+
+- publishing ([src/services/publishing.js](./src/services/publishing.js)): approving a card,
+  placing a published one, and hiding or showing one each build a new version from the active
+  one, with the cards composed in and checked as an import's items are, and make it active, under
+  the same lock as imports;
+- imports: a package's items have the cards composed in before they load, and the import says
+  which of the package's experiments no card replaced.
+
+A hidden card keeps its number, address and place. It leaves its themes entry and the
+inspiration lanes; other references to its number stay, and the frontend names them without a
+link. An old address may still lead to its address.
+
+An admin undoes a publish by making the version before active. The cards keep their own state,
+so the next publish or import builds on them again.
 
 ### Reading a page's content
 
