@@ -412,6 +412,38 @@ describe('reviewing cards', () => {
       })
     })
 
+    test('of a card with a diagram, keeping it, is sent and approved', async () => {
+      await switchOn()
+      const card = await db.collection('playcards').findOne({ number: 12 })
+      expect(card.fields.explore.howItCouldWork).toContain('[[diagram:')
+
+      const started = await startChange(db, editor, card._id, {
+        revision: card.revision
+      })
+      const saved = await saveFields(db, editor, card._id, {
+        revision: started.revision,
+        fields: {
+          explore: {
+            ...card.fields.explore,
+            hypothesis: 'A made-up hypothesis'
+          }
+        }
+      })
+      const sent = await sendPlaycard(db, editor, card._id, {
+        revision: saved.revision
+      })
+      const approved = await approve(sent)
+
+      expect(approved.change).toBeNull()
+      const active = await findActiveContentVersion(db)
+      const item = await db
+        .collection('contentItems')
+        .findOne({ versionId: active.id, 'data.id': 12 })
+      expect(JSON.stringify(item.data.explore.howItCouldWork)).toContain(
+        '"type":"diagram"'
+      )
+    })
+
     test('one at a time, of a published card only', async () => {
       const published = await publishedCard()
       const started = await startChange(db, author, published.id, {

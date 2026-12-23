@@ -358,6 +358,14 @@ export async function startChange(
   return answer(db, changed)
 }
 
+/**
+ * The fields a card's videos and diagrams are checked against when it is sent or approved: a
+ * change may keep those of the published card, and a new card has none, as an editor places
+ * them.
+ */
+const publishedFields = (card) =>
+  card.status === 'published' ? card.fields : {}
+
 /** Sends the card, or its change, for review, once every field it needs is filled in. */
 export async function sendPlaycard(
   db,
@@ -371,7 +379,10 @@ export async function sendPlaycard(
   mustBeCurrent(card, revision)
 
   const draft = draftOf(card)
-  const problems = checkFields(draft.fields, card.kept, { sending: true })
+  const problems = checkFields(draft.fields, card.kept, {
+    sending: true,
+    previous: publishedFields(card)
+  })
   if (problems.length > 0) {
     throw new PlaycardRefused(
       'The card cannot be sent until these are put right',
@@ -793,7 +804,10 @@ export async function approvePlaycard(
 
   const draft = draftOf(card)
   const problems = asProblems(
-    checkFields(draft.fields, card.kept, { sending: true })
+    checkFields(draft.fields, card.kept, {
+      sending: true,
+      previous: publishedFields(card)
+    })
   )
   if (!card.placement) {
     problems.push({
