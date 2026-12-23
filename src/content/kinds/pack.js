@@ -4,7 +4,7 @@ import { blocks } from '../blocks.js'
 import { ideaNumber, text, token } from './fields.js'
 
 /**
- * The pack as a whole: its landing copy, the areas its navigation lists, the counts its
+ * The pack as a whole: its landing copy and voices, the areas its navigation lists, the counts its
  * description gives, and the ideas merged into others when it was curated, each by number. There
  * is one, with the key `pack`.
  */
@@ -40,7 +40,9 @@ export const pack = {
         )
         .min(1)
         .required(),
-      note: text.required()
+      note: text.required(),
+      // The people whose questions the home page's signpost shows, by key, in order
+      voices: Joi.array().items(token).min(1).required()
     }).required(),
     merged: Joi.array().items(
       Joi.object({

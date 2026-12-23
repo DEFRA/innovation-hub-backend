@@ -571,7 +571,8 @@ describe('#kinds', () => {
               closing: 'Made up.'
             }
           ],
-          note: 'A made-up note.'
+          note: 'A made-up note.',
+          voices: ['made-up-person']
         },
         merged: [{ idea: 5, title: 'A merged idea', into: 1, why: 'Made up.' }]
       }
@@ -751,6 +752,14 @@ describe('#kinds', () => {
         expect(validateItem(area({ template }))).toEqual([])
       }
     )
+
+    test('refuses a pack whose landing names no voices', () => {
+      const item = pack()
+      item.data.landing.voices = []
+      expect(fieldsOf(validateItem(item))).toEqual(['data.landing.voices'])
+      delete item.data.landing.voices
+      expect(fieldsOf(validateItem(item))).toEqual(['data.landing.voices'])
+    })
 
     test("refuses an area colour that is not one of the site's", () => {
       expect(fieldsOf(validateItem(area({ colour: 'red' })))).toEqual([
