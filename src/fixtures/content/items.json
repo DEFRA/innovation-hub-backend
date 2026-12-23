@@ -5874,8 +5874,7 @@
           "monitorStep2": "media/images/placeholder-icon.svg",
           "monitorStep3": "media/images/placeholder-icon.svg",
           "mouseStep2": "media/images/placeholder-icon.svg",
-          "portraitGlow": "media/images/placeholder-icon.svg",
-          "portraitMask": "media/images/placeholder-icon.svg"
+          "portraitGlow": "media/images/placeholder-icon.svg"
         }
       }
     },
@@ -5918,7 +5917,6 @@
         ],
         "artwork": {
           "portraitCircle": "media/images/placeholder-icon.svg",
-          "portraitMask": "media/images/placeholder-icon.svg",
           "wishlistRule": "media/images/placeholder-icon.svg"
         }
       }
@@ -5936,15 +5934,7 @@
           "media": "media/images/placeholder-icon.svg",
           "alt": "A made-up portrait",
           "width": 400,
-          "height": 300,
-          "crop": {
-            "x": -10,
-            "y": 0,
-            "w": 200,
-            "h": 150,
-            "imageTop": 0,
-            "imageHeight": 150
-          }
+          "height": 300
         },
         "blocks": [
           {
@@ -5982,8 +5972,7 @@
           ]
         },
         "artwork": {
-          "portraitCircle": "media/images/placeholder-icon.svg",
-          "portraitMask": "media/images/placeholder-icon.svg"
+          "portraitCircle": "media/images/placeholder-icon.svg"
         }
       }
     },
@@ -6000,25 +5989,13 @@
           "alt": "",
           "width": 400,
           "height": 300,
-          "crop": {
-            "x": 0,
-            "y": -10,
-            "w": 200,
-            "h": 150
-          },
           "fade": true
         },
         "portrait": {
           "media": "media/images/placeholder-hero.svg",
           "alt": "A made-up portrait",
           "width": 400,
-          "height": 300,
-          "crop": {
-            "x": 0,
-            "y": -10,
-            "w": 200,
-            "h": 150
-          }
+          "height": 300
         },
         "quote": [
           "A made-up quote,",
@@ -6042,13 +6019,7 @@
           "media": "media/images/placeholder-hero.svg",
           "alt": "A made-up room of made-up papers",
           "width": 400,
-          "height": 300,
-          "crop": {
-            "x": 0,
-            "y": -10,
-            "w": 200,
-            "h": 150
-          }
+          "height": 300
         },
         "quote": [
           "A made-up quote across a made-up scene."
