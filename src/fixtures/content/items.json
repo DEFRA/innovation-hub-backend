@@ -4072,7 +4072,12 @@
           "openGraphTitle": "Made-up hub",
           "openGraphDescription": "Made up.",
           "twitterTitle": "Made-up hub",
-          "twitterDescription": "Made up."
+          "twitterDescription": "Made up.",
+          "notFoundTitle": "Made-up not found / Made-up pack",
+          "notFoundHeading": "Made-up page not found",
+          "notFoundTyped": "Made-up: check the address you typed.",
+          "notFoundPasted": "Made-up: check the address you pasted.",
+          "notFoundHomeLinkText": "Made-up home link"
         },
         "media": {
           "favicon": "media/images/placeholder-icon.svg",
@@ -7022,7 +7027,6 @@
           "metaTitle": "Made-up meta title {{personName}}",
           "metaTitleWithParts": "Made-up meta title with parts {{personName}} {{part}} {{partCount}}",
           "metaDescriptionFallback": "Made-up meta description fallback {{personName}}",
-          "notFoundTitle": "Made-up not found title",
           "backLinkText": "Made-up back link text",
           "eyebrow": "Made-up eyebrow",
           "posterLabel": "Made-up poster label {{personName}}",
