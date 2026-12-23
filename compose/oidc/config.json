@@ -30,6 +30,42 @@
         },
         {
           "requestParam": "subject",
+          "match": "author",
+          "claims": {
+            "aud": "${clientId}",
+            "oid": "00000000-0000-4000-8000-000000000004",
+            "name": "Test Author",
+            "email": "author@example.com",
+            "preferred_username": "author@example.com",
+            "roles": ["Innovation.Reader", "Innovation.Author"]
+          }
+        },
+        {
+          "requestParam": "subject",
+          "match": "author2",
+          "claims": {
+            "aud": "${clientId}",
+            "oid": "00000000-0000-4000-8000-000000000005",
+            "name": "Test Second Author",
+            "email": "author2@example.com",
+            "preferred_username": "author2@example.com",
+            "roles": ["Innovation.Reader", "Innovation.Author"]
+          }
+        },
+        {
+          "requestParam": "subject",
+          "match": "editor",
+          "claims": {
+            "aud": "${clientId}",
+            "oid": "00000000-0000-4000-8000-000000000006",
+            "name": "Test Editor",
+            "email": "editor@example.com",
+            "preferred_username": "editor@example.com",
+            "roles": ["Innovation.Reader", "Innovation.Editor"]
+          }
+        },
+        {
+          "requestParam": "subject",
           "match": ".*",
           "claims": {
             "aud": "${clientId}",
