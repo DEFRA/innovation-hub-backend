@@ -1,12 +1,14 @@
 import Boom from '@hapi/boom'
 import Joi from 'joi'
 
+import { viewParts } from '#/routes/content.js'
 import {
   PlaycardRefused,
   cardEvents,
   deletePlaycard,
   getPlaycard,
   listPlaycards,
+  previewView,
   saveFields,
   sendPlaycard,
   startPlaycard,
@@ -136,6 +138,28 @@ export const playcards = [
         )
       )
       return h.response().code(204)
+    }
+  },
+  {
+    // The frontend's preview: the card in the active version's view, for its author or an editor
+    method: 'GET',
+    path: '/playcards/{id}/view',
+    options: {
+      pre: [writers],
+      validate: { params, query: Joi.object(viewParts) }
+    },
+    async handler(request) {
+      const { item = [], kind = [] } = request.query
+      const view = await refusing(() =>
+        previewView(request.db, request.pre.user, request.params.id, {
+          named: item,
+          kinds: kind
+        })
+      )
+      if (!view) {
+        throw Boom.notFound('No content version is active')
+      }
+      return view
     }
   },
   {

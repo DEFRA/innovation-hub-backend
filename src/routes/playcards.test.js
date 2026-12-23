@@ -106,7 +106,8 @@ describe('playcard routes', () => {
     ['PUT', '/playcards/00000000-0000-4000-8000-0000000000c1/fields'],
     ['POST', '/playcards/00000000-0000-4000-8000-0000000000c1/send'],
     ['DELETE', '/playcards/00000000-0000-4000-8000-0000000000c1?revision=1'],
-    ['GET', '/playcards/00000000-0000-4000-8000-0000000000c1/events']
+    ['GET', '/playcards/00000000-0000-4000-8000-0000000000c1/events'],
+    ['GET', '/playcards/00000000-0000-4000-8000-0000000000c1/view']
   ])('%s %s refuses a reader', async (method, url) => {
     const response = await server.inject({
       method,
@@ -201,6 +202,18 @@ describe('playcard routes', () => {
 
     expect(theirs.statusCode).toBe(404)
     expect(deleted.statusCode).toBe(204)
+  })
+
+  test('the preview answers 404 while no version is active', async () => {
+    const { id } = (await start()).result
+
+    const response = await server.inject({
+      url: `/playcards/${id}/view?item=page/layout&kind=experiment`,
+      headers: as(roles.author)
+    })
+
+    expect(response.statusCode).toBe(404)
+    expect(response.result.message).toBe('No content version is active')
   })
 
   test.each([

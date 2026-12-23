@@ -11,6 +11,7 @@ import {
   formFor,
   itemData,
   newCardKept,
+  previewData,
   sections
 } from './card-fields.js'
 
@@ -331,5 +332,31 @@ describe('#checkFields', () => {
     expect(form.find(({ key }) => key === 'example').fields[0].needed).toBe(
       false
     )
+  })
+
+  test('fills each needed field still blank with a placeholder, for the preview', () => {
+    const data = previewData(
+      { title: 'A made-up title', value: { who: 'Made-up people' } },
+      newCardKept()
+    )
+    const paragraph = (text) => [{ type: 'paragraph', content: [{ text }] }]
+
+    expect(data.title).toBe('A made-up title')
+    expect(data.value.who).toBe('Made-up people')
+    expect(data.roleNote).toBe('A line about the card: not written yet')
+    expect(data.problem).toEqual(paragraph('The problem: not written yet'))
+    expect(data.connectedIdeas.defraWork).toEqual([
+      'Related Defra work: not written yet'
+    ])
+    expect(data.explore.howItCouldWork).toBeUndefined()
+    expect(
+      experiment.data.validate({
+        ...data,
+        id: 101,
+        area: 'made-up-area',
+        role: 'basic',
+        example: { ...data.example, illustration: 'media/images/made-up.svg' }
+      }).error
+    ).toBeUndefined()
   })
 })

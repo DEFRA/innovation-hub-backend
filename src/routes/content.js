@@ -49,6 +49,12 @@ const namedItem = Joi.string()
   })
 const viewLimit = 20
 
+/** The items and kinds a page reads with its own, as GET /content/view and a preview take them. */
+export const viewParts = {
+  item: Joi.array().items(namedItem).single().max(viewLimit),
+  kind: Joi.array().items(kind.optional()).single().unique().max(viewLimit)
+}
+
 const noActiveVersion = () => Boom.notFound('No content version is active')
 
 export const content = [
@@ -137,12 +143,7 @@ export const content = [
       validate: {
         query: Joi.object({
           path: Joi.string().max(200),
-          item: Joi.array().items(namedItem).single().max(viewLimit),
-          kind: Joi.array()
-            .items(kind.optional())
-            .single()
-            .unique()
-            .max(viewLimit)
+          ...viewParts
         }).or('path', 'item', 'kind')
       }
     },

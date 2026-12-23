@@ -9,8 +9,10 @@ import {
   isNeeded,
   missingFields,
   newCardKept,
+  previewData,
   setAt
 } from '#/content/card-fields.js'
+import { readActiveView } from '#/services/content-items.js'
 import { personOrganisation } from '#/services/organisations.js'
 import { roles } from '#/plugins/user-token.js'
 
@@ -362,6 +364,42 @@ export async function deletePlaycard(
     throw stale()
   }
   await record(db, card, 'deleted', user, { now, logger })
+}
+
+/**
+ * What the reader's site needs to show the card as its page will look (research R7): the active
+ * version's view, as GET /content/view gives it for the named items and kinds, with the card as
+ * the page and listed among the experiments. The card is its draft, or the change being written,
+ * so an editor sees what was sent. What the editor adds at review stays blank until then: no
+ * number, area or illustration; the reader's site shows each as a placeholder. Answers null when
+ * no version is active.
+ */
+export async function previewView(
+  db,
+  user,
+  id,
+  { named = [], kinds = [] } = {}
+) {
+  const card = await findCard(db, user, id)
+  const data = previewData(draftOf(card).fields, card.kept)
+  const placement = card.placement ?? {}
+
+  const page = {
+    kind: 'experiment',
+    key: card.path?.split('/').pop() ?? `preview-${card._id}`,
+    path: `/preview/cards/${card._id}`,
+    ...(placement.position !== undefined && { order: placement.position }),
+    data: {
+      ...data,
+      id: card.number ?? null,
+      area: placement.area ?? null,
+      role: placement.role ?? 'basic',
+      example: { ...data.example, illustration: card.illustration ?? null }
+    }
+  }
+
+  const view = await readActiveView(db, { named, kinds, page })
+  return view && { ...view, preview: true }
 }
 
 /**

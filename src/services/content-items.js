@@ -101,15 +101,24 @@ export async function findActivePath(db, path) {
  * Everything one page needs, from the active version in one go, so a page never mixes two
  * versions: the item at its address, if it has one, named items, and every item of some kinds.
  * Returns null when no version is active, and `{ notFound: true }` when the address is neither a
- * current nor an old one.
+ * current nor an old one. `page`, an item the caller has composed, such as a card's preview,
+ * takes the place of an address.
  */
-export async function readActiveView(db, { path, named = [], kinds = [] }) {
+export async function readActiveView(
+  db,
+  { path, named = [], kinds = [], page: given }
+) {
   const version = await findActiveContentVersion(db)
   if (!version) return null
   const versionId = version.id
   const about = { id: versionId, contentDate: version.contentDate }
 
-  const found = path === undefined ? {} : await findPath(db, versionId, path)
+  // A page given by the caller, such as a card's preview, stands in for one found at an address
+  const found = given
+    ? { item: given }
+    : path === undefined
+      ? {}
+      : await findPath(db, versionId, path)
   if (!found) return { notFound: true }
   if (found.redirectTo) return { version: about, redirectTo: found.redirectTo }
 
@@ -129,6 +138,20 @@ export async function readActiveView(db, { path, named = [], kinds = [] }) {
           .sort({ order: 1, key: 1 })
           .toArray()
   ])
+
+  // A given page is listed with its kind too, in its place, as a page of the version would be
+  if (given && kinds.includes(given.kind)) {
+    const others = kindsFound.filter(
+      (item) => item.kind !== given.kind || item.key !== given.key
+    )
+    kindsFound.splice(0, kindsFound.length, ...others, given)
+    // As the database sorts them: by order, those without one first, then by key
+    kindsFound.sort(
+      (a, b) =>
+        (a.order ?? -Infinity) - (b.order ?? -Infinity) ||
+        a.key.localeCompare(b.key)
+    )
+  }
 
   // One media lookup for the whole page
   const all = [

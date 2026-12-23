@@ -9,6 +9,7 @@ import {
   deletePlaycard,
   getPlaycard,
   listPlaycards,
+  previewView,
   saveFields,
   sendPlaycard,
   startPlaycard
@@ -19,6 +20,17 @@ import {
   setPersonOrganisation
 } from './organisations.js'
 import { fieldsFromItem, newCardKept } from '#/content/card-fields.js'
+import {
+  insertContentItems,
+  insertMediaFiles,
+  prepareContentItems
+} from './content-items.js'
+import {
+  activateContentVersion,
+  completeContentVersion,
+  createContentVersion,
+  prepareContentVersions
+} from './content-versions.js'
 import { roles } from '#/plugins/user-token.js'
 
 vi.mock('@defra/cdp-auditing', () => ({ audit: vi.fn() }))
@@ -475,6 +487,114 @@ describe('#playcards', () => {
           deletePlaycard(db, author, card.id, { revision: 1 })
         )
       ).toMatchObject({ statusCode: 409, stale: true })
+    })
+  })
+
+  describe('the preview', () => {
+    const experimentItem = (key, order) => ({
+      kind: 'experiment',
+      key,
+      path: `/experiment/${key}`,
+      order,
+      data: { id: order, area: 'made-up-area', title: `Made-up ${key}` }
+    })
+
+    async function activeVersion() {
+      await prepareContentVersions(db)
+      await prepareContentItems(db)
+      await createContentVersion(db, { id: 'v1', source: 'fixture' })
+      await insertContentItems(db, 'v1', [
+        experimentItem('first', 1),
+        experimentItem('third', 3),
+        { kind: 'page', key: 'layout', data: { text: { note: 'Made up' } } }
+      ])
+      await insertMediaFiles(db, 'v1', [
+        {
+          path: 'media/images/made-up.svg',
+          key: 'media/aa.svg',
+          contentType: 'image/svg+xml',
+          size: 100
+        }
+      ])
+      await completeContentVersion(db, 'v1')
+      await activateContentVersion(db, 'v1', { switchedBy: 'seed' })
+    }
+
+    const query = {
+      named: [{ kind: 'page', key: 'layout' }],
+      kinds: ['experiment']
+    }
+
+    test('shows a draft as its page, with what review adds left blank', async () => {
+      await activeVersion()
+      const card = await started()
+      await saveFields(db, author, card.id, {
+        revision: 1,
+        fields: { title: 'A made-up card' }
+      })
+
+      const view = await previewView(db, author, card.id, query)
+
+      expect(view.preview).toBe(true)
+      expect(view.items['page/layout'].data.text.note).toBe('Made up')
+      expect(view.page).toMatchObject({
+        kind: 'experiment',
+        key: `preview-${card.id}`,
+        path: `/preview/cards/${card.id}`,
+        data: {
+          title: 'A made-up card',
+          roleNote: 'A line about the card: not written yet',
+          id: null,
+          area: null,
+          role: 'basic',
+          example: { illustration: null }
+        },
+        media: {}
+      })
+      expect(view.kinds.experiment.map(({ key }) => key)).toEqual([
+        `preview-${card.id}`,
+        'first',
+        'third'
+      ])
+    })
+
+    test('a placed card takes its place among the experiments, with its drawing', async () => {
+      await activeVersion()
+      const card = await started()
+      await db.collection('playcards').updateOne(
+        { _id: card.id },
+        {
+          $set: {
+            placement: { area: 'made-up-area', role: 'basic', position: 2 },
+            illustration: 'media/images/made-up.svg'
+          }
+        }
+      )
+
+      const view = await previewView(db, editor, card.id, query)
+
+      expect(view.page.data).toMatchObject({
+        area: 'made-up-area',
+        example: { illustration: 'media/images/made-up.svg' }
+      })
+      expect(view.page.media).toEqual({
+        'media/images/made-up.svg': '/media/aa.svg'
+      })
+      expect(view.kinds.experiment.map(({ key }) => key)).toEqual([
+        'first',
+        `preview-${card.id}`,
+        'third'
+      ])
+    })
+
+    test('answers nothing when no version is active, and refuses another author', async () => {
+      const card = await started()
+
+      expect(await previewView(db, author, card.id, query)).toBeNull()
+      expect(
+        (await refusal(() => previewView(db, otherAuthor, card.id, query)))
+          .statusCode
+      ).toBe(404)
     })
   })
 })
