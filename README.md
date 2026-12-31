@@ -293,6 +293,7 @@ author reaches only their own cards: another's answers 404.
 | `PUT: /playcards/{id}/fields`              | Author or editor      | Saves fields of a draft, a returned card or a change; an editor may correct a sent one               |
 | `POST: /playcards/{id}/send`               | Author or editor      | Sends it for review, once nothing is missing                                                         |
 | `POST: /playcards/{id}/changes`            | Author or editor      | Starts a change to a published card                                                                  |
+| `DELETE: /playcards/{id}/change`           | Author or editor      | Discards a change not with an editor; the published card stays as it was                             |
 | `DELETE: /playcards/{id}`                  | Author or editor      | Deletes a draft or returned card, never published                                                    |
 | `GET: /playcards/{id}/view`                | Author or editor      | What the frontend needs to preview the card as its page will look                                    |
 | `GET: /playcards/{id}/events`              | Author, editor, admin | The card's history                                                                                   |

@@ -359,6 +359,32 @@ export async function startChange(
 }
 
 /**
+ * Discards a change of a published card that is not with an editor (FR-024). The published card
+ * stays as it was, for readers and in the service. Its history is kept.
+ */
+export async function discardChange(
+  db,
+  user,
+  id,
+  { revision },
+  { now = new Date(), logger } = {}
+) {
+  const card = await findCard(db, user, id)
+  if (!card.change) {
+    throw new PlaycardRefused('This card has no change to discard', 409)
+  }
+  mustBeEditable(card)
+  mustBeCurrent(card, revision)
+
+  const discarded = await write(db, card, {
+    $unset: { change: '' },
+    $set: { updatedAt: now }
+  })
+  await record(db, discarded, 'change-discarded', user, { now, logger })
+  return answer(db, discarded)
+}
+
+/**
  * The fields a card's videos and diagrams are checked against when it is sent or approved: a
  * change may keep those of the published card, and a new card has none, as an editor places
  * them.
