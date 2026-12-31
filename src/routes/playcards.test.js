@@ -107,6 +107,10 @@ describe('playcard routes', () => {
     ['POST', '/playcards/00000000-0000-4000-8000-0000000000c1/send'],
     ['POST', '/playcards/00000000-0000-4000-8000-0000000000c1/changes'],
     ['DELETE', '/playcards/00000000-0000-4000-8000-0000000000c1?revision=1'],
+    [
+      'DELETE',
+      '/playcards/00000000-0000-4000-8000-0000000000c1/change?revision=1'
+    ],
     ['GET', '/playcards/00000000-0000-4000-8000-0000000000c1/events'],
     ['GET', '/playcards/00000000-0000-4000-8000-0000000000c1/view']
   ])('%s %s refuses a reader', async (method, url) => {

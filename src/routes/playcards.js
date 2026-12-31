@@ -9,6 +9,7 @@ import {
   approvePlaycard,
   cardEvents,
   deletePlaycard,
+  discardChange,
   getPlaycard,
   findDrawing,
   listDrawings,
@@ -177,6 +178,26 @@ export const playcards = [
         )
       )
       return h.response().code(204)
+    }
+  },
+  {
+    // Discards a change not with an editor; the published card stays as it was
+    method: 'DELETE',
+    path: '/playcards/{id}/change',
+    options: {
+      pre: [writers],
+      validate: { params, query: Joi.object({ revision }) }
+    },
+    async handler(request) {
+      return refusing(() =>
+        discardChange(
+          request.db,
+          request.pre.user,
+          request.params.id,
+          request.query,
+          using(request)
+        )
+      )
     }
   },
   {

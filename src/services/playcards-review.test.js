@@ -9,6 +9,7 @@ import {
   approvePlaycard,
   cardEvents,
   createPlaycardIndexes,
+  discardChange,
   findDrawing,
   listDrawings,
   listPlaces,
@@ -473,6 +474,82 @@ describe('reviewing cards', () => {
       )
 
       expect(error.stale).toBe(true)
+    })
+
+    test('can be discarded by its author, or an editor, the published card unchanged', async () => {
+      const published = await publishedCard()
+      const started = await startChange(db, author, published.id, {
+        revision: published.revision
+      })
+      const saved = await saveFields(db, author, published.id, {
+        revision: started.revision,
+        fields: { title: 'A made-up card renamed' }
+      })
+
+      const discarded = await discardChange(db, author, published.id, {
+        revision: saved.revision
+      })
+
+      expect(discarded).toMatchObject({
+        status: 'published',
+        change: null,
+        fields: { title: 'A made-up new card' }
+      })
+      expect((await activeItem(published.path)).data.title).toBe(
+        'A made-up new card'
+      )
+      // The save is not recorded: one was, within the hour, when the card was written
+      expect(
+        (await cardEvents(db, author, published.id))
+          .slice(0, 2)
+          .map(({ action }) => action)
+      ).toEqual(['change-discarded', 'change-started'])
+      expect(audit).toHaveBeenCalledWith(
+        expect.objectContaining({
+          event: 'playcard-change-discarded',
+          cardId: published.id
+        })
+      )
+
+      // An editor may discard one too, and the card can be changed again
+      const again = await startChange(db, author, published.id, {
+        revision: discarded.revision
+      })
+      const byEditor = await discardChange(db, editor, published.id, {
+        revision: again.revision
+      })
+      expect(byEditor.change).toBeNull()
+    })
+
+    test('cannot be discarded while it is with an editor, nor when there is none', async () => {
+      const published = await publishedCard()
+
+      const none = await refusal(() =>
+        discardChange(db, author, published.id, {
+          revision: published.revision
+        })
+      )
+      expect(none.statusCode).toBe(409)
+
+      const started = await startChange(db, author, published.id, {
+        revision: published.revision
+      })
+      const sent = await sendPlaycard(db, author, published.id, {
+        revision: started.revision
+      })
+      for (const person of [author, editor]) {
+        const withEditor = await refusal(() =>
+          discardChange(db, person, published.id, { revision: sent.revision })
+        )
+        expect(withEditor.statusCode).toBe(409)
+      }
+
+      const stale = await refusal(() =>
+        discardChange(db, author, published.id, {
+          revision: sent.revision - 1
+        })
+      )
+      expect(stale.statusCode).toBe(409)
     })
 
     test('of a card carried in from the pack, is started by an editor, not an author', async () => {
