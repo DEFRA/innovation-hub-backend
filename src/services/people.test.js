@@ -110,6 +110,18 @@ describe('#people', () => {
       ])
     })
 
+    test('gives the organisation they write for, once it is set', async () => {
+      await signIn({ oid, name: 'Test Author', email: 'author@example.com' })
+      await people().updateOne(
+        { _id: oid },
+        { $set: { organisationId: 'made-up-organisation' } }
+      )
+
+      const [found] = await findPeopleByEmail(db, 'author@example.com')
+
+      expect(found.organisationId).toBe('made-up-organisation')
+    })
+
     test('finds no one for an email nobody signed in with', async () => {
       await signIn({ oid, name: 'Test Reader', email: 'reader@example.com' })
 
