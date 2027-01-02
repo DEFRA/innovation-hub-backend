@@ -143,8 +143,14 @@ describe('Editing the rest of the pack', () => {
   const open = async ({ kind, key }) =>
     (await get(`/pack/entries/${kind}/${key}`)).result
   const urlOf = ({ kind, key }) => `/pack/entries/${kind}/${key}`
-  const save = (entry, values, revision = 0, action) =>
-    call('PUT', `${urlOf(entry)}/draft`, { revision, values, action })
+  /** Saves as a page opened just now would, unless told which form it had `seen`. */
+  const save = async (entry, values, revision = 0, action, seen) =>
+    call('PUT', `${urlOf(entry)}/draft`, {
+      revision,
+      seen: seen ?? (await open(entry)).seen,
+      values,
+      action
+    })
   const publish = (entry, revision, more) =>
     call('POST', `${urlOf(entry)}/publish`, { revision, ...more })
 
@@ -267,6 +273,23 @@ describe('Editing the rest of the pack', () => {
       expect(statusCode).toBe(409)
       expect(result.stale).toBe(true)
       expect((await open(entry)).fields[0].value).toBe('One')
+    })
+
+    test('refuses a page opened before someone else published, though there is no draft', async () => {
+      const entry = await first('capability')
+      const { seen } = await open(entry)
+      await save(entry, { name: 'Published since' })
+      await publish(entry, 1)
+
+      const { statusCode } = await save(
+        entry,
+        { name: 'Old words' },
+        0,
+        undefined,
+        seen
+      )
+      expect(statusCode).toBe(409)
+      expect((await open(entry)).draft).toBeNull()
     })
 
     test('keeps nothing when nothing was changed', async () => {

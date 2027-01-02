@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import yazl from 'yazl'
 
+import { mediaPathsIn } from '#/content/package.js'
 import { findActiveContentVersion } from '#/services/content-versions.js'
 import { activePack } from '#/services/pack-entries.js'
 
@@ -13,7 +14,13 @@ export async function packCopy(db, { mediaStore, now = new Date() }) {
   const active = await findActiveContentVersion(db)
   const media = await db
     .collection('mediaFiles')
-    .find({ versionId: active.id })
+    .find({
+      versionId: active.id,
+      // Not the files a version still holds that nothing shows any more
+      path: {
+        $in: [...new Set(items.flatMap(({ data }) => mediaPathsIn(data)))]
+      }
+    })
     .sort({ path: 1 })
     .toArray()
 

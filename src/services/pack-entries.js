@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { audit } from '@defra/cdp-auditing'
 
@@ -100,6 +100,13 @@ async function nameOfPeople(db, oids) {
   const names = new Map(found.map(({ _id, name }) => [_id, name]))
   return (oid) => names.get(oid) ?? null
 }
+
+/**
+ * Names a form as it is now. A page sends back the one it was opened with, so a save is refused if
+ * anything was saved or published since, even where there is no draft to have a revision.
+ */
+const nameOfForm = (form) =>
+  createHash('sha256').update(JSON.stringify(form)).digest('hex').slice(0, 32)
 
 /** An entry as it is to be, from its draft's form, and what is wrong with the form. */
 function entryFrom(draft, items) {
@@ -242,6 +249,7 @@ async function entryView(db, items, { kind, key }, draft) {
       ? usedBy(items, published).map((id) => described(items, id))
       : [],
     revision: draft?.revision ?? 0,
+    seen: nameOfForm(form),
     draft: draft
       ? {
           at: draft.updatedAt,
@@ -296,7 +304,7 @@ export async function saveDraft(
   db,
   user,
   { kind, key },
-  { revision, values, action },
+  { revision, seen, values, action },
   { now = new Date() } = {}
 ) {
   const _id = `${kind}/${key}`
@@ -306,10 +314,12 @@ export async function saveDraft(
   ])
   const published = find(items, { kind, key })
   if (!entryKinds[kind] || (!published && !draft)) throw noSuchEntry()
-  if ((draft?.revision ?? 0) !== revision) throw stale()
 
   const options = optionsFor(items, kind)
   const was = draft?.form ?? toForm(kind, published.data)
+  if ((draft?.revision ?? 0) !== revision || nameOfForm(was) !== seen) {
+    throw stale()
+  }
   const form = changedForm(kind, was, { values, action }, options)
   // Nothing was changed, so there is nothing to keep
   if (!draft && isDeepStrictEqual(form, was)) {

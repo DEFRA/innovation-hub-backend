@@ -159,7 +159,12 @@ const entries = [
   onEntry(
     'PUT',
     '/draft',
-    payload({ revision, ...written, values: written.values.required() }),
+    payload({
+      revision,
+      seen: Joi.string().hex().length(32).required(),
+      ...written,
+      values: written.values.required()
+    }),
     (request) =>
       saveDraft(request.db, request.pre.user, request.params, request.payload),
     { payload: { maxBytes: maxForm } }
