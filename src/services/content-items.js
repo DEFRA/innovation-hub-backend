@@ -102,11 +102,12 @@ export async function findActivePath(db, path) {
  * versions: the item at its address, if it has one, named items, and every item of some kinds.
  * Returns null when no version is active, and `{ notFound: true }` when the address is neither a
  * current nor an old one. `page`, an item the caller has composed, such as a card's preview,
- * takes the place of an address.
+ * takes the place of an address. `overlay` holds items that stand in for the version's own, such as
+ * a draft's, and `files` any they use that the version does not have.
  */
 export async function readActiveView(
   db,
-  { path, named = [], kinds = [], page: given }
+  { path, named = [], kinds = [], page: given, overlay = [], files = [] }
 ) {
   const version = await findActiveContentVersion(db)
   if (!version) return null
@@ -118,7 +119,7 @@ export async function readActiveView(
     ? { item: given }
     : path === undefined
       ? {}
-      : await findPath(db, versionId, path)
+      : (findOverlaid(overlay, path) ?? (await findPath(db, versionId, path)))
   if (!found) return { notFound: true }
   if (found.redirectTo) return { version: about, redirectTo: found.redirectTo }
 
@@ -139,12 +140,19 @@ export async function readActiveView(
           .toArray()
   ])
 
-  // A given page is listed with its kind too, in its place, as a page of the version would be
-  if (given && kinds.includes(given.kind)) {
+  // A given page, and each item that stands in for one, is listed with its kind too, in its
+  // place, as an item of the version would be
+  const standIns = [...(given ? [given] : []), ...overlay]
+  for (const item of standIns) {
+    const at = namedFound.findIndex((each) => sameItem(each, item))
+    if (at !== -1) namedFound[at] = item
+  }
+  const listed = standIns.filter(({ kind }) => kinds.includes(kind))
+  if (listed.length > 0) {
     const others = kindsFound.filter(
-      (item) => item.kind !== given.kind || item.key !== given.key
+      (item) => !listed.some((each) => sameItem(each, item))
     )
-    kindsFound.splice(0, kindsFound.length, ...others, given)
+    kindsFound.splice(0, kindsFound.length, ...others, ...listed)
     // As the database sorts them: by order, those without one first, then by key
     kindsFound.sort(
       (a, b) =>
@@ -159,7 +167,7 @@ export async function readActiveView(
     ...namedFound,
     ...kindsFound
   ]
-  const withAddresses = await withMedia(db, versionId, all)
+  const withAddresses = await withMedia(db, versionId, all, files)
   const [page] = found.item ? withAddresses.splice(0, 1) : []
   const namedItems = withAddresses.splice(0, namedFound.length)
 
@@ -176,6 +184,13 @@ export async function readActiveView(
       ])
     )
   }
+}
+
+const sameItem = (a, b) => a.kind === b.kind && a.key === b.key
+
+const findOverlaid = (overlay, path) => {
+  const item = overlay.find((each) => each.path === path)
+  return item && { item }
 }
 
 /** The item at an address in a version, `{ redirectTo }` for an old address, or null. */
@@ -211,17 +226,19 @@ async function withActiveVersion(db, read) {
  * Adds to each item a `media` map, from each media path its data uses to the file's address on
  * the frontend, so a page needs no call per file.
  */
-async function withMedia(db, versionId, found) {
+async function withMedia(db, versionId, found, files = []) {
   const pathsByItem = found.map((item) => mediaPathsIn(item.data))
   const allPaths = [...new Set(pathsByItem.flat())]
 
-  const files =
+  const held =
     allPaths.length === 0
       ? []
       : await mediaFiles(db)
           .find({ versionId, path: { $in: allPaths } })
           .toArray()
-  const addressOf = new Map(files.map((file) => [file.path, `/${file.key}`]))
+  const addressOf = new Map(
+    [...held, ...files].map((file) => [file.path, `/${file.key}`])
+  )
 
   return found.map((item, index) => {
     const media = Object.fromEntries(

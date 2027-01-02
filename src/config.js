@@ -182,6 +182,12 @@ export const config = convict({
     default: false,
     env: 'FIND_AN_IDEA_ENABLED'
   },
+  editThePackEnabled: {
+    doc: 'Whether the rest of the pack can be edited in the service: its routes, and the switch that closes imports. Off in CDP until phase 2 is agreed. Set the same in the frontend and the admin service.',
+    format: Boolean,
+    default: false,
+    env: 'EDIT_THE_PACK_ENABLED'
+  },
   seedFixtures: {
     doc: 'Seed made-up fixture content at start-up. Local and dev only: the server refuses to start with it on elsewhere.',
     format: Boolean,

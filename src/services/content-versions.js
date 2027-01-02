@@ -86,6 +86,7 @@ export async function createContentVersion(
     importedBy,
     publishedBy,
     cardId,
+    entry,
     contentHash,
     snapshotCommit,
     deltaCommit,
@@ -102,6 +103,7 @@ export async function createContentVersion(
       importedBy,
       publishedBy,
       cardId,
+      entry,
       contentHash,
       snapshotCommit,
       deltaCommit,
@@ -262,6 +264,17 @@ export async function removeOldContentVersions(
       key: { $in: theirKeys }
     })
   )
+  // An entry's history, and a file an editor uploaded, keep their files (spec 006 research R5)
+  for (const [collection, field] of [
+    ['packChanges', 'media.key'],
+    ['packFiles', 'key']
+  ]) {
+    for (const key of await db
+      .collection(collection)
+      .distinct(field, { [field]: { $in: theirKeys } })) {
+      usedElsewhere.add(key)
+    }
+  }
   const unused = theirKeys.filter((key) => !usedElsewhere.has(key))
 
   await mediaStore.deleteKeys(unused)
@@ -332,7 +345,8 @@ export async function listContentVersions(db) {
         oid: version.publishedBy,
         name: nameOf.get(version.publishedBy) ?? null
       },
-      cardId: version.cardId
+      ...(version.cardId && { cardId: version.cardId }),
+      ...(version.entry && { entry: version.entry })
     })
   }))
 }

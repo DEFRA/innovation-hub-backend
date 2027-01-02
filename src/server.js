@@ -14,6 +14,7 @@ import { serviceAuth } from '#/plugins/service-auth.js'
 import { userToken } from '#/plugins/user-token.js'
 import { seedFixturesOnStart } from '#/plugins/seed-fixtures.js'
 import { findAnIdea } from '#/plugins/find-an-idea.js'
+import { editThePack } from '#/plugins/edit-the-pack.js'
 import { useGlobalAgentsForWreck } from '#/common/helpers/proxy.js'
 import { metrics } from '@defra/cdp-metrics'
 
@@ -58,6 +59,7 @@ export async function createServer() {
   // seedFixtures   - seeds made-up content at start-up when SEED_FIXTURES is on (local and dev only)
   // router         - routes used in the app
   // findAnIdea     - the routes of "Find an idea", when FIND_AN_IDEA_ENABLED is on
+  // editThePack    - the routes for editing the rest of the pack, when EDIT_THE_PACK_ENABLED is on
   await server.register([
     requestLogger,
     requestTracing,
@@ -91,6 +93,10 @@ export async function createServer() {
     {
       plugin: findAnIdea.plugin,
       options: { enabled: config.get('findAnIdeaEnabled') }
+    },
+    {
+      plugin: editThePack.plugin,
+      options: { enabled: config.get('editThePackEnabled') }
     }
   ])
 

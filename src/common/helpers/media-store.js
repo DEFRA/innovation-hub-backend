@@ -68,7 +68,7 @@ export function createMediaStore({ client, bucket }) {
       return { written: true }
     },
 
-    /** Reads an uploaded content package as a stream. */
+    /** Reads an uploaded file, such as a content package, as a stream. */
     async readPackage(key) {
       if (!key.startsWith(importsPrefix)) {
         throw new Error(

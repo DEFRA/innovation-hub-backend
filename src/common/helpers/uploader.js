@@ -4,7 +4,7 @@ import { config } from '#/config.js'
 import { limits } from '#/content/package.js'
 
 /**
- * Talks to CDP's uploader, which takes an uploaded content package, scans it for viruses and puts
+ * Talks to CDP's uploader, which takes an uploaded file, scans it for viruses and puts
  * it in the media bucket under `imports/`. Only the backend calls `/initiate`, as CDP asks; the
  * admin service's form posts the file to the returned `uploadUrl` on its own address.
  */
@@ -48,17 +48,25 @@ export function createUploader({ url, bucket, fetch = globalThis.fetch }) {
   }
 
   return {
-    /** Starts an upload of one content package. Returns `{ uploadId, uploadUrl }`. */
-    async initiate({ metadata = {} } = {}) {
+    /**
+     * Starts an upload of one file: a content package, unless told what it may be and where the
+     * person goes next. Returns `{ uploadId, uploadUrl }`.
+     */
+    async initiate({
+      redirect = uploadedRedirect,
+      mimeTypes = ['application/zip'],
+      maxFileSize = limits.packageSize,
+      metadata = {}
+    } = {}) {
       const body = await call('/initiate', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          redirect: uploadedRedirect,
+          redirect,
           s3Bucket: bucket,
           s3Path: 'imports',
-          mimeTypes: ['application/zip'],
-          maxFileSize: limits.packageSize,
+          mimeTypes,
+          maxFileSize,
           metadata
         })
       })

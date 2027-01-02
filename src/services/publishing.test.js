@@ -200,7 +200,7 @@ describe('the switch and publishing', () => {
         then
       })
 
-      expect(then).toHaveBeenCalledWith(versionId)
+      expect(then).toHaveBeenCalledWith(versionId, expect.any(Object))
       const card = (await activeItems()).find(
         ({ key }) => key === 'a-made-up-new-card'
       )

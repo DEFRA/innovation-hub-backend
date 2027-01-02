@@ -350,6 +350,33 @@ Each needs the service token and the person's token. The lists are in the `filte
 and a card's values on its playcard. Both start from the pack, once, when the setting is on and card
 writing is switched on. A value's key never changes, so renaming it breaks no card or address.
 
+### Editing the rest of the pack
+
+Editors change every kind of content but playcards, which have their own form, entry by entry. It is
+behind `EDIT_THE_PACK_ENABLED`, off unless set: off, these routes do not exist. It is on in
+[compose.yml](./compose.yml). The frontend and the admin service have a setting of the same name;
+turn it on here first.
+
+| Endpoint                                              | Role   | Description                                                             |
+| :---------------------------------------------------- | :----- | :---------------------------------------------------------------------- |
+| `GET: /pack/entries`                                  | Editor | Every entry by kind, or those with the words in `q`                     |
+| `POST: /pack/entries`                                 | Editor | Starts a new entry as a draft                                           |
+| `GET: /pack/entries/{kind}/{key}`                     | Editor | An entry, its form, its draft and what uses it                          |
+| `PUT, DELETE: …/draft`, `POST: …/draft/keep`          | Editor | Saves, discards or keeps its draft                                      |
+| `GET: …/draft/check`, `GET: …/draft/view`             | Editor | What publishing would change, and a page's content with the draft in it |
+| `POST: …/publish`, `…/remove`, `…/move`               | Editor | Publishes the change as a new content version                           |
+| `GET: …/history`, `…/history/{id}`, `POST: …/restore` | Editor | Its published changes, and a draft made from an earlier one             |
+| `POST: /pack/uploads`, `GET: /pack/uploads/{id}`      | Editor | Uploads a file for one field, through CDP's uploader                    |
+| `GET: /pack/files/{path*}`                            | Editor | A file of the active version, or an upload                              |
+| `GET, PUT: /playcards/{id}/parts`                     | Editor | The parts of a card its form keeps, changed in the card's change        |
+| `GET, POST: /content/editing`                         | Admin  | Whether editing is switched on, which editors may read, and the switch  |
+| `GET: /content/copy`                                  | Admin  | A full copy of the pack, as a content package                           |
+
+Nothing can be published until an admin switches editing on, once, which needs card writing on. From
+then a content package can no longer be imported. The forms come from the kinds' own schemas
+(`src/content/entry-form.js`), and what one entry may name is one table (`src/content/references.js`).
+Drafts are in `packDrafts`, published changes in `packChanges`, and uploads in `packFiles`.
+
 ### Reading a page's content
 
 The frontend reads each page in one call, `GET /content/view`, so every part of the page comes
