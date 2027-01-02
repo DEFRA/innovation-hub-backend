@@ -4,6 +4,7 @@ import { MongoClient } from 'mongodb'
 import { LockManager } from 'mongo-locks'
 
 import { content } from './content.js'
+import { config } from '#/config.js'
 import { roles, userToken } from '#/plugins/user-token.js'
 import {
   activateContentVersion,
@@ -119,6 +120,23 @@ describe('/content/authoring', () => {
     const again = await post(as(roles.admin))
     expect(again.statusCode).toBe(409)
     expect(again.result.message).toBe('Card writing is already switched on')
+  })
+
+  test('starts the filters of "Find an idea" from the pack, only when it is on', async () => {
+    await post(as(roles.admin))
+    expect(await db.collection('filterValues').countDocuments()).toBe(0)
+
+    await db.collection('contentState').deleteOne({ _id: 'authoring' })
+    config.set('findAnIdeaEnabled', true)
+    try {
+      expect((await post(as(roles.admin))).statusCode).toBe(200)
+    } finally {
+      config.set('findAnIdeaEnabled', false)
+    }
+
+    expect(
+      await db.collection('playcards').findOne({ number: 1 })
+    ).toMatchObject({ values: { status: ['new'] } })
   })
 
   test('waits for an import to finish', async () => {

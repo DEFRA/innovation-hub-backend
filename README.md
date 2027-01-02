@@ -331,6 +331,25 @@ link. An old address may still lead to its address.
 An admin undoes a publish by making the version before active. The cards keep their own state,
 so the next publish or import builds on them again.
 
+### Find an idea
+
+"Find an idea" searches and filters the published cards. It is behind `FIND_AN_IDEA_ENABLED`, off
+unless set: off, these routes do not exist. It is on in [compose.yml](./compose.yml). The frontend
+and the admin service have a setting of the same name; turn it on here first.
+
+| Endpoint                              | Role          | Description                                                                                |
+| :------------------------------------ | :------------ | :----------------------------------------------------------------------------------------- |
+| `GET: /ideas`                         | Reader        | The cards found by `q`, `group`, `theme`, `mission` and `status`, and each filter's counts |
+| `GET: /filters`                       | Editor, admin | The four lists, retired values too, each with how many published cards have it             |
+| `POST: /filters/{filter}/values`      | Admin         | Adds a value to a list                                                                     |
+| `PUT: /filters/{filter}/values/{key}` | Admin         | Renames, moves, retires or brings back a value                                             |
+| `PUT: /playcards/{id}/values`         | Editor        | Sets a card's values. Nothing is reviewed or published                                     |
+| `GET: /playcards/without/{filter}`    | Editor        | The published cards with no value for a filter                                             |
+
+Each needs the service token and the person's token. The lists are in the `filterValues` collection
+and a card's values on its playcard. Both start from the pack, once, when the setting is on and card
+writing is switched on. A value's key never changes, so renaming it breaks no card or address.
+
 ### Reading a page's content
 
 The frontend reads each page in one call, `GET /content/view`, so every part of the page comes
