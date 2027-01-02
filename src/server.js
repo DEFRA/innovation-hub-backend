@@ -13,6 +13,7 @@ import { securityHeaders } from '#/plugins/security-headers.js'
 import { serviceAuth } from '#/plugins/service-auth.js'
 import { userToken } from '#/plugins/user-token.js'
 import { seedFixturesOnStart } from '#/plugins/seed-fixtures.js'
+import { findAnIdea } from '#/plugins/find-an-idea.js'
 import { useGlobalAgentsForWreck } from '#/common/helpers/proxy.js'
 import { metrics } from '@defra/cdp-metrics'
 
@@ -56,6 +57,7 @@ export async function createServer() {
   // mongoDb        - sets up mongo connection pool and attaches to `server` and `request` objects
   // seedFixtures   - seeds made-up content at start-up when SEED_FIXTURES is on (local and dev only)
   // router         - routes used in the app
+  // findAnIdea     - the routes of "Find an idea", when FIND_AN_IDEA_ENABLED is on
   await server.register([
     requestLogger,
     requestTracing,
@@ -85,7 +87,11 @@ export async function createServer() {
       plugin: userToken.plugin,
       options: config.get('userToken')
     },
-    router
+    router,
+    {
+      plugin: findAnIdea.plugin,
+      options: { enabled: config.get('findAnIdeaEnabled') }
+    }
   ])
 
   return server

@@ -176,6 +176,12 @@ export const config = convict({
     default: 10,
     env: 'CONTENT_VERSIONS_KEPT'
   },
+  findAnIdeaEnabled: {
+    doc: 'Whether "Find an idea" is on: its routes, its filter lists and the cards\' values. Off in CDP until phase 2 is agreed. Set the same in the frontend and the admin service.',
+    format: Boolean,
+    default: false,
+    env: 'FIND_AN_IDEA_ENABLED'
+  },
   seedFixtures: {
     doc: 'Seed made-up fixture content at start-up. Local and dev only: the server refuses to start with it on elsewhere.',
     format: Boolean,

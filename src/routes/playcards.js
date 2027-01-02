@@ -31,12 +31,12 @@ import { requireRole, roles } from '#/plugins/user-token.js'
 const writers = requireRole(roles.author, roles.editor)
 const editors = requireRole(roles.editor)
 const editorsAndAdmins = requireRole(roles.editor, roles.admin)
-const params = Joi.object({ id: Joi.string().guid().required() })
-const revision = Joi.number().integer().min(1).required()
+export const params = Joi.object({ id: Joi.string().guid().required() })
+export const revision = Joi.number().integer().min(1).required()
 
 // A refusal answers with its status and plain message, and each field's problem, for the admin
 // service to show as they are
-async function refusing(work) {
+export async function refusing(work) {
   try {
     return await work()
   } catch (error) {

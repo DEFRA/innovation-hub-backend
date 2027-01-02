@@ -16,6 +16,8 @@ import {
   listContentVersions,
   switchContentVersion
 } from '#/services/content-versions.js'
+import { config } from '#/config.js'
+import { startFilters } from '#/services/filters.js'
 import { requireRole, roles } from '#/plugins/user-token.js'
 import {
   AuthoringRefused,
@@ -123,16 +125,29 @@ export const content = [
     path: '/content/authoring',
     options: { pre: [requireRole(roles.admin)] },
     async handler(request) {
+      const { locker, logger } = request
+      let state
       try {
-        return await switchAuthoringOn(request.db, {
-          locker: request.locker,
-          logger: request.logger,
+        state = await switchAuthoringOn(request.db, {
+          locker,
+          logger,
           oid: request.pre.user.oid
         })
       } catch (error) {
         if (!(error instanceof AuthoringRefused)) throw error
         throw Boom.conflict(error.message)
       }
+
+      // The cards just carried in start with the values the pack holds for them. Card writing is
+      // on whatever happens here: a failure is tried again when the service next starts
+      if (config.get('findAnIdeaEnabled')) {
+        try {
+          await startFilters(request.db, { locker, logger })
+        } catch (error) {
+          logger.error(error, 'The filter lists were not started')
+        }
+      }
+      return state
     }
   },
   {

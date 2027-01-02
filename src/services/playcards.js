@@ -16,6 +16,7 @@ import { placementProblem, placesIn } from '#/content/compose-cards.js'
 import { isAuthoringOn } from '#/services/authoring-switch.js'
 import { readActiveView } from '#/services/content-items.js'
 import { findActiveContentVersion } from '#/services/content-versions.js'
+import { valueProblems, valuesInUse } from '#/services/filters.js'
 import { PublishRefused, publishCards } from '#/services/publishing.js'
 import { personOrganisation } from '#/services/organisations.js'
 import { roles } from '#/plugins/user-token.js'
@@ -174,6 +175,7 @@ function view(card, names) {
     kept: card.keptParts ?? [],
     placement: card.placement ?? null,
     illustration: card.illustration ?? null,
+    values: card.values ?? null,
     revision: card.revision,
     createdAt: card.createdAt,
     publishedAt: card.publishedAt ?? null
@@ -730,6 +732,48 @@ export async function placePlaycard(
   )
   await record(db, placed, 'placed', user, { now, logger, versionId })
   return answer(db, placed)
+}
+
+/**
+ * Sets what a card is about, for the filters of "Find an idea" (spec 005 research R2): its
+ * delivery groups, themes, missions (the main one first) and status, as keys from the lists. For a
+ * card sent for review or published. Nothing is reviewed or published: readers find the card by
+ * its new values at their next search.
+ */
+export async function setValues(
+  db,
+  user,
+  id,
+  { revision, ...values },
+  { now = new Date(), logger } = {}
+) {
+  const card = await findCard(db, user, id)
+  if (card.status !== 'published') {
+    mustBeSent(card, 'given values')
+  }
+  mustBeCurrent(card, revision)
+
+  const problems = await valueProblems(db, values, card.values)
+  if (problems.length > 0) {
+    throw new PlaycardRefused('The card cannot have those values', 400, {
+      problems
+    })
+  }
+
+  const written = await write(db, card, { $set: { values, updatedAt: now } })
+  await record(db, written, 'values-set', user, { now, logger })
+  return answer(db, written)
+}
+
+/** The published cards with no value in use for a filter, in number order, for editors to fill. */
+export async function listWithoutValue(db, filter) {
+  const inUse = (await valuesInUse(db))[filter].map(({ key }) => key)
+  const found = await cards(db)
+    .find({ status: 'published', [`values.${filter}`]: { $nin: inUse } })
+    .sort({ number: 1 })
+    .toArray()
+  const names = await namesFor(db, found)
+  return found.map((card) => summary(card, names))
 }
 
 /** Every idea number the items use: experiments, original experiments and areas' entries. */
