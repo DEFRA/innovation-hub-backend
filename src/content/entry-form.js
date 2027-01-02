@@ -97,8 +97,10 @@ export function labelFor(path) {
   return words.charAt(0).toUpperCase() + words.slice(1)
 }
 
+const irregular = { People: 'Person', Criteria: 'Criterion' }
 const singular = (label) =>
-  label.replace(/ies$/, 'y').replace(/(?<!s)s$/, '') || label
+  irregular[label] ??
+  (label.replace(/ies$/, 'y').replace(/(?<!s)s$/, '') || label)
 
 // --- The schema, as a tree ---------------------------------------------------------------------
 
