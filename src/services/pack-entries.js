@@ -190,7 +190,15 @@ export async function listEntries(db, { q = '', kind } = {}) {
         open = false,
         ordered = false
       } = entryKinds[each]
-      return { kind: each, name: kindName, one, open, ordered, entries }
+      return {
+        kind: each,
+        name: kindName,
+        one,
+        open,
+        ordered,
+        byNumber: isNumbered(each),
+        entries
+      }
     })
     .filter(({ entries, kind: each }) => entries.length > 0 || each === kind)
 }
