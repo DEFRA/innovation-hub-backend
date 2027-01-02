@@ -221,7 +221,6 @@ export function newCardKept() {
 export function fieldsFromItem(data) {
   const fields = {}
   const kept = structuredClone(data)
-  const keptParts = []
 
   for (const field of cardFields) {
     const value = getAt(data, field.path)
@@ -229,7 +228,6 @@ export function fieldsFromItem(data) {
       continue
     }
     if (!canShow(field, value)) {
-      keptParts.push(field.label)
       continue
     }
     setAt(
@@ -240,13 +238,22 @@ export function fieldsFromItem(data) {
     deleteAt(kept, field.path)
   }
 
-  for (const [path, name] of Object.entries(keptPartNames)) {
-    if (getAt(kept, path) !== undefined) {
-      keptParts.push(name)
-    }
-  }
+  return { fields, kept: prune(kept), keptParts: keptPartsOf(kept) }
+}
 
-  return { fields, kept: prune(kept), keptParts }
+/** The paths of the parts a card keeps that people read on its page, form fields among them. */
+export const keptPartPaths = (kept) =>
+  [...cardFields.map(({ path }) => path), ...Object.keys(keptPartNames)].filter(
+    (path) => !isBlank(getAt(kept, path))
+  )
+
+/** The names of those parts, in plain words. */
+export function keptPartsOf(kept) {
+  const names = {
+    ...Object.fromEntries(cardFields.map(({ path, label }) => [path, label])),
+    ...keptPartNames
+  }
+  return keptPartPaths(kept).map((path) => names[path])
 }
 
 // The form shows each list item's own fields and nothing more
