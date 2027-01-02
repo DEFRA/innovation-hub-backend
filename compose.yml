@@ -116,6 +116,8 @@ services:
       SEED_FIXTURES: true
       # Turns on "Find an idea". The frontend and admin service have the same setting.
       FIND_AN_IDEA_ENABLED: true
+      # Turns on editing the rest of the pack, with the same setting in the other two services.
+      EDIT_THE_PACK_ENABLED: true
       # The container reaches the S3 emulator by its service name.
       MEDIA_LOCAL_ENDPOINT: http://floci:4566
       # The container reaches the uploader by its service name.

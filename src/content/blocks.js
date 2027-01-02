@@ -133,4 +133,4 @@ const block = Joi.alternatives()
   .id('block')
 
 /** A prose field: one or more blocks. */
-export const blocks = Joi.array().items(block).min(1)
+export const blocks = Joi.array().items(block).min(1).meta({ form: 'prose' })

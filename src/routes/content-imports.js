@@ -13,6 +13,7 @@ import {
   findOpenImport,
   listImports,
   markImportReady,
+  mustTakeImports,
   startImport
 } from '#/services/content-imports.js'
 
@@ -31,6 +32,11 @@ export const contentImports = [
     path: '/content/imports',
     options: { pre: [requireRole(roles.admin)] },
     async handler(request, h) {
+      try {
+        await mustTakeImports(request.db)
+      } catch (error) {
+        throw refusal(error)
+      }
       if (await findOpenImport(request.db)) {
         throw Boom.conflict('Another import is open')
       }

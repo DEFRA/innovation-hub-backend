@@ -15,6 +15,7 @@ import {
 } from '#/content/package.js'
 import { composeCards } from '#/content/compose-cards.js'
 import { isAuthoringOn } from './authoring-switch.js'
+import { isEditingOn } from './editing-switch.js'
 import { insertContentItems, insertMediaFiles } from './content-items.js'
 import {
   activateContentVersion,
@@ -64,11 +65,24 @@ export async function prepareContentImports(db) {
   )
 }
 
+/**
+ * Refuses an import once editing the pack is switched on, as it would undo what editors have
+ * written (spec 006 research R8).
+ */
+export async function mustTakeImports(db) {
+  if (await isEditingOn(db)) {
+    throw new ImportRefused(
+      'The pack is edited in this service, so a content package can no longer be imported'
+    )
+  }
+}
+
 /** Records a new import, waiting for its scan. Refused while another import is open. */
 export async function createImport(
   db,
   { locker, logger, id, startedBy, now = new Date() }
 ) {
+  await mustTakeImports(db)
   await tidyUp(db, { locker, logger, now })
 
   try {
@@ -163,6 +177,7 @@ export async function startImport(db, options) {
 
   let found
   try {
+    await mustTakeImports(db)
     await failInterrupted(db, { logger, now: now() })
 
     found = await imports(db).findOne({ _id: id })

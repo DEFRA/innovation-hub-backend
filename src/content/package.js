@@ -45,7 +45,8 @@ export const mediaTypes = {
   html: 'text/html'
 }
 
-const unsafeSvg = [
+/** What an SVG must not hold, as it could run code in a reader's browser. */
+export const unsafeSvg = [
   /<script[\s/>]/i,
   /<foreignObject[\s/>]/i,
   /\son[a-z]+\s*=/i,
@@ -166,9 +167,8 @@ export async function openFolderPackage(folder) {
 
 const manifestSchema = Joi.object({
   formatVersion: Joi.number().integer().required(),
-  snapshotCommit: Joi.string()
-    .pattern(/^[0-9a-f]{7,40}$/)
-    .required(),
+  // A copy downloaded from the service was made from no snapshot
+  snapshotCommit: Joi.string().pattern(/^[0-9a-f]{7,40}$/),
   deltaCommit: Joi.string().pattern(/^[0-9a-f]{7,40}$/),
   contentHash: Joi.string()
     .pattern(/^[0-9a-f]{64}$/)

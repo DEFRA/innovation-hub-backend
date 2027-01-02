@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 
 import { config } from '#/config.js'
 import { composeCards } from '#/content/compose-cards.js'
-import { checkVersionItems } from '#/content/package.js'
+import { checkVersionItems, mediaPathsIn } from '#/content/package.js'
 import {
   activateContentVersion,
   completeContentVersion,
@@ -55,7 +55,13 @@ const asPackageItem = ({ kind, key, path, order, data }) => ({
  * 4. calls `then(versionId)`, which writes what the publish is for, such as the card's new
  *    status: if it throws, the version, still being built, is failed and nothing changes for
  *    readers;
+ *    `then` is given what was `before` and the version's `items` and `media`;
  * 5. completes the version, makes it active, and removes old versions as after an import.
+ *
+ * An entry of the rest of the pack is published the same way (spec 006 research R4): `itemsAs`
+ * answers the active version's items with it changed, before the cards are composed in;
+ * `checkWith` answers any problems more than an import's checks find; `filesFor` finds the files
+ * the active version does not have yet; and `entry` names it on the version.
  *
  * Answers the new version's ID. Refused with `PublishRefused`: 409 while an import or another
  * publish runs or no version is active, 400 with the problems if the checks fail.
@@ -68,6 +74,10 @@ export async function publishCards(
     mediaStore,
     oid,
     cardId,
+    entry,
+    itemsAs = (items) => items,
+    checkWith = () => [],
+    filesFor = async () => [],
     cardsAs = (cards) => cards,
     then = async () => {},
     now = new Date()
@@ -96,21 +106,33 @@ export async function publishCards(
         .toArray()
     ])
 
-    const fromItems = activeItems.map(asPackageItem)
-    const { items, hiddenPaths } = composeCards(
-      fromItems,
-      cardsAs(stored, fromItems)
-    )
+    const before = activeItems.map(asPackageItem)
+    const fromItems = itemsAs(before)
+    const cards = cardsAs(stored, fromItems)
+    const { items, hiddenPaths } = composeCards(fromItems, cards)
+    const held = new Set(activeMedia.map(({ path }) => path))
+    const media = [
+      ...activeMedia,
+      ...(await filesFor(
+        [...new Set(items.flatMap(({ data }) => mediaPathsIn(data)))].filter(
+          (path) => !held.has(path)
+        )
+      ))
+    ]
     const checked = checkVersionItems(
       items,
-      new Set(activeMedia.map(({ path }) => path)),
+      new Set(media.map(({ path }) => path)),
       { hiddenPaths }
     )
-    if (checked.errorCount > 0) {
+    const problems = [
+      ...checked.errors,
+      ...checkWith({ before, items, cards, hiddenPaths })
+    ]
+    if (problems.length > 0) {
       throw new PublishRefused(
         'The pack would not pass its checks with this change',
         400,
-        { problems: checked.errors }
+        { problems }
       )
     }
 
@@ -121,19 +143,22 @@ export async function publishCards(
       now,
       publishedBy: oid,
       cardId,
+      entry,
       // The content is the active version's, with the cards changed
       contentDate: active.contentDate
     })
-    await insertMediaFiles(db, versionId, activeMedia)
+    await insertMediaFiles(db, versionId, media)
     await insertContentItems(db, versionId, items)
 
-    await then(versionId)
+    await then(versionId, { before, items, media })
 
     await completeContentVersion(db, versionId, {
-      counts: { ...countKinds(items), media: activeMedia.length }
+      counts: { ...countKinds(items), media: media.length }
     })
     await activateContentVersion(db, versionId, { switchedBy: oid, now })
-    logger.info(`Content version ${versionId} published for card ${cardId}`)
+    logger.info(
+      `Content version ${versionId} published for ${entry ?? `card ${cardId}`}`
+    )
 
     // The new version is active whatever happens here: what is left is removed after the next
     await removeOldContentVersions(db, {

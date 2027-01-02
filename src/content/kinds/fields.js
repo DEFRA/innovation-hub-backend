@@ -5,6 +5,9 @@ import Joi from 'joi'
  * never lives in this repo.
  */
 
+// Each field's `form` meta says how an editor's form treats it (content/entry-form.js): `prose`,
+// `media`, or `code`, which the site's own templates and styles depend on, so it is kept as it is.
+
 // A page's own address: `/`, or lower-case segments of letters, digits and hyphens.
 export const pagePath = Joi.string()
   .pattern(/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/)
@@ -39,6 +42,7 @@ export const mediaPath = Joi.string()
     'string.mediaPath':
       '{{#label}} must be the path of a file under media/, such as media/images/an-example.png'
   })
+  .meta({ form: 'media' })
 
 // The name of a field within an item, such as `heading` or `introText`.
 export const fieldName = /^[a-z][a-zA-Z0-9]{0,63}$/
@@ -48,7 +52,9 @@ export const text = Joi.string().min(1)
 
 // A short identifier the site uses to choose how something looks, such as a colour or a card
 // variant: lower-case letters, digits and hyphens.
-export const token = Joi.string().pattern(/^[a-z0-9-]{1,64}$/)
+export const token = Joi.string()
+  .pattern(/^[a-z0-9-]{1,64}$/)
+  .meta({ form: 'code' })
 
 // One of the site's own colours, which the frontend's stylesheet has a class for: content names
 // a colour, never a value
@@ -64,10 +70,16 @@ export const siteColours = [
   'cream',
   'offwhite'
 ]
-export const colour = Joi.string().valid(...siteColours)
+export const colour = Joi.string()
+  .valid(...siteColours)
+  .meta({ form: 'code' })
 
 // Looks a page takes from the stylesheet, each the name of a `look-<name>` class its template adds
-export const looks = Joi.array().items(token).min(1).unique()
+export const looks = Joi.array()
+  .items(token)
+  .min(1)
+  .unique()
+  .meta({ form: 'code' })
 
 // A line drawing, as an SVG file, which the page draws inline so the site's styles colour it.
 export const illustration = mediaPath

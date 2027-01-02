@@ -7,15 +7,32 @@ import {
   fieldsFor,
   formFor,
   isNeeded,
+  keptPartPaths,
+  keptPartsOf,
   missingFields,
   newCardKept,
   previewData,
   setAt
 } from '#/content/card-fields.js'
+import {
+  acceptsAt,
+  applyFile,
+  formFields as entryFields,
+  fromForm,
+  toForm
+} from '#/content/entry-form.js'
+import { mediaPathsIn } from '#/content/package.js'
 import { placementProblem, placesIn } from '#/content/compose-cards.js'
 import { isAuthoringOn } from '#/services/authoring-switch.js'
 import { readActiveView } from '#/services/content-items.js'
 import { findActiveContentVersion } from '#/services/content-versions.js'
+import {
+  activePack,
+  allowed,
+  changedForm,
+  filesFor,
+  optionsFor
+} from '#/services/pack-entries.js'
 import { valueProblems, valuesInUse } from '#/services/filters.js'
 import { PublishRefused, publishCards } from '#/services/publishing.js'
 import { personOrganisation } from '#/services/organisations.js'
@@ -73,6 +90,19 @@ function draftOf(card) {
   return card.change
     ? { status: card.change.status, fields: card.change.fields, at: 'change.' }
     : { status: card.status, fields: card.fields, at: '' }
+}
+
+/**
+ * What the card will keep: its parts as an editor's change leaves them, if it changes them (spec
+ * 006), with what is wrong with them.
+ */
+function keptOf(card) {
+  const form = card.change?.parts
+  if (!form) return { kept: card.kept, problems: [] }
+  const { data, problems } = fromForm('experiment', form, {
+    only: keptPartPaths(card.kept)
+  })
+  return { kept: data, problems }
 }
 
 /**
@@ -290,6 +320,109 @@ export async function saveFields(
   return answer(db, saved)
 }
 
+/**
+ * The form for the parts of a card its own form keeps as they are (spec 006 research R1): for an
+ * editor, in a change of a published card.
+ */
+export async function getParts(db, user, id) {
+  return partsView(
+    await findCard(db, user, id),
+    await partOptions(db, user, id)
+  )
+}
+
+async function partOptions(db, user, id) {
+  const card = await findCard(db, user, id)
+  return {
+    ...optionsFor(await activePack(db), 'experiment'),
+    only: keptPartPaths(card.kept)
+  }
+}
+
+const partsForm = (card) =>
+  card.change?.parts ?? toForm('experiment', card.kept)
+
+function partsView(card, options) {
+  const { title } = draftOf(card).fields
+  return {
+    id: card._id,
+    title,
+    kept: card.keptParts ?? [],
+    revision: card.revision,
+    fields: entryFields('experiment', partsForm(card), options),
+    problems: fromForm('experiment', partsForm(card), options).problems
+  }
+}
+
+async function writeParts(db, user, id, revision, changeTo, { now, logger }) {
+  const card = await findCard(db, user, id)
+  if (!card.change) {
+    throw new PlaycardRefused(
+      'Start a change of this card first, then change its other parts',
+      409
+    )
+  }
+  mustBeEditable(card, user)
+  if (revision !== undefined) mustBeCurrent(card, revision)
+  const options = await partOptions(db, user, id)
+  const saved = await write(db, card, {
+    $set: {
+      'change.parts': changeTo(partsForm(card), options),
+      updatedAt: now
+    }
+  })
+  await record(db, saved, 'saved', user, { now, logger })
+  return partsView(saved, options)
+}
+
+/** Saves those parts in the card's change, which goes through its review as it always does. */
+export const saveParts = (
+  db,
+  user,
+  id,
+  { revision, values, action },
+  { now = new Date(), logger } = {}
+) =>
+  writeParts(
+    db,
+    user,
+    id,
+    revision,
+    (form, options) =>
+      changedForm('experiment', form, { values, action }, options),
+    { now, logger }
+  )
+
+/** Puts an uploaded file in one of those parts. */
+export const putFileInParts = (
+  db,
+  user,
+  id,
+  target,
+  file,
+  { now = new Date(), logger } = {}
+) =>
+  writeParts(
+    db,
+    user,
+    id,
+    undefined,
+    (form, options) =>
+      allowed(target.path, () =>
+        applyFile('experiment', form, target, file, options)
+      ),
+    { now, logger }
+  )
+
+/** What a file for one of those parts may be, as extensions. */
+export async function partsAccept(db, user, id, target) {
+  const card = await findCard(db, user, id)
+  const options = await partOptions(db, user, id)
+  return allowed(target.path, () =>
+    acceptsAt('experiment', partsForm(card), target, options)
+  )
+}
+
 /** Splits what was sent into the form's fields, by path, and any path the form does not have. */
 function formFields(fields) {
   const paths = cardFields.map(({ path }) => path)
@@ -407,15 +540,20 @@ export async function sendPlaycard(
   mustBeCurrent(card, revision)
 
   const draft = draftOf(card)
-  const problems = checkFields(draft.fields, card.kept, {
-    sending: true,
-    previous: publishedFields(card)
-  })
+  const problems = [
+    ...asProblems(
+      checkFields(draft.fields, card.kept, {
+        sending: true,
+        previous: publishedFields(card)
+      })
+    ),
+    ...keptOf(card).problems
+  ]
   if (problems.length > 0) {
     throw new PlaycardRefused(
       'The card cannot be sent until these are put right',
       400,
-      { problems: asProblems(problems) }
+      { problems }
     )
   }
 
@@ -879,6 +1017,8 @@ export async function approvePlaycard(
       previous: publishedFields(card)
     })
   )
+  const parts = keptOf(card)
+  problems.push(...parts.problems)
   if (!card.placement) {
     problems.push({
       field: 'placement',
@@ -910,6 +1050,7 @@ export async function approvePlaycard(
       oid: user.oid,
       cardId: card._id,
       now,
+      filesFor: (paths) => filesFor(db, paths),
       cardsAs: (stored, items) => {
         const where = placementProblem(card.placement, items, card)
         if (where) {
@@ -924,7 +1065,12 @@ export async function approvePlaycard(
           takenPaths(items, stored)
         )
         const others = stored.filter(({ _id }) => _id !== card._id)
-        const published = { ...card, status: 'published', fields: draft.fields }
+        const published = {
+          ...card,
+          status: 'published',
+          fields: draft.fields,
+          kept: parts.kept
+        }
         delete published.change
         return [...others, { ...published, number, path }]
       },
@@ -933,6 +1079,10 @@ export async function approvePlaycard(
           $set: {
             status: 'published',
             fields: draft.fields,
+            ...(card.change?.parts && {
+              kept: parts.kept,
+              keptParts: keptPartsOf(parts.kept)
+            }),
             number,
             path,
             publishedAt: card.publishedAt ?? now,
@@ -1018,7 +1168,12 @@ export async function previewView(
   { named = [], kinds = [] } = {}
 ) {
   const card = await findCard(db, user, id)
-  const data = previewData(draftOf(card).fields, card.kept)
+  const parts = keptOf(card)
+  // Parts that are not right yet cannot be drawn, so the published ones stand in for them
+  const data = previewData(
+    draftOf(card).fields,
+    parts.problems.length > 0 ? card.kept : parts.kept
+  )
   const placement = card.placement ?? {}
 
   const page = {
@@ -1035,7 +1190,12 @@ export async function previewView(
     }
   }
 
-  const view = await readActiveView(db, { named, kinds, page })
+  const view = await readActiveView(db, {
+    named,
+    kinds,
+    page,
+    files: await filesFor(db, mediaPathsIn(data))
+  })
   return view && { ...view, preview: true }
 }
 
